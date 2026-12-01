@@ -17,7 +17,7 @@ export default defineConfig({
   },
   webServer: {
     command:
-      'PUBLIC_E2E=true pnpm build && PUBLIC_E2E=true pnpm preview -- --host 127.0.0.1 --port 4322',
+      'PUBLIC_E2E=true pnpm build && PUBLIC_E2E=true pnpm preview --host 127.0.0.1 --port 4322 --ignore-lock',
     port: 4322,
     reuseExistingServer: true,
   },

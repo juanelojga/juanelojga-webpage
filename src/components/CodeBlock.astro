@@ -9,13 +9,12 @@ const { language, code, caption } = Astro.props;
 ---
 
 <figure class="min-w-0 overflow-hidden rounded-[20px] border border-border bg-surface-band">
-  <figcaption
-    class="flex items-center justify-between gap-3 border-b border-border px-[1.125rem] py-3 font-mono text-xs text-text-muted"
-  >
+  <figcaption class="flex items-center justify-between gap-3 border-b border-border px-[1.125rem] py-3 font-mono text-xs text-text-muted">
     <span>{language}</span>
     {caption && <span>{caption}</span>}
   </figcaption>
   <pre
     class="overflow-x-auto px-[1.125rem] py-5 font-mono text-sm leading-relaxed text-text-body"
-    tabindex="0"><code>{code}</code></pre>
+    tabindex="0"
+  ><code>{code}</code></pre>
 </figure>

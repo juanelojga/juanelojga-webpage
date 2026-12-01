@@ -17,31 +17,29 @@ const spans = ['lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3
 <section id="services" class="shell flex flex-col gap-10 py-20 md:py-28">
   <SectionHeading eyebrow={labels.eyebrow} title={labels.title} />
   <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-    {
-      labels.items.map((item, i) => {
-        const featured = i === labels.items.length - 1;
-        return (
-          <article
-            data-reveal
-            class:list={[
-              'flex min-h-60 flex-col gap-3.5 rounded-3xl p-7 md:p-9',
-              spans[i % spans.length],
-              featured ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
-            ]}
+    {labels.items.map((item, i) => {
+      const featured = i === labels.items.length - 1;
+      return (
+        <article
+          data-reveal
+          class:list={[
+            'flex min-h-60 flex-col gap-3.5 rounded-3xl p-7 md:p-9',
+            spans[i % spans.length],
+            featured ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
+          ]}
+        >
+          <span
+            class:list={['font-mono text-[13px]', featured ? '' : 'text-text-muted']}
+            aria-hidden="true"
           >
-            <span
-              class:list={['font-mono text-[13px]', featured ? '' : 'text-text-muted']}
-              aria-hidden="true"
-            >
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="mt-auto text-card">{item.title}</h3>
-            <p class:list={['max-w-xl text-base', featured ? '' : 'text-text-secondary']}>
-              {item.body}
-            </p>
-          </article>
-        );
-      })
-    }
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="mt-auto text-card">{item.title}</h3>
+          <p class:list={['max-w-xl text-base', featured ? '' : 'text-text-secondary']}>
+            {item.body}
+          </p>
+        </article>
+      );
+    })}
   </div>
 </section>

@@ -172,21 +172,19 @@ const profilePageSchema = isHomepage
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={pageTitle} />
-    {
-      articleMeta && (
-        <>
-          <meta property="article:published_time" content={articleMeta.publishedTime} />
-          {articleMeta.modifiedTime && (
-            <meta property="article:modified_time" content={articleMeta.modifiedTime} />
-          )}
-          <meta property="article:author" content={articleMeta.author} />
-          <meta property="article:section" content={articleMeta.section} />
-          {articleMeta.tags.map(tag => (
-            <meta property="article:tag" content={tag} />
-          ))}
-        </>
-      )
-    }
+    {articleMeta && (
+      <>
+        <meta property="article:published_time" content={articleMeta.publishedTime} />
+        {articleMeta.modifiedTime && (
+          <meta property="article:modified_time" content={articleMeta.modifiedTime} />
+        )}
+        <meta property="article:author" content={articleMeta.author} />
+        <meta property="article:section" content={articleMeta.section} />
+        {articleMeta.tags.map(tag => (
+          <meta property="article:tag" content={tag} />
+        ))}
+      </>
+    )}
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:site" content="@juanelojga" />
@@ -194,8 +192,10 @@ const profilePageSchema = isHomepage
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="keywords"
-      content={pageKeywords ??
-        'Juan Almeida, Full Stack Engineer, AI Engineer, Software Developer, JavaScript, Python, React, Astro, Django'}
+      content={
+        pageKeywords ??
+        'Juan Almeida, Full Stack Engineer, AI Engineer, Software Developer, JavaScript, Python, React, Astro, Django'
+      }
     />
     <link rel="canonical" href={pageCanonicalUrl} />
     <link rel="alternate" href={enAlternate} hreflang="en" />
@@ -205,16 +205,12 @@ const profilePageSchema = isHomepage
     <meta name="twitter:image" content={`${canonicalBase}${pageOgImage}`} />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    {
-      profilePageSchema && (
-        <script type="application/ld+json" set:html={JSON.stringify(profilePageSchema)} />
-      )
-    }
-    {
-      structuredData.map(schema => (
-        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-      ))
-    }
+    {profilePageSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(profilePageSchema)} />
+    )}
+    {structuredData.map(schema => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -236,8 +232,9 @@ const profilePageSchema = isHomepage
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
-      >{t('navbar.skip')}</a
     >
+      {t('navbar.skip')}
+    </a>
     <Navbar alternatePath={Astro.props.alternatePath} />
     <main id="main">
       <slot />

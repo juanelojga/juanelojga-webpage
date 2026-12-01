@@ -13,24 +13,22 @@ const { items } = Astro.props;
 
 <nav aria-label="Breadcrumb">
   <ol class="flex flex-wrap items-center gap-x-2.5 font-mono text-[13px] text-text-muted">
-    {
-      items.map((item, index) => (
-        <li class="flex min-w-0 items-center gap-2.5">
-          {index > 0 && <span aria-hidden="true">/</span>}
-          {item.href && index < items.length - 1 ? (
-            <a
-              href={item.href}
-              class="flex min-h-11 items-center text-text-soft underline underline-offset-4 transition-colors hover:text-accent"
-            >
-              {item.label}
-            </a>
-          ) : (
-            <span aria-current="page" class="truncate">
-              {item.label}
-            </span>
-          )}
-        </li>
-      ))
-    }
+    {items.map((item, index) => (
+      <li class="flex min-w-0 items-center gap-2.5">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {item.href && index < items.length - 1 ? (
+          <a
+            href={item.href}
+            class="flex min-h-11 items-center text-text-soft underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            {item.label}
+          </a>
+        ) : (
+          <span aria-current="page" class="truncate">
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
   </ol>
 </nav>

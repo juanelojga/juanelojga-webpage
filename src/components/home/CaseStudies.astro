@@ -42,52 +42,50 @@ const items = labels.items.flatMap(item => {
   <SectionHeading eyebrow={labels.eyebrow} title={labels.title} />
 
   <div class="flex flex-col gap-4">
-    {
-      items.map(item => (
-        <article
-          data-reveal
-          class="card-link grid overflow-hidden rounded-3xl border border-border bg-surface-secondary md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-        >
-          <Image
-            src={item.image}
-            alt=""
-            width={760}
-            height={520}
-            loading="lazy"
-            class="h-60 w-full object-cover md:h-full md:min-h-[22rem]"
-          />
-          <div class="flex flex-col gap-[1.125rem] p-6 md:p-10">
-            <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
-            <h3 class="text-card">
-              <a
-                href={`/${lang}/projects/${item.slug}/`}
-                class="no-underline transition-colors hover:text-accent"
-              >
-                {item.title}
-              </a>
-            </h3>
-            <p class="text-base text-text-secondary">{item.body}</p>
-            <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-[1.125rem] sm:grid-cols-3">
-              {item.metrics.map(metric => (
-                <div class="flex flex-col gap-0.5">
-                  <dt class="order-2 text-sm text-text-secondary">{metric.label}</dt>
-                  <dd class="order-1 text-[1.625rem] font-semibold leading-tight tracking-[-0.03em] text-accent">
-                    {metric.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+    {items.map(item => (
+      <article
+        data-reveal
+        class="card-link grid overflow-hidden rounded-3xl border border-border bg-surface-secondary md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      >
+        <Image
+          src={item.image}
+          alt=""
+          width={760}
+          height={520}
+          loading="lazy"
+          class="h-60 w-full object-cover md:h-full md:min-h-[22rem]"
+        />
+        <div class="flex flex-col gap-[1.125rem] p-6 md:p-10">
+          <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
+          <h3 class="text-card">
             <a
               href={`/${lang}/projects/${item.slug}/`}
-              aria-label={`${labels.cta}: ${item.name}`}
-              class="mt-auto flex min-h-11 items-center gap-2 self-start font-semibold underline underline-offset-4 transition-colors hover:text-accent"
+              class="no-underline transition-colors hover:text-accent"
             >
-              {labels.cta}
-              <Arrow size={16} />
+              {item.title}
             </a>
-          </div>
-        </article>
-      ))
-    }
+          </h3>
+          <p class="text-base text-text-secondary">{item.body}</p>
+          <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-[1.125rem] sm:grid-cols-3">
+            {item.metrics.map(metric => (
+              <div class="flex flex-col gap-0.5">
+                <dt class="order-2 text-sm text-text-secondary">{metric.label}</dt>
+                <dd class="order-1 text-[1.625rem] font-semibold leading-tight tracking-[-0.03em] text-accent">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            href={`/${lang}/projects/${item.slug}/`}
+            aria-label={`${labels.cta}: ${item.name}`}
+            class="mt-auto flex min-h-11 items-center gap-2 self-start font-semibold underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            {labels.cta}
+            <Arrow size={16} />
+          </a>
+        </div>
+      </article>
+    ))}
   </div>
 </section>

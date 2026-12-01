@@ -179,64 +179,60 @@ const breadcrumbSchema = {
           </span>
         </span>
         <ul class="flex flex-wrap gap-1.5">
-          {post.data.tags.map(tag => <li class="chip chip-sm">{tag}</li>)}
+          {post.data.tags.map(tag => (
+            <li class="chip chip-sm">{tag}</li>
+          ))}
         </ul>
-        {
-          counterpart && (
-            <a
-              href={alternatePath}
-              hreflang={counterpartLang}
-              lang={counterpartLang}
-              class="flex min-h-11 items-center text-sm text-text-soft underline underline-offset-4 transition-colors hover:text-accent"
-            >
-              {blog.readIn}
-            </a>
-          )
-        }
+        {counterpart && (
+          <a
+            href={alternatePath}
+            hreflang={counterpartLang}
+            lang={counterpartLang}
+            class="flex min-h-11 items-center text-sm text-text-soft underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            {blog.readIn}
+          </a>
+        )}
       </div>
     </header>
 
     <!-- Content with TOC -->
     <div class="shell border-t border-border pb-14 md:pb-20">
       <div class="flex flex-col gap-8 pt-8 md:pt-12 lg:flex-row lg:items-start lg:gap-[4.5rem]">
-        {
-          toc.length > 0 && (
-            <aside class="hidden lg:sticky lg:top-28 lg:order-2 lg:block lg:w-72 lg:shrink-0">
-              <TableOfContents headings={toc} label={blog.tableOfContents} />
-            </aside>
-          )
-        }
+        {toc.length > 0 && (
+          <aside class="hidden lg:sticky lg:top-28 lg:order-2 lg:block lg:w-72 lg:shrink-0">
+            <TableOfContents headings={toc} label={blog.tableOfContents} />
+          </aside>
+        )}
 
         <div class="min-w-0 max-w-[46.25rem] flex-1 lg:order-1">
           <div class="prose-blog prose max-w-none">
             <Content />
           </div>
 
-          {
-            post.data.sources?.length && (
-              <section class="mt-12 border-t border-border pt-8" aria-labelledby="research-sources">
-                <h2 id="research-sources" class="mb-4 text-xl font-semibold tracking-[-0.03em]">
-                  {blog.sources}
-                </h2>
-                <ul class="space-y-3">
-                  {post.data.sources.map(source => (
-                    <li class="text-sm leading-relaxed text-text-secondary">
-                      <a
-                        href={source.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-medium text-accent underline underline-offset-4"
-                      >
-                        {source.title}
-                      </a>
-                      <span> — {source.publisher}</span>
-                      {source.publishedAt && <span> ({source.publishedAt})</span>}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-          }
+          {post.data.sources?.length && (
+            <section class="mt-12 border-t border-border pt-8" aria-labelledby="research-sources">
+              <h2 id="research-sources" class="mb-4 text-xl font-semibold tracking-[-0.03em]">
+                {blog.sources}
+              </h2>
+              <ul class="space-y-3">
+                {post.data.sources.map(source => (
+                  <li class="text-sm leading-relaxed text-text-secondary">
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-medium text-accent underline underline-offset-4"
+                    >
+                      {source.title}
+                    </a>
+                    <span> — {source.publisher}</span>
+                    {source.publishedAt && <span> ({source.publishedAt})</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <div class="mt-12">
             <CtaBand
@@ -256,32 +252,28 @@ const breadcrumbSchema = {
   <!-- Prev/Next navigation -->
   <nav aria-label={blog.morePosts} class="shell pb-14 md:pb-20">
     <div class="grid gap-4 md:grid-cols-2">
-      {
-        prevPost && (
-          <a
-            href={`/${lang}/blog/${prevPost.data.slug}/`}
-            class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
-          >
-            <span class="font-mono text-[13px] text-text-muted">{blog.previousPost}</span>
-            <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
-              {prevPost.data.title}
-            </span>
-          </a>
-        )
-      }
-      {
-        nextPost && (
-          <a
-            href={`/${lang}/blog/${nextPost.data.slug}/`}
-            class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
-          >
-            <span class="font-mono text-[13px] text-text-muted">{blog.nextPost}</span>
-            <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
-              {nextPost.data.title}
-            </span>
-          </a>
-        )
-      }
+      {prevPost && (
+        <a
+          href={`/${lang}/blog/${prevPost.data.slug}/`}
+          class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
+        >
+          <span class="font-mono text-[13px] text-text-muted">{blog.previousPost}</span>
+          <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
+            {prevPost.data.title}
+          </span>
+        </a>
+      )}
+      {nextPost && (
+        <a
+          href={`/${lang}/blog/${nextPost.data.slug}/`}
+          class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
+        >
+          <span class="font-mono text-[13px] text-text-muted">{blog.nextPost}</span>
+          <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
+            {nextPost.data.title}
+          </span>
+        </a>
+      )}
     </div>
     <a
       href={`/${lang}/blog/`}

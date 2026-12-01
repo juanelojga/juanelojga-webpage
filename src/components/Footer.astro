@@ -18,14 +18,18 @@ const linkClass =
       {t('footer.rights')}
     </p>
     <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-1">
-      <a href={SOCIAL.linkedin} target="_blank" rel="me noopener noreferrer" class={linkClass}
-        >{t('footer.linkedin')}</a
-      >
-      <a href={SOCIAL.github} target="_blank" rel="me noopener noreferrer" class={linkClass}
-        >{t('footer.github')}</a
-      >
-      <a href={`/${lang}/blog/`} class={linkClass}>{t('footer.blog')}</a>
-      <a href={`/${lang}/blog/rss.xml`} class={linkClass}>{t('footer.rss')}</a>
+      <a href={SOCIAL.linkedin} target="_blank" rel="me noopener noreferrer" class={linkClass}>
+        {t('footer.linkedin')}
+      </a>
+      <a href={SOCIAL.github} target="_blank" rel="me noopener noreferrer" class={linkClass}>
+        {t('footer.github')}
+      </a>
+      <a href={`/${lang}/blog/`} class={linkClass}>
+        {t('footer.blog')}
+      </a>
+      <a href={`/${lang}/blog/rss.xml`} class={linkClass}>
+        {t('footer.rss')}
+      </a>
     </nav>
   </div>
 </footer>
