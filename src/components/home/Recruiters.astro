@@ -1,5 +1,5 @@
 ---
-import { CORE_STACK, RESUME_URL, SOCIAL } from '../../config/site';
+import { CORE_STACK, resumePageUrl, resumePdfUrl, SOCIAL } from '../../config/site';
 
 interface Props {
   labels: {
@@ -7,12 +7,14 @@ interface Props {
     title: string;
     body: string;
     resume: string;
+    viewResume: string;
     roles: { company: string; role: string; duration: string }[];
     stackLabel: string;
   };
+  lang: string;
 }
 
-const { labels } = Astro.props;
+const { labels, lang } = Astro.props;
 ---
 
 <section id="hiring" class="border-y border-border bg-surface-band">
@@ -22,13 +24,10 @@ const { labels } = Astro.props;
       <h2 class="text-balance text-subsection">{labels.title}</h2>
       <p class="max-w-md text-text-secondary">{labels.body}</p>
       <div class="flex flex-wrap gap-2.5">
-        <a
-          href={RESUME_URL}
-          data-cta="resume"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-md btn-light"
-        >
+        <a href={resumePageUrl(lang)} data-cta="resume-page" class="btn btn-md btn-light">
+          {labels.viewResume}
+        </a>
+        <a href={resumePdfUrl(lang)} data-cta="resume" download class="btn btn-md btn-ghost">
           {labels.resume}
         </a>
         <a

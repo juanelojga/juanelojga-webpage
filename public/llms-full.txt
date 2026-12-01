@@ -35,14 +35,25 @@ Containerized deployments, automated CI/CD, and infrastructure-as-code across AW
 
 ## Professional Experience
 
-### Upwork — Senior Frontend Engineer (2+ Years)
-Senior frontend engineering role on Upwork's platform. Associated project: Upwork Search Jobs.
+Full resume: https://www.juanelojga.com/en/resume/ (Spanish: https://www.juanelojga.com/es/resume/). PDF: https://www.juanelojga.com/documents/juan-almeida-resume-en.pdf
 
-### Narbox — Full-Stack Lead & Co-Founder (1.5 Years)
-Led full-stack development and co-founded the company. Built a package consolidation and global logistics platform.
+### Palo Alto Collaboration Company — Software Engineer (Jun 2026 – Present, remote)
+Full-stack product engineering on two live client platforms (Django/DRF, Next.js, PostgreSQL): multi-tenant access control on a compliance SaaS, role-based access control on a healthcare operations platform, release management, a LangGraph agent delivery system gated by an eval suite, a 365-spec Playwright suite, and AWS infrastructure as code with Terraform.
 
-### JuaneloJGAC Tech — Freelance Engineer & Consultant (Ongoing)
-Independent freelance engineering and consulting work across multiple domains.
+### Upwork — Senior Frontend Developer, Search & Discovery (May 2022 – May 2026, contract)
+Frontend delivery across Vue.js/Nuxt marketplace apps serving 800K+ monthly active users; led the PHP monolith to GraphQL microservices migration (35% faster API responses), AI-powered search experiences, A/B testing strategy and the move from Cypress to Playwright.
+
+### Intuit — Senior Software Engineer, Data Curation Platform (Oct 2021 – Mar 2022)
+React, Node.js and GraphQL data curation app; consolidated four APIs into one GraphQL interface; real-time dashboards.
+
+### Jobsity — Full-Stack Developer, staff augmentation (May 2017 – Oct 2021)
+Full-stack apps for multiple clients with React, TypeScript, Node.js, GraphQL, Django and React Native; led TypeScript adoption.
+
+### Earlier
+Dataprensa (2015–2017) and Palosanto Solutions (2011–2016): VoIP applications on Asterisk, PHP web apps, DevOps.
+
+### Certifications
+AWS Certified AI Practitioner (2025), AWS Certified Solutions Architect – Associate (2018), Zend Certified PHP Engineer (2014), LPIC-2 (2012).
 
 ## Featured Projects
 

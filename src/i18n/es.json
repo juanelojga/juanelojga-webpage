@@ -21,7 +21,8 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "blog": "Blog",
-    "rss": "Canal RSS"
+    "rss": "Canal RSS",
+    "resume": "Currículum"
   },
   "home": {
     "hero": {
@@ -262,16 +263,22 @@
     "hiring": {
       "eyebrow": "/ para reclutadores",
       "title": "¿Contratando para un equipo? Aquí va la versión corta.",
-      "body": "Ingeniero senior full-stack y de IA, abierto a contratos y a posiciones de tiempo completo. Trabajo en inglés y español.",
-      "resume": "Descargar currículum",
+      "body": "Ingeniero de software senior y líder técnico con más de 10 años en full-stack y backend, hoy enfocado en productos con LLM y sistemas agénticos. Abierto a contratos y a posiciones de tiempo completo, en inglés o español.",
+      "resume": "Descargar currículum (PDF)",
+      "viewResume": "Ver currículum completo",
       "roles": [
-        { "company": "Upwork", "role": "Senior Frontend Engineer", "duration": "2+ años" },
-        { "company": "Narbox", "role": "Líder Full-Stack y Cofundador", "duration": "1.5 años" },
         {
-          "company": "JuaneloJGAC Tech",
-          "role": "Ingeniero Freelance y Consultor",
-          "duration": "Actualidad"
-        }
+          "company": "Palo Alto Collaboration Company",
+          "role": "Ingeniero de Software",
+          "duration": "2026 – hoy"
+        },
+        {
+          "company": "Upwork",
+          "role": "Senior Frontend Developer, Search & Discovery",
+          "duration": "4 años"
+        },
+        { "company": "Intuit", "role": "Ingeniero de Software Senior", "duration": "2021 – 2022" },
+        { "company": "Jobsity", "role": "Desarrollador Full-Stack", "duration": "4.5 años" }
       ],
       "stackLabel": "Stack principal"
     },
@@ -318,10 +325,7 @@
       "getInTouch": "Agenda una llamada de 30 min",
       "backToPortfolio": "Volver al inicio"
     },
-    "next": {
-      "label": "Siguiente caso de estudio",
-      "cta": "Leer"
-    }
+    "next": { "label": "Siguiente caso de estudio", "cta": "Leer" }
   },
   "blog": {
     "eyebrow": "/ blog",
@@ -377,5 +381,151 @@
     "title": "Juan Almeida | Ingeniero de IA y Constructor de Productos",
     "description": "Juan Almeida es un ingeniero full-stack y de IA que convierte requerimientos de negocio en productos funcionales: agentes de IA, automatización, aplicaciones full-stack y la infraestructura para operarlos. Español e inglés.",
     "jobTitle": "Ingeniero Full Stack y de IA"
+  },
+  "resume": {
+    "seo": {
+      "title": "Currículum | Juan Almeida, Ingeniero Senior de IA y Full-Stack · Tech Lead",
+      "description": "Currículum de Juan Almeida: ingeniero senior de IA y full-stack y líder técnico con más de 10 años entregando productos, hoy construyendo productos con LLM y sistemas agénticos en producción. Experiencia en Upwork, Intuit y Jobsity."
+    },
+    "eyebrow": "/ currículum",
+    "name": "Juan Almeida",
+    "headline": "Ingeniero Senior de IA y Full-Stack · Tech Lead",
+    "tagline": "Construyo productos con LLM y sistemas agénticos que corren en producción, junto con las aplicaciones full-stack y la infraestructura en AWS que los rodean.",
+    "location": "Quito, Ecuador · Remoto",
+    "download": "Descargar PDF",
+    "otherLanguage": "English version (PDF)",
+    "bookCall": "Agenda una llamada",
+    "updated": "Actualizado en diciembre de 2026",
+    "headings": {
+      "summary": "Resumen",
+      "experience": "Experiencia",
+      "projects": "Casos de estudio destacados",
+      "skills": "Habilidades",
+      "certifications": "Certificaciones",
+      "education": "Educación",
+      "languages": "Idiomas"
+    },
+    "caseStudy": "Leer el caso de estudio",
+    "allCaseStudies": "Ver los {count} casos de estudio",
+    "summary": "Ingeniero senior de IA y full-stack y líder técnico con más de 10 años entregando productos en Python, TypeScript, React y Node. Hoy construyo productos con LLM y sistemas agénticos que corren en producción: un sistema de entrega en LangGraph validado con evals, control de acceso multi-tenant en SaaS y la infraestructura en AWS que los sostiene, gestionada con Terraform. Antes, cuatro años liderando el frontend de las superficies de búsqueda y descubrimiento de Upwork, con más de 800K usuarios activos al mes. Trabajo en remoto, en español e inglés.",
+    "experience": [
+      {
+        "company": "Palo Alto Collaboration Company",
+        "dates": "Jun 2026 – Actualidad",
+        "role": "Ingeniero de Software",
+        "type": "Tiempo completo · Remoto",
+        "bullets": [
+          "Construí y opero el sistema de entrega con agentes del equipo: una jerarquía en LangGraph que planifica tickets, los revisa con paneles de varios evaluadores, revisa pull requests y fusiona lo que aprueba, con checkpoints en Postgres y una suite de evals que valida cada cambio de prompt o modelo.",
+          "Entregué el control de acceso de dos plataformas de clientes en producción (Django/DRF, Next.js, PostgreSQL): alcance de registros multi-tenant con restricciones por plan y permisos en un SaaS de cumplimiento, y acceso basado en roles en una plataforma de operaciones de salud.",
+          "Entregué de punta a punta funciones de operaciones de salud: creación de órdenes con numeración secuencial, manejo de inventario y detección de procesos de ingreso de documentos colgados.",
+          "Responsable del tren de releases sobre tres ramas de larga vida, de una suite de 365 pruebas Playwright de caja negra y de la infraestructura como código en AWS con Terraform (VPC, EC2, RDS, ALB, Route 53, S3) para staging y producción."
+        ],
+        "stack": [
+          "Django/DRF",
+          "Next.js",
+          "PostgreSQL",
+          "LangGraph",
+          "Playwright",
+          "Terraform",
+          "AWS"
+        ]
+      },
+      {
+        "company": "Upwork",
+        "dates": "May 2022 – May 2026",
+        "role": "Senior Frontend Developer, Marketplace Engineering (Search & Discovery)",
+        "type": "Contrato · Remoto",
+        "bullets": [
+          "Lideré la entrega frontend de aplicaciones del marketplace en Vue.js/Nuxt (descubrimiento de talento, detalle de trabajos, verificación de perfiles, navegación) con más de 800K usuarios activos al mes.",
+          "Diseñé la migración de un monolito PHP heredado a microservicios GraphQL, reduciendo un 35% el tiempo de respuesta de la API y sumando observabilidad con CloudWatch y Datadog.",
+          "Construí búsqueda e insights de freelancers con IA, con manejo de fallbacks, orquestación de experimentos y recuperación de errores.",
+          "Lideré técnicamente iniciativas entre equipos con Producto, Diseño y Analítica: estrategia de pruebas A/B e iteración sobre la relevancia de búsqueda.",
+          "Modernicé las pruebas: más cobertura unitaria, de integración y E2E con Playwright, y lideré la migración fuera de Cypress."
+        ],
+        "stack": ["Vue.js", "Nuxt", "TypeScript", "GraphQL", "Playwright", "Datadog"]
+      },
+      {
+        "company": "Intuit",
+        "dates": "Oct 2021 – Mar 2022",
+        "role": "Ingeniero de Software Senior, Data Curation Platform",
+        "type": "Edmonton, Canadá",
+        "bullets": [
+          "Construí una aplicación de curación de datos en tiempo real para grandes conjuntos de datos en React, Node.js y GraphQL.",
+          "Unifiqué cuatro APIs separadas, entre sistemas internos y proveedores externos, en una sola interfaz GraphQL, reduciendo el tiempo de consulta.",
+          "Construí dashboards en tiempo real para stakeholders y mentoricé al equipo con revisiones de código, mejorando la calidad y la cobertura de pruebas."
+        ],
+        "stack": ["React", "Node.js", "GraphQL", "Jest", "Cypress"]
+      },
+      {
+        "company": "Jobsity",
+        "dates": "May 2017 – Oct 2021",
+        "role": "Desarrollador Full-Stack (Staff Augmentation)",
+        "type": "Quito, Ecuador",
+        "bullets": [
+          "Entregué aplicaciones full-stack para varios clientes en React, TypeScript, Node.js, GraphQL, Django, Laravel y Docker: visualizaciones en D3.js, dashboards de analítica financiera y de marketing, y apps móviles en React Native.",
+          "Lideré la adopción de TypeScript, diseñé arquitecturas para requerimientos complejos y trabajé directamente con ejecutivos en la dirección del producto."
+        ],
+        "stack": ["React", "TypeScript", "Node.js", "Django", "React Native", "D3.js"]
+      },
+      {
+        "company": "Dataprensa · Palosanto Solutions",
+        "dates": "Ago 2011 – May 2017",
+        "role": "Desarrollador de Software e Ingeniero VoIP",
+        "type": "Quito, Ecuador",
+        "bullets": [
+          "Construí aplicaciones VoIP sobre Asterisk y aplicaciones web en PHP, AngularJS y Ember.js; gestioné los flujos DevOps y los servidores Linux que las sostenían y asesoré a clientes externos en arquitectura y diseño de bases de datos."
+        ],
+        "stack": ["Asterisk", "PHP", "AngularJS", "Linux"]
+      }
+    ],
+    "skills": [
+      {
+        "label": "IA y LLM",
+        "items": "Agentes con LangGraph, MCP, RAG con pgvector, suites de evals, LangChain, Anthropic Claude, OpenAI, Gemini"
+      },
+      {
+        "label": "Lenguajes",
+        "items": "TypeScript, JavaScript, Python, Go, PHP"
+      },
+      {
+        "label": "Frontend",
+        "items": "React, Next.js, Vue.js, Nuxt, Astro, Tailwind CSS"
+      },
+      {
+        "label": "Backend y APIs",
+        "items": "Django/DRF, Node.js, FastAPI, NestJS, Express, GraphQL, REST, Celery, Prisma"
+      },
+      {
+        "label": "Datos",
+        "items": "PostgreSQL, Redis, MongoDB, Elasticsearch, DynamoDB"
+      },
+      {
+        "label": "Nube y DevOps",
+        "items": "AWS (EC2, RDS, Lambda, S3, ALB, Route 53, CloudWatch), Terraform, Docker, GitHub Actions, Datadog"
+      },
+      {
+        "label": "Pruebas",
+        "items": "Playwright, Vitest, Jest, Cypress"
+      }
+    ],
+    "education": {
+      "school": "Escuela Politécnica Nacional",
+      "degree": "Ingeniería en Electrónica",
+      "dates": "2011 – 2015 · Quito, Ecuador"
+    },
+    "languages": "Español (nativo) · Inglés (profesional)",
+    "certifications": [
+      {
+        "name": "AWS Certified AI Practitioner",
+        "issuer": "Amazon Web Services",
+        "date": "Oct 2025"
+      },
+      {
+        "name": "AWS Certified Solutions Architect – Associate",
+        "issuer": "Amazon Web Services",
+        "date": "Sep 2018"
+      }
+    ],
+    "earlierCertifications": "Anteriores: Zend Certified PHP Engineer (2014) · LPIC-2 Linux Professional (2012)"
   }
 }

@@ -9,7 +9,14 @@ export const BOOKING_URL = 'https://calendly.com/juanelojga/one-on-one-meeting';
 
 export const CONTACT_EMAIL = 'juanelojga@gmail.com';
 
-export const RESUME_URL = '/documents/resume.pdf';
+/** Resume PDFs, generated from /[lang]/resume/ by `pnpm generate:resume`. */
+export function resumePdfUrl(lang: string): string {
+  return `/documents/juan-almeida-resume-${lang === 'es' ? 'es' : 'en'}.pdf`;
+}
+
+export function resumePageUrl(lang: string): string {
+  return `/${lang}/resume/`;
+}
 
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/juan-almeida-03806367/',
@@ -19,15 +26,18 @@ export const SOCIAL = {
 export const CORE_STACK = [
   'TypeScript',
   'Python',
+  'Node.js',
   'React',
   'Next.js',
+  'Vue / Nuxt',
   'Django',
+  'GraphQL',
   'LangGraph',
   'RAG pipelines',
   'PostgreSQL',
   'AWS',
-  'Docker',
-  'CI/CD',
+  'Terraform',
+  'Playwright',
 ];
 
 export function mailtoHref(subject: string): string {

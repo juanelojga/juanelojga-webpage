@@ -91,16 +91,15 @@ const personSchema = {
   hasOccupation: [
     {
       '@type': 'Occupation',
-      name: 'Senior Frontend Engineer',
-      occupationLocation: { '@type': 'Country', name: 'United States' },
+      name: 'Software Engineer',
       description:
-        'Senior frontend engineering at Upwork, building search platforms handling millions of records.',
+        'Full-stack product engineering, release management and LangGraph agent delivery automation at Palo Alto Collaboration Company.',
     },
     {
       '@type': 'Occupation',
-      name: 'Full-Stack Lead & Co-Founder',
+      name: 'Senior Frontend Developer',
       description:
-        'Led full-stack development at Narbox, engineering logistics platforms with Django GraphQL and Next.js.',
+        'Search and discovery engineering at Upwork (2022–2026), serving 800K+ monthly active users.',
     },
     {
       '@type': 'Occupation',
@@ -110,12 +109,14 @@ const personSchema = {
     },
   ],
   worksFor: [
+    { '@type': 'Organization', name: 'Palo Alto Collaboration Company' },
     {
       '@type': 'Organization',
       name: 'JuaneloJGAC Tech',
       description: 'Freelance engineering and consulting',
     },
   ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Escuela Politécnica Nacional' },
 };
 
 const variant = Astro.props.variant ?? 'subpage';
