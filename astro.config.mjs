@@ -14,7 +14,12 @@ export default defineConfig({
   // Pages stay prerendered; the adapter only serves Keystatic's admin and API routes
   // (/keystatic, /api/keystatic) as Netlify Functions.
   output: 'static',
-  adapter: netlify({ imageCDN: false }), // keep build-time sharp images, as before
+  adapter: netlify({
+    imageCDN: false, // keep build-time sharp images, as before
+    // The site has no edge functions. Emulating them in `pnpm dev` starts a Deno server that
+    // fails on unsupported Deno flags and blocks every page with an error overlay.
+    devFeatures: { edgeFunctions: false },
+  }),
   integrations: [
     sitemap({ filter: page => !page.includes('/keystatic') }),
     partytown({
