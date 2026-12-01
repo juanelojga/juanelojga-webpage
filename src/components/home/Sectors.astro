@@ -1,0 +1,28 @@
+---
+interface Props {
+  labels: { label: string; items: string[] };
+}
+
+const { labels } = Astro.props;
+---
+
+<section aria-label={labels.label} class="frame-row bg-surface-band">
+  <div class="frame flex flex-col lg:flex-row">
+    <p class="border-b border-border px-4 py-4 text-sm text-text-secondary md:px-8 lg:w-56 lg:shrink-0 lg:border-b-0 lg:border-r lg:py-5">
+      {labels.label}
+    </p>
+    <ul
+      data-reveal-stagger="60"
+      class="grid flex-1 grid-cols-2 gap-px bg-border sm:grid-cols-3 lg:grid-cols-6"
+    >
+      {labels.items.map(item => (
+        <li
+          data-reveal="fade"
+          class="bg-surface-band px-3 py-4 text-center font-mono text-xs uppercase text-text-primary lg:py-5"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -4,6 +4,8 @@ import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import TableOfContents from '../../../components/blog/TableOfContents.astro';
 import CtaBand from '../../../components/CtaBand.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Arrow from '../../../components/Arrow.astro';
 import { Image } from 'astro:assets';
 import portrait from '../../../assets/images/hero-build-final.jpg';
 import { generateTableOfContents, getBilingualSlug, getPostSlug } from '../../../utils/blog';
@@ -149,18 +151,15 @@ const breadcrumbSchema = {
   alternatePath={alternatePath}
 >
   <article>
-    <!-- Post header -->
-    <header class="shell flex flex-col gap-5 pb-8 pt-8 md:pb-12 md:pt-14">
+    <PageHeader title={post.data.title} lead={post.data.summary}>
       <Breadcrumbs
+        slot="top"
         items={[
           { label: blog.breadcrumbHome, href: `/${lang}/` },
           { label: blog.breadcrumbBlog, href: `/${lang}/blog/` },
           { label: categoryLabel },
         ]}
       />
-      <h1 class="max-w-5xl text-balance text-page">{post.data.title}</h1>
-      <p class="max-w-3xl text-lead text-text-secondary">{post.data.summary}</p>
-
       <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1.5">
         <span class="flex items-center gap-3">
           <Image
@@ -173,7 +172,7 @@ const breadcrumbSchema = {
           />
           <span class="flex flex-col leading-snug">
             <span class="text-[15px] font-semibold">Juan Almeida</span>
-            <span class="font-mono text-xs text-text-muted">
+            <span class="font-mono text-xs uppercase text-text-muted">
               <time datetime={post.data.date.toISOString()}>{formattedDate}</time> · {readingTime}
             </span>
           </span>
@@ -194,24 +193,26 @@ const breadcrumbSchema = {
           </a>
         )}
       </div>
-    </header>
+    </PageHeader>
 
     <!-- Content with TOC -->
-    <div class="shell border-t border-border pb-14 md:pb-20">
-      <div class="flex flex-col gap-8 pt-8 md:pt-12 lg:flex-row lg:items-start lg:gap-[4.5rem]">
-        {toc.length > 0 && (
-          <aside class="hidden lg:sticky lg:top-28 lg:order-2 lg:block lg:w-72 lg:shrink-0">
-            <TableOfContents headings={toc} label={blog.tableOfContents} />
-          </aside>
-        )}
-
-        <div class="min-w-0 max-w-[46.25rem] flex-1 lg:order-1">
-          <div class="prose-blog prose max-w-none">
+    <div class="frame-row">
+      <div
+        class:list={[
+          'frame grid gap-px bg-border',
+          toc.length > 0 && 'lg:grid-cols-[minmax(0,1fr)_18rem]',
+        ]}
+      >
+        <div class="min-w-0 bg-surface-primary px-4 py-10 md:px-8 md:py-14 lg:px-12">
+          <div class="prose-blog prose max-w-[46.25rem]">
             <Content />
           </div>
 
           {post.data.sources?.length && (
-            <section class="mt-12 border-t border-border pt-8" aria-labelledby="research-sources">
+            <section
+              class="mt-12 max-w-[46.25rem] border-t border-border pt-8"
+              aria-labelledby="research-sources"
+            >
               <h2 id="research-sources" class="mb-4 text-xl font-semibold tracking-[-0.03em]">
                 {blog.sources}
               </h2>
@@ -234,7 +235,7 @@ const breadcrumbSchema = {
             </section>
           )}
 
-          <div class="mt-12">
+          <div class="mt-12 max-w-[46.25rem]">
             <CtaBand
               variant="card"
               title={blog.authorCta.title}
@@ -245,55 +246,65 @@ const breadcrumbSchema = {
             />
           </div>
         </div>
+
+        {toc.length > 0 && (
+          <aside class="hidden bg-surface-primary lg:block">
+            <div class="sticky top-28 px-6 py-14">
+              <TableOfContents headings={toc} label={blog.tableOfContents} />
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   </article>
 
   <!-- Prev/Next navigation -->
-  <nav aria-label={blog.morePosts} class="shell pb-14 md:pb-20">
-    <div class="grid gap-4 md:grid-cols-2">
-      {prevPost && (
-        <a
-          href={`/${lang}/blog/${getPostSlug(prevPost)}/`}
-          class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
-        >
-          <span class="font-mono text-[13px] text-text-muted">{blog.previousPost}</span>
-          <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
-            {prevPost.data.title}
-          </span>
-        </a>
+  <div aria-hidden="true" class="hatch"></div>
+  <nav aria-label={blog.morePosts} class="frame-row">
+    <div class="frame">
+      {(prevPost || nextPost) && (
+        <div class="grid gap-px border-b border-border bg-border md:grid-cols-2">
+          {prevPost && (
+            <a
+              href={`/${lang}/blog/${getPostSlug(prevPost)}/`}
+              class:list={[
+                'group flex flex-col gap-2.5 bg-surface-primary px-4 py-8 no-underline transition-colors hover:bg-surface-secondary md:px-8',
+                !nextPost && 'md:col-span-2',
+              ]}
+            >
+              <span class="font-mono text-xs uppercase text-text-muted">{blog.previousPost}</span>
+              <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] transition-colors group-hover:text-accent">
+                {prevPost.data.title}
+              </span>
+            </a>
+          )}
+          {nextPost && (
+            <a
+              href={`/${lang}/blog/${getPostSlug(nextPost)}/`}
+              class:list={[
+                'group flex flex-col gap-2.5 bg-surface-primary px-4 py-8 no-underline transition-colors hover:bg-surface-secondary md:px-8 md:text-right',
+                !prevPost && 'md:col-span-2',
+              ]}
+            >
+              <span class="font-mono text-xs uppercase text-text-muted">{blog.nextPost}</span>
+              <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] transition-colors group-hover:text-accent">
+                {nextPost.data.title}
+              </span>
+            </a>
+          )}
+        </div>
       )}
-      {nextPost && (
+      <div class="px-4 py-4 md:px-8">
         <a
-          href={`/${lang}/blog/${getPostSlug(nextPost)}/`}
-          class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
+          href={`/${lang}/blog/`}
+          class="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary no-underline transition-colors hover:text-accent"
         >
-          <span class="font-mono text-[13px] text-text-muted">{blog.nextPost}</span>
-          <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
-            {nextPost.data.title}
+          <span class="inline-flex rotate-180">
+            <Arrow size={14} />
           </span>
+          {blog.backToBlog}
         </a>
-      )}
+      </div>
     </div>
-    <a
-      href={`/${lang}/blog/`}
-      class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-text-soft underline underline-offset-4 transition-colors hover:text-accent"
-    >
-      <svg
-        aria-hidden="true"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M19 12H5"></path>
-        <path d="M11 18l-6-6 6-6"></path>
-      </svg>
-      {blog.backToBlog}
-    </a>
   </nav>
 </Layout>

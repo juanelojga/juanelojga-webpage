@@ -17,9 +17,14 @@ interface Props {
 const { labels, lang } = Astro.props;
 ---
 
-<section id="hiring" class="border-y border-border bg-surface-band">
-  <div class="shell grid gap-x-[4.5rem] gap-y-10 py-20 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-    <div data-reveal="left" class="flex flex-col gap-5">
+<div aria-hidden="true" class="hatch"></div>
+
+<section id="hiring" class="frame-row bg-surface-band">
+  <div class="frame grid lg:grid-cols-2">
+    <div
+      data-reveal="left"
+      class="flex flex-col gap-5 border-b border-border px-4 py-12 md:px-8 md:py-14 lg:border-b-0 lg:border-r"
+    >
       <span class="eyebrow">{labels.eyebrow}</span>
       <h2 class="text-balance text-subsection">{labels.title}</h2>
       <p class="max-w-md text-text-secondary">{labels.body}</p>
@@ -50,12 +55,12 @@ const { labels, lang } = Astro.props;
       </div>
     </div>
 
-    <div class="flex flex-col gap-7">
-      <ul data-reveal-stagger class="flex flex-col border-b border-border">
+    <div class="flex flex-col">
+      <ul data-reveal-stagger class="flex flex-1 flex-col">
         {labels.roles.map(role => (
           <li
             data-reveal
-            class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border py-4"
+            class="flex flex-1 flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-border px-4 py-5 md:px-8"
           >
             <span class="flex flex-col">
               <strong class="text-[1.1875rem] font-semibold tracking-[-0.02em]">
@@ -63,11 +68,15 @@ const { labels, lang } = Astro.props;
               </strong>
               <span class="text-[15px] text-text-secondary">{role.role}</span>
             </span>
-            <span class="font-mono text-[13px] text-text-muted">{role.duration}</span>
+            <span class="font-mono text-xs uppercase text-text-muted">{role.duration}</span>
           </li>
         ))}
       </ul>
-      <ul aria-label={labels.stackLabel} data-reveal-stagger="40" class="flex flex-wrap gap-2">
+      <ul
+        aria-label={labels.stackLabel}
+        data-reveal-stagger="40"
+        class="flex flex-wrap gap-2 px-4 py-6 md:px-8"
+      >
         {CORE_STACK.map(tech => (
           <li data-reveal="scale" class="chip">
             {tech}

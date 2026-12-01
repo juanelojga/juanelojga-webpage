@@ -17,43 +17,65 @@ interface Props {
 
 const { labels, noteLang } = Astro.props;
 const external = isExternalBooking();
+
+// Faint lines converging on the panel from both sides.
+const rays = [-120, 0, 120, 280, 440, 560, 680];
 ---
 
-<section id="contact" class="shell pb-14 md:pb-20">
-  <div
-    data-reveal="scale"
-    data-reveal-stagger="100"
-    class="relative flex flex-col items-start gap-6 overflow-hidden rounded-[2rem] bg-accent px-6 py-10 text-on-accent md:px-16 md:py-20 lg:px-20 lg:py-24"
-  >
-    <h2 data-reveal class="max-w-4xl text-balance text-hero">
-      {labels.title}
-    </h2>
-    <p data-reveal class="max-w-2xl text-lead">
-      {labels.body}
-    </p>
-    <div data-reveal class="flex flex-wrap items-center gap-x-3.5 gap-y-3">
-      <a
-        href={bookingHref(labels.emailSubject)}
-        data-cta="contact"
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
-        class="btn btn-dark"
+<div aria-hidden="true" class="hatch"></div>
+
+<section id="contact" class="frame-row">
+  <div class="frame relative flex justify-center overflow-hidden px-3 py-16 md:px-8 md:py-24">
+    <svg
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox="0 0 1056 560"
+      preserveAspectRatio="none"
+      fill="none"
+    >
+      <g stroke="#10171c">
+        {rays.map(y => (
+          <path d={`M0 ${y}L528 280M1056 ${y}L528 280`} />
+        ))}
+      </g>
+    </svg>
+
+    <div data-reveal="scale" class="brackets relative w-full max-w-[45rem]">
+      <div
+        data-reveal-stagger="100"
+        class="flex flex-col items-center gap-5 rounded-[1.75rem] border border-border-strong bg-surface-primary px-6 py-12 text-center md:px-14 md:py-14"
       >
-        {labels.primaryCta}
-        <Arrow />
-      </a>
-      {BOOKING_URL && (
-        <a
-          href={mailtoHref(labels.emailSubject)}
-          data-cta="contact-email"
-          class="btn btn-outline-dark"
-        >
-          {labels.emailCta}
-        </a>
-      )}
+        <h2 data-reveal class="max-w-xl text-balance text-section">
+          {labels.title}
+        </h2>
+        <p data-reveal class="max-w-[33rem] text-text-secondary">
+          {labels.body}
+        </p>
+        <div data-reveal class="mt-2 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={bookingHref(labels.emailSubject)}
+            data-cta="contact"
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            class="btn btn-accent"
+          >
+            {labels.primaryCta}
+            <Arrow />
+          </a>
+          {BOOKING_URL && (
+            <a
+              href={mailtoHref(labels.emailSubject)}
+              data-cta="contact-email"
+              class="btn btn-ghost"
+            >
+              {labels.emailCta}
+            </a>
+          )}
+        </div>
+        <p data-reveal="fade" lang={noteLang} class="font-mono text-xs text-text-secondary">
+          {labels.languageNote}
+        </p>
+      </div>
     </div>
-    <p data-reveal="fade" lang={noteLang} class="text-base">
-      {labels.languageNote}
-    </p>
   </div>
 </section>

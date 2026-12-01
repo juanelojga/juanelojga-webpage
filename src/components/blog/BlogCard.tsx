@@ -13,6 +13,7 @@ interface BlogCardProps {
   lang: string;
   categoryLabel: string;
   readingTimeLabel: string;
+  className?: string;
 }
 
 export function formatPostDate(date: string, lang: string): string {
@@ -24,20 +25,26 @@ export function formatPostDate(date: string, lang: string): string {
   });
 }
 
-export default function BlogCard({ post, lang, categoryLabel, readingTimeLabel }: BlogCardProps) {
+export default function BlogCard({
+  post,
+  lang,
+  categoryLabel,
+  readingTimeLabel,
+  className,
+}: BlogCardProps) {
   const readingTime = readingTimeLabel.replace('{minutes}', String(post.readingTime ?? 1));
 
   return (
-    <article className="h-full">
+    <article className={`h-full bg-surface-primary ${className ?? ''}`}>
       <a
         href={`/${lang}/blog/${post.slug}/`}
-        className="card flex h-full min-h-[15.5rem] flex-col gap-3.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
+        className="group flex h-full min-h-[16rem] flex-col gap-3.5 px-4 py-7 no-underline transition-colors hover:bg-surface-secondary md:px-8"
       >
-        <span className="font-mono text-[13px] text-text-muted">
+        <span className="font-mono text-xs uppercase text-text-muted">
           {categoryLabel} · <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> ·{' '}
           {readingTime}
         </span>
-        <h3 className="text-[1.4375rem] font-semibold leading-[1.18] tracking-[-0.03em] text-text-primary">
+        <h3 className="mt-4 text-xl font-medium leading-snug tracking-[-0.015em] text-text-primary transition-colors group-hover:text-accent">
           {post.title}
         </h3>
         <p className="line-clamp-3 text-[15px] text-text-secondary">{post.summary}</p>

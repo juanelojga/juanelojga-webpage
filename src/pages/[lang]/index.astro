@@ -2,15 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/home/Hero.astro';
 import Proof from '../../components/home/Proof.astro';
+import Sectors from '../../components/home/Sectors.astro';
 import Services from '../../components/home/Services.astro';
 import Process from '../../components/home/Process.astro';
 import CaseStudies from '../../components/home/CaseStudies.astro';
 import Recruiters from '../../components/home/Recruiters.astro';
 import Writing from '../../components/home/Writing.astro';
 import Contact from '../../components/home/Contact.astro';
+import CallDock from '../../components/home/CallDock.astro';
 import { getBlogPostsByLang, getPostSlug } from '../../utils/blog';
 import { projects } from '../../utils/projects';
-import { ctaHref, isExternalBooking } from '../../config/site';
 
 export async function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
@@ -29,8 +30,6 @@ const latestPosts = blogPosts.slice(0, 3).map(post => ({
 }));
 
 const canonicalBase = 'https://www.juanelojga.com';
-const bookHref = ctaHref(lang!);
-const bookExternal = isExternalBooking();
 
 // Structured data: ItemList of featured case studies
 const featured = projects.filter(p => p.featured);
@@ -98,9 +97,15 @@ const homepageStructuredData = [itemListSchema, serviceSchema, breadcrumbSchema,
 ---
 
 <Layout variant="homepage" structuredData={homepageStructuredData}>
-  <Hero labels={home.hero} bookHref={bookHref} bookExternal={bookExternal} />
+  <Hero labels={home.hero} emailSubject={home.contact.emailSubject} />
   <Proof labels={home.proof} />
-  <Services labels={home.services} />
+  <Sectors labels={home.sectors} />
+  <Services
+    labels={home.services}
+    work={home.work.items}
+    readCaseStudy={home.work.cta}
+    lang={lang!}
+  />
   <Process labels={home.process} />
   <CaseStudies labels={home.work} lang={lang!} />
   <Recruiters labels={home.hiring} lang={lang!} />
@@ -112,4 +117,9 @@ const homepageStructuredData = [itemListSchema, serviceSchema, breadcrumbSchema,
     posts={latestPosts}
   />
   <Contact labels={home.contact} noteLang={lang === 'en' ? 'es' : 'en'} />
+  <CallDock
+    labels={home.dock}
+    portraitAlt={home.hero.portraitAlt}
+    emailSubject={home.contact.emailSubject}
+  />
 </Layout>

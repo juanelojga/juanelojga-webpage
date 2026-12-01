@@ -273,7 +273,8 @@
   }
 
   .card-link:hover .card-zoom,
-  a.card:hover .card-zoom {
+  a.card:hover .card-zoom,
+  a.group:hover .card-zoom {
     transform: scale(1.04);
   }
 
@@ -310,6 +311,51 @@
       linear-gradient(#131b22 1px, transparent 1px),
       linear-gradient(90deg, #131b22 1px, transparent 1px);
     background-size: 64px 64px;
+  }
+
+  /* Homepage frame: full-width rows split by hairlines, with a centred column
+     whose side borders run the length of the page. */
+  .frame-row {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .frame {
+    width: calc(100% - 2rem);
+    max-width: 72rem;
+    margin-inline: auto;
+    border-inline: 1px solid var(--color-border);
+  }
+
+  /* Diagonal-hatched spacer band between sections. */
+  .hatch {
+    height: 2.75rem;
+    border-bottom: 1px solid var(--color-border);
+    background: repeating-linear-gradient(135deg, #141c22 0 1px, transparent 1px 9px);
+  }
+
+  /* Four corner marks around a panel. */
+  .brackets {
+    --bracket: color-mix(in srgb, var(--color-accent) 70%, transparent);
+    position: relative;
+    padding: 0.875rem;
+    background:
+      linear-gradient(var(--bracket), var(--bracket)) top left / 14px 1px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) top left / 1px 14px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) top right / 14px 1px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) top right / 1px 14px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) bottom left / 14px 1px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) bottom left / 1px 14px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) bottom right / 14px 1px no-repeat,
+      linear-gradient(var(--bracket), var(--bracket)) bottom right / 1px 14px no-repeat;
+  }
+
+  /* Small grid texture for illustration wells. */
+  .grid-fine {
+    background-color: var(--color-surface-band);
+    background-image:
+      linear-gradient(#121a20 1px, transparent 1px),
+      linear-gradient(90deg, #121a20 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }
 
