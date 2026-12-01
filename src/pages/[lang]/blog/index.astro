@@ -1,8 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import BlogIndex from '../../../components/blog/BlogIndex';
-import { getBlogPostsByLang, getUniqueTags, POSTS_PER_PAGE } from '../../../utils/blog';
+import CtaBand from '../../../components/CtaBand.astro';
+import { getBlogPostsByLang, getUniqueCategories, POSTS_PER_PAGE } from '../../../utils/blog';
 
 export async function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
@@ -13,7 +13,7 @@ const t = await import(`../../../i18n/${lang}.json`).then(m => m.default);
 const blog = t.blog;
 
 const posts = await getBlogPostsByLang(lang as 'en' | 'es');
-const tags = getUniqueTags(posts);
+const categories = getUniqueCategories(posts);
 
 const canonicalBase = 'https://www.juanelojga.com';
 const canonicalUrl = `${canonicalBase}/${lang}/blog/`;
@@ -40,7 +40,7 @@ const collectionPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   '@id': canonicalUrl,
-  name: blog.sectionTitle,
+  name: blog.title,
   description: blog.subtitle,
   url: canonicalUrl,
   isPartOf: { '@id': `${canonicalBase}/#website` },
@@ -72,11 +72,14 @@ const blogLabels = {
   filterAll: blog.filterAll,
   filterByTag: blog.filterByTag,
   noPostsFound: blog.noPostsFound,
-  readMore: blog.readMore,
   readingTime: blog.readingTime,
   previousPage: blog.previousPage,
   nextPage: blog.nextPage,
   pageOf: blog.pageOf,
+  pagination: blog.pagination,
+  latest: blog.latest,
+  readPost: blog.readPost,
+  categories: blog.categories,
 };
 ---
 
@@ -86,31 +89,30 @@ const blogLabels = {
   canonicalUrl={canonicalUrl}
   structuredData={[breadcrumbSchema, collectionPageSchema]}
 >
-  <div class="bg-surface-primary">
-    <div class="mx-auto max-w-5xl px-6 pt-8">
-      <Breadcrumbs
-        items={[{ label: blog.breadcrumbHome, href: `/${lang}/` }, { label: blog.breadcrumbBlog }]}
-      />
-    </div>
+  <header class="shell flex flex-col gap-6 pb-8 pt-12 md:pt-20">
+    <span class="eyebrow">{blog.eyebrow}</span>
+    <h1 class="max-w-4xl text-balance text-page">{blog.title}</h1>
+    <p class="max-w-2xl text-lead text-text-secondary">{blog.subtitle}</p>
+  </header>
 
-    <header class="mx-auto max-w-5xl px-6 pb-8 pt-12">
-      <h1 class="mb-3 font-mono text-section font-bold text-text-primary">
-        {blog.sectionTitle}
-      </h1>
-      <p class="max-w-2xl text-body leading-relaxed text-text-secondary">
-        {blog.subtitle}
-      </p>
-    </header>
+  <section class="shell pb-14 md:pb-20">
+    <BlogIndex
+      client:load
+      posts={serializedPosts}
+      categories={categories}
+      lang={lang!}
+      labels={blogLabels}
+      postsPerPage={POSTS_PER_PAGE}
+    />
+  </section>
 
-    <section class="mx-auto max-w-5xl px-6 pb-20">
-      <BlogIndex
-        client:visible
-        posts={serializedPosts}
-        tags={tags}
-        lang={lang!}
-        labels={blogLabels}
-        postsPerPage={POSTS_PER_PAGE}
-      />
-    </section>
-  </div>
+  <section class="shell pb-14 md:pb-20">
+    <CtaBand
+      title={blog.cta.title}
+      body={blog.cta.body}
+      button={blog.cta.button}
+      lang={lang!}
+      location="blog-index"
+    />
+  </section>
 </Layout>

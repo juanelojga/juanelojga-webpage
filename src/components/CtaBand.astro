@@ -1,0 +1,46 @@
+---
+import Arrow from './Arrow.astro';
+import { ctaHref, isExternalBooking } from '../config/site';
+
+interface Props {
+  title: string;
+  body: string;
+  button: string;
+  lang: string;
+  location: string;
+  /** "band" is the wide strip under listings; "card" sits inside an article column. */
+  variant?: 'band' | 'card';
+}
+
+const { title, body, button, lang, location, variant = 'band' } = Astro.props;
+const external = isExternalBooking();
+---
+
+<div
+  class:list={[
+    'not-prose flex flex-col gap-5 bg-accent text-on-accent sm:flex-row sm:items-center sm:justify-between sm:gap-8',
+    variant === 'band' ? 'rounded-[28px] p-7 md:p-12' : 'rounded-3xl p-6 md:p-9',
+  ]}
+>
+  <div class="flex min-w-0 flex-col gap-2">
+    <h2
+      class:list={[
+        'font-semibold leading-[1.05] tracking-[-0.04em]',
+        variant === 'band' ? 'text-subsection' : 'text-2xl',
+      ]}
+    >
+      {title}
+    </h2>
+    <p class="max-w-xl text-base">{body}</p>
+  </div>
+  <a
+    href={ctaHref(lang)}
+    data-cta={location}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    class:list={['btn btn-dark shrink-0 self-start sm:self-auto', variant === 'card' && 'btn-md']}
+  >
+    {button}
+    <Arrow />
+  </a>
+</div>

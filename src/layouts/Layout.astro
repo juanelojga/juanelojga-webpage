@@ -24,6 +24,8 @@ interface Props {
   ogType?: string;
   articleMeta?: ArticleMeta;
   keywords?: string;
+  /** Path of this page in the other locale (for the language switch). */
+  alternatePath?: string;
 }
 
 const t = useTranslations(Astro);
@@ -139,42 +141,27 @@ const profilePageSchema = isHomepage
       '@id': `${canonicalBase}/${lang}/#profilepage`,
       mainEntity: { '@id': `${canonicalBase}/#person` },
       dateCreated: '2024-01-01',
-      dateModified: '2026-03-31',
+      dateModified: '2026-12-01',
     }
   : null;
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="build">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <!-- Inline theme detection — runs before first paint to prevent FOUC -->
-    <script is:inline>
-      (function () {
-        function syncTheme() {
-          var t = localStorage.getItem('theme');
-          if (t === 'build' || t === 'after-hours') {
-            document.documentElement.setAttribute('data-theme', t);
-          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.setAttribute('data-theme', 'after-hours');
-          }
-        }
-        syncTheme();
-        document.addEventListener('astro:after-swap', syncTheme);
-      })();
-    </script>
     <GoogleAnalytics />
     <meta name="description" content={pageDescription} />
     <meta name="author" content="Juan Almeida" />
-    <meta name="date" content="2026-03-31" />
-    <meta name="last-modified" content="2026-03-31" />
+    <meta name="date" content="2026-12-01" />
+    <meta name="last-modified" content="2026-12-01" />
     <link rel="author" href="/humans.txt" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#06090b" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={pageCanonicalUrl} />
     <meta property="og:title" content={pageTitle} />
@@ -235,15 +222,7 @@ const profilePageSchema = isHomepage
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
     />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
@@ -252,24 +231,66 @@ const profilePageSchema = isHomepage
     <ClientRouter />
   </head>
   <body class="bg-surface-primary font-display text-text-primary">
-    <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
-    {
-      isHomepage ? (
-        <div class="flex min-h-screen flex-col lg:flex-row">
-          <slot name="rail" />
-          <main id="main" class="flex-1 lg:order-first">
-            <slot />
-          </main>
-        </div>
-      ) : (
-        <>
-          <Navbar />
-          <main id="main">
-            <slot />
-          </main>
-          <Footer />
-        </>
-      )
-    }
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
+      >{t('navbar.skip')}</a
+    >
+    <Navbar alternatePath={Astro.props.alternatePath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Reveal-on-scroll and CTA click tracking.
+      // Content is visible by default: an element is only hidden once this script has
+      // armed an observer for it, so a failed script can never leave a section blank.
+      function initPage() {
+        const pending = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+          el => !el.dataset.revealArmed
+        );
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if ('IntersectionObserver' in window && !reduceMotion) {
+          const observer = new IntersectionObserver(
+            entries => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.remove('reveal-pending');
+                  observer.unobserve(entry.target);
+                }
+              }
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+          );
+          for (const el of pending) {
+            el.dataset.revealArmed = 'true';
+            // Leave anything already on screen alone so it never flickers.
+            if (el.getBoundingClientRect().top < window.innerHeight) continue;
+            el.classList.add('reveal-pending');
+            observer.observe(el);
+          }
+        }
+
+        document.querySelectorAll<HTMLElement>('[data-cta]').forEach(el => {
+          if (el.dataset.ctaArmed) return;
+          el.dataset.ctaArmed = 'true';
+          el.addEventListener('click', () => {
+            const gtag = (window as any).gtag;
+            if (typeof gtag === 'function') {
+              gtag('event', 'cta_click', {
+                cta_location: el.dataset.cta,
+                page_path: window.location.pathname,
+              });
+            }
+          });
+        });
+      }
+
+      // Run now, and again after every client-side navigation.
+      initPage();
+      document.addEventListener('astro:page-load', initPage);
+    </script>
   </body>
 </html>

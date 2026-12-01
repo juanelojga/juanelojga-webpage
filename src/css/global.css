@@ -2,49 +2,81 @@
 
 @plugin '@tailwindcss/typography';
 
+/* =============================================
+   Design Tokens — single dark theme, violet accent
+   ============================================= */
+
 @theme inline {
-  --color-primary: var(--color-signal-primary);
-  --color-surface-primary: var(--color-surface-primary);
-  --color-surface-secondary: var(--color-surface-secondary);
-  --color-surface-tertiary: var(--color-surface-tertiary);
-  --color-signal-primary: var(--color-signal-primary);
-  --color-signal-secondary: var(--color-signal-secondary);
-  --color-signal-warm: var(--color-signal-warm);
-  --color-text-primary: var(--color-text-primary);
-  --color-text-secondary: var(--color-text-secondary);
-  --color-text-inverse: var(--color-text-inverse);
-  --color-border: var(--color-border);
-  --color-status-success: var(--color-status-success);
-  --color-status-success-muted: var(--color-status-success-muted);
-  --color-status-error: var(--color-status-error);
-  --color-status-error-muted: var(--color-status-error-muted);
+  --color-surface-primary: #06090b;
+  --color-surface-secondary: #0d1216;
+  --color-surface-tertiary: #121920;
+  --color-surface-band: #0a0e12;
 
-  --font-display: Inter, sans-serif;
-  --font-mono: JetBrains Mono, monospace;
+  --color-accent: #9b8cff;
+  --color-accent-soft: #b4a8ff;
+  --color-on-accent: #0c0822;
+  --color-primary: #9b8cff;
+  --color-signal-primary: #9b8cff;
+  --color-signal-secondary: #b4a8ff;
+  --color-signal-warm: #ffb938;
 
-  --text-hero: clamp(2rem, 5vw + 1rem, 5.5rem);
-  --text-hero--line-height: 1.05;
-  --text-hero--letter-spacing: -0.02em;
-  --text-hero--font-weight: 700;
-  --text-section: clamp(1.625rem, 2.5vw + 1rem, 3rem);
-  --text-section--line-height: 1.15;
-  --text-section--letter-spacing: -0.01em;
+  --color-text-primary: #eef3f5;
+  --color-text-body: #d5dde4;
+  --color-text-secondary: #b4c0cb;
+  --color-text-soft: #c5cfd8;
+  --color-text-muted: #9ba9b5;
+  --color-text-inverse: #0c0822;
+
+  --color-border: #1e2830;
+  --color-border-strong: #2a3640;
+  --color-border-bright: #3a4854;
+
+  --color-status-success: #4ade80;
+  --color-status-success-muted: #052e16;
+  --color-status-error: #f87171;
+  --color-status-error-muted: #450a0a;
+
+  --font-display: Geist, Inter, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-hero: clamp(2.625rem, 6.2vw + 0.5rem, 5.75rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.045em;
+  --text-hero--font-weight: 600;
+  --text-page: clamp(2.125rem, 4.4vw + 0.5rem, 4.5rem);
+  --text-page--line-height: 1;
+  --text-page--letter-spacing: -0.045em;
+  --text-page--font-weight: 600;
+  --text-section: clamp(2rem, 3.4vw + 0.75rem, 3.625rem);
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.04em;
   --text-section--font-weight: 600;
-  --text-label: clamp(0.875rem, 0.5vw + 0.75rem, 1.125rem);
+  --text-subsection: clamp(1.75rem, 2.6vw + 0.75rem, 2.875rem);
+  --text-subsection--line-height: 1.05;
+  --text-subsection--letter-spacing: -0.04em;
+  --text-subsection--font-weight: 600;
+  --text-card: clamp(1.375rem, 1.2vw + 1rem, 1.9375rem);
+  --text-card--line-height: 1.12;
+  --text-card--letter-spacing: -0.03em;
+  --text-card--font-weight: 600;
+  --text-lead: clamp(1.0625rem, 0.5vw + 0.95rem, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-label: 1.0625rem;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.02em;
   --text-label--font-weight: 500;
-  --text-body: clamp(1rem, 0.25vw + 0.875rem, 1.25rem);
-  --text-body--line-height: 1.65;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
   --text-body--font-weight: 400;
-  --text-meta: clamp(0.75rem, 0.15vw + 0.7rem, 0.9375rem);
+  --text-meta: 0.8125rem;
   --text-meta--line-height: 1.5;
-  --text-meta--letter-spacing: 0.01em;
   --text-meta--font-weight: 400;
 
-  --radius: 0.25rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2rem;
   --radius-full: 9999px;
 
   --animate-menu-slide-down: menu-slide-down 0.2s ease-out;
@@ -61,138 +93,200 @@
   }
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    color-scheme: dark;
+    background: var(--color-surface-primary);
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 }
 
 /* =============================================
-   Design Tokens — Dual Theme System
-   Build Mode (light) / After Hours (dark)
+   Shared building blocks
    ============================================= */
 
-/* Default: Build Mode (light theme) */
-:root,
-[data-theme='build'] {
-  --color-surface-primary: #f5f5f0;
-  --color-surface-secondary: #e8e6e1;
-  --color-surface-tertiary: #d4d2cd;
-  --color-signal-primary: #008f47;
-  --color-signal-secondary: #0099cc;
-  --color-signal-warm: #b8942e;
-  --color-text-primary: #1a1a1a;
-  --color-text-secondary: #636b78;
-  --color-text-inverse: #f5f5f0;
-  --color-border: #d1d5db;
-  --color-status-success: #16a34a;
-  --color-status-success-muted: #f0fdf4;
-  --color-status-error: #dc2626;
-  --color-status-error-muted: #fef2f2;
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+  }
 
-  /* Decorative signal variants (full vibrancy, not for text on light bg) */
-  --color-signal-primary-vivid: #00ff80;
-  --color-signal-secondary-vivid: #00d4ff;
-}
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-accent);
+  }
 
-/* After Hours (dark theme) */
-[data-theme='after-hours'] {
-  --color-surface-primary: #1a1a1a;
-  --color-surface-secondary: #2a2a2e;
-  --color-surface-tertiary: #1e3a3a;
-  --color-signal-primary: #00ff80;
-  --color-signal-secondary: #00e5ff;
-  --color-signal-warm: #e5b85c;
-  --color-text-primary: #f0f0eb;
-  --color-text-secondary: #9ca3af;
-  --color-text-inverse: #1a1a1a;
-  --color-border: #3f3f46;
-  --color-status-success: #22c55e;
-  --color-status-success-muted: #052e16;
-  --color-status-error: #f87171;
-  --color-status-error-muted: #450a0a;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
 
-  --color-signal-primary-vivid: #00ff80;
-  --color-signal-secondary-vivid: #00e5ff;
-}
+  .btn:active {
+    transform: scale(0.98);
+  }
 
-/* System preference fallback (before JS sets data-theme) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --color-surface-primary: #1a1a1a;
-    --color-surface-secondary: #2a2a2e;
-    --color-surface-tertiary: #1e3a3a;
-    --color-signal-primary: #00ff80;
-    --color-signal-secondary: #00e5ff;
-    --color-signal-warm: #e5b85c;
-    --color-text-primary: #f0f0eb;
-    --color-text-secondary: #9ca3af;
-    --color-text-inverse: #1a1a1a;
-    --color-border: #3f3f46;
-    --color-status-success: #22c55e;
-    --color-status-success-muted: #052e16;
-    --color-status-error: #f87171;
-    --color-status-error-muted: #450a0a;
+  .btn-sm {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+  }
 
-    --color-signal-primary-vivid: #00ff80;
-    --color-signal-secondary-vivid: #00e5ff;
+  .btn-md {
+    min-height: 3rem;
+    padding-inline: 1.375rem;
+    font-size: 1rem;
+  }
+
+  .btn-accent {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .btn-accent:hover {
+    background: var(--color-accent-soft);
+  }
+
+  .btn-ghost {
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-bright);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .btn-light {
+    background: var(--color-text-primary);
+    color: var(--color-surface-primary);
+  }
+
+  .btn-light:hover {
+    background: #ffffff;
+  }
+
+  .btn-dark {
+    background: var(--color-surface-primary);
+    color: var(--color-text-primary);
+  }
+
+  .btn-dark:hover {
+    background: #000000;
+  }
+
+  .btn-outline-dark {
+    border: 1.5px solid var(--color-on-accent);
+    color: var(--color-on-accent);
+  }
+
+  .btn-outline-dark:hover {
+    background: color-mix(in srgb, var(--color-on-accent) 10%, transparent);
+  }
+
+  .card {
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 1.5rem;
+  }
+
+  a.card,
+  .card-link {
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  a.card:hover,
+  .card-link:hover {
+    border-color: var(--color-accent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-soft);
+    background: var(--color-surface-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .chip-sm {
+    font-size: 0.75rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 0.375rem;
+    background: transparent;
+    border-color: var(--color-border-strong);
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(#131b22 1px, transparent 1px),
+      linear-gradient(90deg, #131b22 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 }
 
 /* =============================================
-   Base Styles
+   Reveal on scroll (progressive enhancement)
    ============================================= */
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Theme transition — choreographed surface swap (surfaces first, then accents) */
-[data-theme] body {
+[data-reveal] {
   transition:
-    background-color 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Surface elements transition slightly faster (leading the swap) */
-[data-theme] .bg-surface-primary,
-[data-theme] .bg-surface-secondary,
-[data-theme] .bg-surface-tertiary {
-  transition:
-    background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
 }
-
-/* Accent/signal colors transition after surfaces settle */
-[data-theme] .text-signal-primary,
-[data-theme] .text-signal-secondary,
-[data-theme] .border-signal-primary {
-  transition:
-    color 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
-    border-color 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
-}
-
-/* Text transitions at body pace */
-[data-theme] .text-text-primary,
-[data-theme] .text-text-secondary {
-  transition: color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* =============================================
-   Reduced Motion
-   ============================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -203,239 +297,46 @@ html {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
 
-/* =============================================
-   TODO Rail Animations
-   ============================================= */
-
-@keyframes rail-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-.rail-pulse {
-  animation: rail-pulse 2s ease-in-out infinite;
-}
-
-/* =============================================
-   Hero Character Reveal Animation
-   ============================================= */
-
-@keyframes hero-char-flash {
-  0% {
-    color: var(--color-signal-primary);
-    opacity: 0.6;
-  }
-  40% {
-    color: var(--color-signal-primary);
-    opacity: 1;
-  }
-  100% {
-    color: var(--color-text-primary);
-    opacity: 1;
-  }
-}
-
-.hero-char {
-  display: inline-block;
-  will-change: opacity, color;
-}
-
-.hero-char-reveal {
-  animation: hero-char-flash 0.4s ease-out forwards;
-}
-
-/* =============================================
-   Hero Portrait Reveal
-   ============================================= */
-
-.hero-portrait-hidden {
-  clip-path: inset(50% 50% 50% 50% round 12px);
-  opacity: 0;
-  transition:
-    clip-path 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    opacity 0.5s ease-out;
-}
-
-.hero-portrait-revealed {
-  clip-path: inset(0% 0% 0% 0% round 12px);
-  opacity: 1;
-  transition:
-    clip-path 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    opacity 0.5s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-char-reveal {
-    animation: none;
-    color: var(--color-text-primary);
-    opacity: 1;
-  }
-
-  .hero-portrait-hidden,
-  .hero-portrait-revealed {
-    clip-path: none;
-    transition: opacity 0.15s ease-out;
-  }
-
-  .hero-portrait-revealed {
-    opacity: 1;
-  }
-}
-
-/* =============================================
-   Inheritance Section Animations
-   ============================================= */
-
-/* Panel reveal: fade + slide up */
-@keyframes inheritance-panel-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Connector draw: vertical line grows from top */
-@keyframes inheritance-connector-draw {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-/* Override border pulse: signal-primary trace, 2 pulses then settle */
-@keyframes inheritance-border-pulse {
-  0% {
-    border-color: var(--color-signal-primary);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-signal-primary) 20%, transparent);
-  }
-  25% {
-    border-color: var(--color-signal-primary);
-    box-shadow: 0 0 12px 0 color-mix(in srgb, var(--color-signal-primary) 15%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-  75% {
-    border-color: var(--color-signal-primary);
-    box-shadow: 0 0 8px 0 color-mix(in srgb, var(--color-signal-primary) 10%, transparent);
-  }
-  100% {
-    border-color: var(--color-signal-primary);
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-
-/* Initial hidden state for choreographed panels */
-.inheritance-hidden {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-/* Revealed state triggered by IntersectionObserver */
-.inheritance-revealed {
-  animation: inheritance-panel-reveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Connector initial + animated states */
-.inheritance-connector-hidden {
-  transform: scaleY(0);
-  transform-origin: top;
-}
-
-.inheritance-connector-revealed {
-  animation: inheritance-connector-draw 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transform-origin: top;
-}
-
-/* Override border pulse class */
-.inheritance-border-pulse {
-  animation: inheritance-border-pulse 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Trait-linked highlight (electric cyan emphasis) */
-.inheritance-trait-linked {
-  border-color: var(--color-signal-secondary) !important;
-  box-shadow: 0 0 8px 0 rgba(0, 229, 255, 0.1);
-  transition:
-    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Dimmed state when another element is focused */
-.inheritance-dimmed {
-  opacity: 0.5;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Reduced motion overrides for inheritance animations */
-@media (prefers-reduced-motion: reduce) {
-  .inheritance-hidden {
-    opacity: 0;
-    transform: none;
-  }
-
-  .inheritance-revealed {
-    animation: none;
+  [data-reveal].reveal-pending {
     opacity: 1;
     transform: none;
-    transition: opacity 0.15s ease-out;
-  }
-
-  .inheritance-connector-hidden {
-    transform: none;
-  }
-
-  .inheritance-connector-revealed {
-    animation: none;
-    transform: scaleY(1);
-    transition: opacity 0.15s ease-out;
-  }
-
-  .inheritance-border-pulse {
-    animation: none;
-    border-color: var(--color-signal-primary);
   }
 }
 
 /* =============================================
-   Blog Prose — Theme-Aware Typography
+   Blog prose
    ============================================= */
 
 .prose-blog {
-  --tw-prose-body: var(--color-text-primary);
+  --tw-prose-body: var(--color-text-body);
   --tw-prose-headings: var(--color-text-primary);
   --tw-prose-lead: var(--color-text-secondary);
-  --tw-prose-links: var(--color-signal-primary);
+  --tw-prose-links: var(--color-accent);
   --tw-prose-bold: var(--color-text-primary);
-  --tw-prose-counters: var(--color-text-secondary);
-  --tw-prose-bullets: var(--color-signal-primary);
+  --tw-prose-counters: var(--color-text-muted);
+  --tw-prose-bullets: var(--color-accent);
   --tw-prose-hr: var(--color-border);
   --tw-prose-quotes: var(--color-text-secondary);
-  --tw-prose-quote-borders: var(--color-signal-primary);
-  --tw-prose-captions: var(--color-text-secondary);
-  --tw-prose-code: var(--color-signal-primary);
-  --tw-prose-pre-code: var(--color-text-primary);
-  --tw-prose-pre-bg: var(--color-surface-secondary);
-  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: var(--color-text-muted);
+  --tw-prose-code: var(--color-accent-soft);
+  --tw-prose-pre-code: var(--color-text-body);
+  --tw-prose-pre-bg: var(--color-surface-band);
+  --tw-prose-th-borders: var(--color-border-strong);
   --tw-prose-td-borders: var(--color-border);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.prose-blog :where(h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  scroll-margin-top: 6rem;
 }
 
 .prose-blog a {
-  text-decoration-color: color-mix(in srgb, var(--color-signal-primary) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
   text-underline-offset: 3px;
   transition:
     color 0.2s ease,
@@ -443,18 +344,29 @@ html {
 }
 
 .prose-blog a:hover {
-  text-decoration-color: var(--color-signal-primary);
+  text-decoration-color: var(--color-accent);
 }
 
 .prose-blog code:not(pre code) {
   padding: 0.15em 0.4em;
-  border-radius: 0.25rem;
-  background: var(--color-surface-secondary);
+  border-radius: 0.375rem;
+  background: var(--color-surface-tertiary);
   font-size: 0.875em;
+  font-weight: 500;
+}
+
+.prose-blog code:not(pre code)::before,
+.prose-blog code:not(pre code)::after {
+  content: none;
 }
 
 .prose-blog pre {
   overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface-band) !important;
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
 .prose-blog blockquote {
@@ -462,27 +374,13 @@ html {
   border-left-width: 3px;
 }
 
-/* =============================================
-   Shiki Dual-Theme Toggle
-   ============================================= */
-
-[data-theme='build'] .shiki .dark {
-  display: none;
+.prose-blog hr {
+  margin-block: 2em;
 }
 
-[data-theme='after-hours'] .shiki .light {
-  display: none;
-}
-
-/* System preference fallback for Shiki */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .shiki .dark {
-    display: none;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .shiki .light {
-    display: none;
-  }
+/* Faded grid texture on the featured blog card */
+.featured-grid {
+  background-size: 48px 48px;
+  mask-image: linear-gradient(120deg, transparent 40%, #000);
+  -webkit-mask-image: linear-gradient(120deg, transparent 40%, #000);
 }

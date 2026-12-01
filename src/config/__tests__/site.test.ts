@@ -1,0 +1,41 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+
+afterEach(() => {
+  vi.resetModules();
+  vi.doUnmock('../site');
+});
+
+describe('site contact config', () => {
+  it('builds a mailto link with an encoded subject', async () => {
+    const { mailtoHref, CONTACT_EMAIL } = await import('../site');
+    expect(mailtoHref('Project inquiry & more')).toBe(
+      `mailto:${CONTACT_EMAIL}?subject=Project%20inquiry%20%26%20more`
+    );
+  });
+
+  it('never leaves a "Book a call" button without a destination', async () => {
+    const { BOOKING_URL, bookingHref, ctaHref, mailtoHref } = await import('../site');
+    if (BOOKING_URL) {
+      expect(BOOKING_URL).toMatch(/^https:\/\//);
+      expect(bookingHref('x')).toBe(BOOKING_URL);
+      expect(ctaHref('en')).toBe(BOOKING_URL);
+    } else {
+      expect(bookingHref('x')).toBe(mailtoHref('x'));
+      expect(ctaHref('en')).toBe('/en/#contact');
+      expect(ctaHref('es')).toBe('/es/#contact');
+    }
+  });
+
+  it('treats only http(s) scheduling links as external', async () => {
+    const { BOOKING_URL, isExternalBooking } = await import('../site');
+    expect(isExternalBooking()).toBe(BOOKING_URL.startsWith('http'));
+  });
+
+  it('points the resume and profiles at real destinations', async () => {
+    const { RESUME_URL, SOCIAL, CORE_STACK } = await import('../site');
+    expect(RESUME_URL).toBe('/documents/resume.pdf');
+    expect(SOCIAL.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\//);
+    expect(SOCIAL.github).toMatch(/^https:\/\/github\.com\//);
+    expect(CORE_STACK.length).toBeGreaterThan(0);
+  });
+});

@@ -3,6 +3,9 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import TableOfContents from '../../../components/blog/TableOfContents.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import portrait from '../../../assets/images/hero-build-final.jpg';
 import { generateTableOfContents, getBilingualSlug } from '../../../utils/blog';
 
 export async function getStaticPaths() {
@@ -45,12 +48,18 @@ const canonicalUrl = `${canonicalBase}/${lang}/blog/${slug}/`;
 
 const formattedDate = post.data.date.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
   year: 'numeric',
-  month: 'long',
+  month: 'short',
   day: 'numeric',
+  timeZone: 'UTC',
 });
 
+const categoryLabel =
+  (blog.categories as Record<string, string>)[post.data.category] ?? post.data.category;
+const alternatePath = counterpart
+  ? getBilingualSlug(slug!, counterpartLang)
+  : `/${counterpartLang}/blog/`;
+
 const readingTime = blog.readingTime.replace('{minutes}', String(post.data.readingTime ?? 1));
-const publishedOn = blog.publishedOn.replace('{date}', formattedDate);
 
 const dateModified = (post.data.dateModified ?? post.data.date).toISOString();
 const wordCount = post.body ? post.body.trim().split(/\s+/).length : undefined;
@@ -78,7 +87,7 @@ const blogPostingSchema: Record<string, unknown> = {
   ...(wordCount ? { wordCount } : {}),
   speakable: {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['article h1', 'article > p:first-of-type'],
+    cssSelector: ['article h1', 'article header p'],
   },
 };
 
@@ -137,163 +146,162 @@ const breadcrumbSchema = {
     tags: post.data.tags,
   }}
   keywords={post.data.tags.join(', ')}
+  alternatePath={alternatePath}
 >
-  <div class="bg-surface-primary">
-    <!-- Breadcrumbs -->
-    <div class="mx-auto max-w-5xl px-6 pt-8">
+  <article>
+    <!-- Post header -->
+    <header class="shell flex flex-col gap-5 pb-8 pt-8 md:pb-12 md:pt-14">
       <Breadcrumbs
         items={[
           { label: blog.breadcrumbHome, href: `/${lang}/` },
           { label: blog.breadcrumbBlog, href: `/${lang}/blog/` },
-          { label: post.data.title },
+          { label: categoryLabel },
         ]}
       />
-    </div>
+      <h1 class="max-w-5xl text-balance text-page">{post.data.title}</h1>
+      <p class="max-w-3xl text-lead text-text-secondary">{post.data.summary}</p>
 
-    <!-- Post header -->
-    <header class="mx-auto max-w-5xl px-6 pb-8 pt-12">
-      <span
-        class="bg-signal-primary/15 mb-4 inline-block rounded-full px-3 py-0.5 font-mono text-meta font-medium text-signal-primary"
-      >
-        {post.data.category}
-      </span>
-      <h1 class="mb-4 font-mono text-section font-bold text-text-primary">
-        {post.data.title}
-      </h1>
-      <div class="flex flex-wrap items-center gap-3 font-mono text-meta text-text-secondary">
-        <time datetime={post.data.date.toISOString()}>{publishedOn}</time>
-        <span aria-hidden="true" class="text-border">|</span>
-        <span>{readingTime}</span>
-      </div>
-      <div class="mt-4 flex flex-wrap gap-2">
-        {
-          post.data.tags.map(tag => (
-            <span class="border-border/60 rounded-full border bg-surface-secondary px-3 py-0.5 font-mono text-meta text-text-secondary">
-              {tag}
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1.5">
+        <span class="flex items-center gap-3">
+          <Image
+            src={portrait}
+            alt=""
+            width={88}
+            height={88}
+            loading="eager"
+            class="size-11 rounded-full border border-border-strong object-cover object-[60%_25%]"
+          />
+          <span class="flex flex-col leading-snug">
+            <span class="text-[15px] font-semibold">Juan Almeida</span>
+            <span class="font-mono text-xs text-text-muted">
+              <time datetime={post.data.date.toISOString()}>{formattedDate}</time> · {readingTime}
             </span>
-          ))
+          </span>
+        </span>
+        <ul class="flex flex-wrap gap-1.5">
+          {post.data.tags.map(tag => <li class="chip chip-sm">{tag}</li>)}
+        </ul>
+        {
+          counterpart && (
+            <a
+              href={alternatePath}
+              hreflang={counterpartLang}
+              lang={counterpartLang}
+              class="flex min-h-11 items-center text-sm text-text-soft underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              {blog.readIn}
+            </a>
+          )
         }
       </div>
-
-      {/* Bilingual link */}
-      {
-        counterpart && (
-          <p class="mt-6 font-mono text-meta text-text-secondary">
-            {blog.alsoAvailableIn.replace('{language}', '')}
-            <a
-              href={getBilingualSlug(slug!, counterpartLang)}
-              class="text-signal-primary transition-colors hover:underline"
-            >
-              {counterpartLang === 'en' ? blog.languageEnglish : blog.languageSpanish}
-            </a>
-          </p>
-        )
-      }
     </header>
 
     <!-- Content with TOC -->
-    <div class="mx-auto flex max-w-5xl gap-12 px-6 pb-20">
-      <!-- Main content -->
-      <article class="prose-blog prose max-w-none flex-1 overflow-hidden">
-        <Content />
-
+    <div class="shell border-t border-border pb-14 md:pb-20">
+      <div class="flex flex-col gap-8 pt-8 md:pt-12 lg:flex-row lg:items-start lg:gap-[4.5rem]">
         {
-          post.data.sources?.length && (
-            <section
-              class="not-prose mt-12 border-t border-border pt-8"
-              aria-labelledby="research-sources"
-            >
-              <h2
-                id="research-sources"
-                class="mb-4 font-mono text-label font-bold text-text-primary"
-              >
-                {blog.sources}
-              </h2>
-              <ul class="space-y-3">
-                {post.data.sources.map(source => (
-                  <li class="text-meta leading-relaxed text-text-secondary">
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-medium text-signal-primary hover:underline"
-                    >
-                      {source.title}
-                    </a>
-                    <span> — {source.publisher}</span>
-                    {source.publishedAt && <span> ({source.publishedAt})</span>}
-                  </li>
-                ))}
-              </ul>
-            </section>
+          toc.length > 0 && (
+            <aside class="hidden lg:sticky lg:top-28 lg:order-2 lg:block lg:w-72 lg:shrink-0">
+              <TableOfContents headings={toc} label={blog.tableOfContents} />
+            </aside>
           )
         }
-      </article>
 
-      <!-- Sticky TOC sidebar (desktop) -->
+        <div class="min-w-0 max-w-[46.25rem] flex-1 lg:order-1">
+          <div class="prose-blog prose max-w-none">
+            <Content />
+          </div>
+
+          {
+            post.data.sources?.length && (
+              <section class="mt-12 border-t border-border pt-8" aria-labelledby="research-sources">
+                <h2 id="research-sources" class="mb-4 text-xl font-semibold tracking-[-0.03em]">
+                  {blog.sources}
+                </h2>
+                <ul class="space-y-3">
+                  {post.data.sources.map(source => (
+                    <li class="text-sm leading-relaxed text-text-secondary">
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-medium text-accent underline underline-offset-4"
+                      >
+                        {source.title}
+                      </a>
+                      <span> — {source.publisher}</span>
+                      {source.publishedAt && <span> ({source.publishedAt})</span>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <div class="mt-12">
+            <CtaBand
+              variant="card"
+              title={blog.authorCta.title}
+              body={blog.authorCta.body}
+              button={blog.authorCta.button}
+              lang={lang!}
+              location="blog-post"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Prev/Next navigation -->
+  <nav aria-label={blog.morePosts} class="shell pb-14 md:pb-20">
+    <div class="grid gap-4 md:grid-cols-2">
       {
-        toc.length > 0 && (
-          <aside class="hidden w-64 shrink-0 lg:block">
-            <div class="sticky top-24">
-              <TableOfContents headings={toc} label={blog.tableOfContents} />
-            </div>
-          </aside>
+        prevPost && (
+          <a
+            href={`/${lang}/blog/${prevPost.data.slug}/`}
+            class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
+          >
+            <span class="font-mono text-[13px] text-text-muted">{blog.previousPost}</span>
+            <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
+              {prevPost.data.title}
+            </span>
+          </a>
+        )
+      }
+      {
+        nextPost && (
+          <a
+            href={`/${lang}/blog/${nextPost.data.slug}/`}
+            class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
+          >
+            <span class="font-mono text-[13px] text-text-muted">{blog.nextPost}</span>
+            <span class="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em]">
+              {nextPost.data.title}
+            </span>
+          </a>
         )
       }
     </div>
-
-    <!-- Prev/Next navigation -->
-    <nav class="mx-auto max-w-5xl border-t border-border px-6 py-10">
-      <div class="flex justify-between gap-8">
-        <div class="flex-1">
-          {
-            prevPost && (
-              <a href={`/${lang}/blog/${prevPost.data.slug}/`} class="group block no-underline">
-                <span class="mb-1 block font-mono text-meta text-text-secondary">
-                  {blog.previousPost}
-                </span>
-                <span class="font-mono text-label font-medium text-text-primary transition-colors group-hover:text-signal-primary">
-                  {prevPost.data.title}
-                </span>
-              </a>
-            )
-          }
-        </div>
-        <div class="flex-1 text-right">
-          {
-            nextPost && (
-              <a href={`/${lang}/blog/${nextPost.data.slug}/`} class="group block no-underline">
-                <span class="mb-1 block font-mono text-meta text-text-secondary">
-                  {blog.nextPost}
-                </span>
-                <span class="font-mono text-label font-medium text-text-primary transition-colors group-hover:text-signal-primary">
-                  {nextPost.data.title}
-                </span>
-              </a>
-            )
-          }
-        </div>
-      </div>
-    </nav>
-
-    <!-- Back to blog -->
-    <div class="mx-auto max-w-5xl px-6 pb-16">
-      <a
-        href={`/${lang}/blog/`}
-        class="inline-flex items-center gap-2 font-mono text-meta font-medium text-signal-primary transition-colors hover:underline"
+    <a
+      href={`/${lang}/blog/`}
+      class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-text-soft underline underline-offset-4 transition-colors hover:text-accent"
+    >
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
       >
-        <svg
-          class="size-4"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        {blog.backToBlog}
-      </a>
-    </div>
-  </div>
+        <path d="M19 12H5"></path>
+        <path d="M11 18l-6-6 6-6"></path>
+      </svg>
+      {blog.backToBlog}
+    </a>
+  </nav>
 </Layout>

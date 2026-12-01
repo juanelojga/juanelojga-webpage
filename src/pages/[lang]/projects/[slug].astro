@@ -1,16 +1,21 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import CaseStudyHero from '../../../components/CaseStudyHero.astro';
-import CaseStudySection from '../../../components/CaseStudySection.astro';
-import InheritanceSection from '../../../components/InheritanceSection.astro';
-import TechPills from '../../../components/TechPills.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import Arrow from '../../../components/Arrow.astro';
 import CodeBlock from '../../../components/CodeBlock.astro';
-import MetricsGrid from '../../../components/MetricsGrid.astro';
-import { hasInheritanceStory, getInheritanceStory } from '../../../utils/inheritance';
+import { ctaHref, isExternalBooking } from '../../../config/site';
 import projects from '../../../content/projects.json';
+
+interface WorkItem {
+  slug: string;
+  name: string;
+  tag: string;
+  title: string;
+  body: string;
+}
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/images/*.{jpg,jpeg,png,webp}',
@@ -43,11 +48,31 @@ const { project } = Astro.props;
 const t = await import(`../../../i18n/${lang}.json`).then(m => m.default);
 const cs = t.caseStudy;
 
+// Client-facing framing (headline, summary, sector) lives in the translations, keyed by slug.
+const workItems: WorkItem[] = t.home.work.items;
+const framing = workItems.find(item => item.slug === slug);
+const name = framing?.name ?? project.title;
+const headline = framing?.title ?? project.title;
+const summary = framing?.body ?? project.description;
+const tag = framing?.tag ?? project.category;
+
+// Next case study, in the order they appear on the homepage.
+const order = workItems.map(item => item.slug);
+const nextSlug = order[(order.indexOf(slug!) + 1) % order.length];
+const nextFraming = workItems.find(item => item.slug === nextSlug);
+const nextProject = projects.find(p => p.slug === nextSlug);
+const next =
+  nextFraming && nextProject && nextSlug !== slug
+    ? { ...nextFraming, image: resolveImage(nextProject.heroImage) }
+    : null;
+
 const heroImageMeta = resolveImage(project.heroImage);
 const ogImage = await getImage({ src: heroImageMeta, width: 1200, format: 'jpg' });
 
 const canonicalBase = 'https://www.juanelojga.com';
 const canonicalUrl = `${canonicalBase}/${lang}/projects/${slug}/`;
+const bookHref = ctaHref(lang!);
+const bookExternal = isExternalBooking();
 
 const techArticleSchema = {
   '@context': 'https://schema.org',
@@ -78,7 +103,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 2,
       name: cs.breadcrumb.projects,
-      item: `${canonicalBase}/${lang}/#projects`,
+      item: `${canonicalBase}/${lang}/#work`,
     },
     {
       '@type': 'ListItem',
@@ -87,6 +112,13 @@ const breadcrumbSchema = {
     },
   ],
 };
+
+const metadata = [
+  { label: cs.metadata.role, value: project.metadata.role },
+  { label: cs.metadata.duration, value: project.metadata.duration },
+  { label: cs.metadata.target, value: project.metadata.target },
+  { label: cs.metadata.techStack, value: project.metadata.techStack.join(', ') },
+];
 ---
 
 <Layout
@@ -96,142 +128,208 @@ const breadcrumbSchema = {
   ogImage={ogImage.src}
   structuredData={[techArticleSchema, breadcrumbSchema]}
 >
-  <div class="bg-surface-primary">
-    <!-- Breadcrumbs -->
-    <div class="mx-auto max-w-6xl px-6 pt-8">
+  <article>
+    <!-- Hero -->
+    <header class="shell flex flex-col gap-5 pb-8 pt-8 md:pb-12 md:pt-14">
       <Breadcrumbs
         items={[
           { label: cs.breadcrumb.home, href: `/${lang}/` },
-          { label: cs.breadcrumb.projects, href: `/${lang}/#projects` },
-          { label: project.title },
+          { label: cs.breadcrumb.projects, href: `/${lang}/#work` },
+          { label: name },
         ]}
       />
-    </div>
-
-    <!-- Hero -->
-    <CaseStudyHero
-      category={project.category}
-      title={project.title}
-      description={project.description}
-      heroImage={heroImageMeta}
-      githubLink={project.links.github}
-      sourceLabel={cs.hero.viewSource}
-    />
-
-    <!-- Metadata Bar -->
-    <div class="mx-auto max-w-6xl px-6 py-8">
-      <div
-        class="grid gap-6 rounded-2xl border border-border bg-surface-secondary p-8 md:grid-cols-4"
+      <span
+        class="self-start rounded-full border border-[#3a3470] bg-[#12102a] px-3 py-1.5 font-mono text-[13px] text-accent"
       >
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
-            {cs.metadata.role}
-          </div>
-          <div class="mt-1 font-semibold text-text-primary">{project.metadata.role}</div>
-        </div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
-            {cs.metadata.duration}
-          </div>
-          <div class="mt-1 font-semibold text-text-primary">{project.metadata.duration}</div>
-        </div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
-            {cs.metadata.techStack}
-          </div>
-          <div class="mt-1 font-semibold text-text-primary">
-            {project.metadata.techStack.join(', ')}
-          </div>
-        </div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
-            {cs.metadata.target}
-          </div>
-          <div class="mt-1 font-semibold text-text-primary">{project.metadata.target}</div>
-        </div>
+        {tag}
+      </span>
+      <h1 class="max-w-5xl text-balance text-page">{headline}</h1>
+      <p class="max-w-3xl text-lead text-text-secondary">{summary}</p>
+      <div class="flex flex-wrap items-center gap-x-3.5 gap-y-3 pt-1">
+        <a
+          href={bookHref}
+          data-cta="case-study-hero"
+          target={bookExternal ? '_blank' : undefined}
+          rel={bookExternal ? 'noopener noreferrer' : undefined}
+          class="btn btn-accent"
+        >
+          {cs.hero.primaryCta}
+          <Arrow />
+        </a>
+        <a href="#results" class="btn btn-ghost">{cs.hero.skipToResults}</a>
       </div>
-    </div>
+    </header>
 
-    <!-- Inheritance Section (conditional) -->
-    {
-      hasInheritanceStory(project) && (
-        <InheritanceSection
-          story={getInheritanceStory(project)!}
-          labels={cs.inheritance}
-          lang={lang!}
-          projectTitle={project.title}
-        />
-      )
-    }
-
-    <!-- Challenge -->
-    <CaseStudySection icon="flag" title={cs.sections.challenge}>
-      <div class="space-y-4">
+    <!-- Image + metadata -->
+    <div class="shell flex flex-col gap-4">
+      <Image
+        src={heroImageMeta}
+        alt=""
+        width={1200}
+        height={514}
+        loading="eager"
+        class="aspect-[4/3] w-full rounded-[28px] border border-border object-cover sm:aspect-[21/9]"
+      />
+      <dl
+        class="grid gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
+      >
         {
-          project.challenge.map((paragraph: string) => (
-            <p class="leading-relaxed text-text-secondary">{paragraph}</p>
-          ))
-        }
-      </div>
-    </CaseStudySection>
-
-    <!-- Solution -->
-    <CaseStudySection icon="lightbulb" title={cs.sections.solution}>
-      <div class="space-y-4">
-        {
-          project.solution.narrative.map((paragraph: string) => (
-            <p class="leading-relaxed text-text-secondary">{paragraph}</p>
-          ))
-        }
-      </div>
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        {
-          project.solution.features.map((feature: { title: string; description: string }) => (
-            <div class="rounded-xl border border-border bg-surface-secondary p-6">
-              <h3 class="mb-2 text-lg font-bold text-text-primary">{feature.title}</h3>
-              <p class="text-sm leading-relaxed text-text-secondary">{feature.description}</p>
+          metadata.map(item => (
+            <div class="flex flex-col gap-1 bg-surface-secondary px-6 py-[1.375rem]">
+              <dt class="font-mono text-xs text-text-muted">{item.label}</dt>
+              <dd class="font-medium">{item.value}</dd>
             </div>
           ))
         }
+      </dl>
+    </div>
+
+    <!-- Results -->
+    <section id="results" class="shell flex flex-col gap-7 pt-16 md:pt-24">
+      <SectionHeading eyebrow={cs.sections.resultsEyebrow} title={cs.sections.results} />
+      <dl class="grid gap-4 md:grid-cols-3">
+        {
+          project.results.metrics.map((metric: { value: string; label: string }, i: number) => (
+            <div
+              data-reveal
+              style={`transition-delay: ${i * 70}ms`}
+              class:list={[
+                'flex min-h-44 flex-col gap-2 rounded-3xl p-7',
+                i === 0 ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
+              ]}
+            >
+              <dt class:list={['order-2 mt-auto text-base', i !== 0 && 'text-text-secondary']}>
+                {metric.label}
+              </dt>
+              <dd class="order-1 text-[clamp(2.75rem,4.5vw,4rem)] font-semibold leading-none tracking-[-0.045em]">
+                {metric.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="max-w-3xl text-lg leading-relaxed text-text-body">{project.results.narrative}</p>
+    </section>
+
+    <!-- Challenge -->
+    <section
+      class="shell grid gap-x-[4.5rem] gap-y-7 pt-20 md:pt-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]"
+    >
+      <SectionHeading eyebrow={cs.sections.challengeEyebrow} title={cs.sections.challenge} />
+      <ol class="flex flex-col border-b border-border">
+        {
+          project.challenge.map((paragraph: string, i: number) => (
+            <li class="flex gap-5 border-t border-border py-[1.375rem]">
+              <span aria-hidden="true" class="pt-1 font-mono text-[13px] text-text-muted">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <p class="text-text-body">{paragraph}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Solution -->
+    <section class="shell flex flex-col gap-8 pt-20 md:pt-28">
+      <div class="grid gap-x-12 gap-y-5 lg:grid-cols-2 lg:items-end">
+        <SectionHeading eyebrow={cs.sections.solutionEyebrow} title={cs.sections.solution} />
+        <div class="flex flex-col gap-4 text-text-secondary">
+          {project.solution.narrative.map((paragraph: string) => <p>{paragraph}</p>)}
+        </div>
       </div>
-    </CaseStudySection>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          project.solution.features.map((feature: { title: string; description: string }) => (
+            <article
+              data-reveal
+              class="flex flex-col gap-2.5 rounded-[22px] border border-border bg-surface-secondary p-6 md:p-[1.625rem]"
+            >
+              <h3 class="text-[1.3125rem] font-semibold leading-tight tracking-[-0.03em]">
+                {feature.title}
+              </h3>
+              <p class="text-[15px] text-text-secondary">{feature.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
     <!-- Implementation -->
-    <CaseStudySection icon="code" title={cs.sections.implementation}>
-      <p class="mb-6 leading-relaxed text-text-secondary">{project.implementation.description}</p>
-      <div class="mb-8">
-        <TechPills pills={project.implementation.techPills} />
+    <section
+      class="shell grid gap-x-14 gap-y-7 py-20 md:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start"
+    >
+      <div class="flex flex-col gap-[1.125rem]">
+        <SectionHeading
+          size="subsection"
+          eyebrow={cs.sections.implementationEyebrow}
+          title={cs.sections.implementation}
+        />
+        <p class="text-text-secondary">{project.implementation.description}</p>
+        <ul class="flex flex-wrap gap-2">
+          {
+            project.implementation.techPills.map((pill: { label: string }) => (
+              <li class="chip">{pill.label}</li>
+            ))
+          }
+        </ul>
       </div>
       <CodeBlock
         language={project.implementation.codeSnippet.language}
         code={project.implementation.codeSnippet.code}
       />
-    </CaseStudySection>
-
-    <!-- Results -->
-    <CaseStudySection icon="trending_up" title={cs.sections.results}>
-      <MetricsGrid metrics={project.results.metrics} narrative={project.results.narrative} />
-    </CaseStudySection>
-
-    <!-- Footer CTA -->
-    <section class="px-6 py-20 text-center lg:py-28">
-      <div class="mx-auto max-w-2xl">
-        <h2 class="mb-8 text-3xl font-extrabold text-text-primary">{cs.cta.headline}</h2>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a
-            href={`/${lang}/#contact`}
-            class="hover:bg-primary/90 rounded-lg bg-primary px-6 py-3 font-semibold text-text-inverse shadow-lg transition"
-          >
-            {cs.cta.getInTouch}
-          </a>
-          <a
-            href={`/${lang}/`}
-            class="rounded-lg border border-border bg-surface-secondary px-6 py-3 font-semibold text-text-secondary transition hover:border-primary hover:text-primary"
-          >
-            {cs.cta.backToPortfolio}
-          </a>
-        </div>
-      </div>
     </section>
-  </div>
+  </article>
+
+  <!-- CTA -->
+  <section id="cta" class="shell pb-8 md:pb-12">
+    <div
+      class="flex flex-col items-start gap-[1.375rem] rounded-[2rem] bg-accent px-6 py-10 text-on-accent md:px-16 md:py-20"
+    >
+      <h2 class="max-w-4xl text-balance text-page">{cs.cta.headline}</h2>
+      <p class="max-w-2xl text-lead">{cs.cta.body}</p>
+      <a
+        href={bookHref}
+        data-cta="case-study-footer"
+        target={bookExternal ? '_blank' : undefined}
+        rel={bookExternal ? 'noopener noreferrer' : undefined}
+        class="btn btn-dark"
+      >
+        {cs.cta.getInTouch}
+        <Arrow />
+      </a>
+    </div>
+  </section>
+
+  <!-- Next case study -->
+  {
+    next && (
+      <section aria-label={cs.next.label} class="shell pb-14 md:pb-20">
+        <a
+          href={`/${lang}/projects/${next.slug}/`}
+          class="card grid overflow-hidden rounded-[28px] no-underline md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+        >
+          <span class="flex flex-col gap-3 p-6 md:p-10">
+            <span class="font-mono text-[13px] text-text-muted">
+              {cs.next.label} · {next.tag}
+            </span>
+            <span class="text-card">{next.title}</span>
+            <span class="mt-auto flex min-h-11 items-center gap-2 font-semibold text-accent">
+              {cs.next.cta}
+              {next.name}
+              <Arrow size={16} />
+            </span>
+          </span>
+          <Image
+            src={next.image}
+            alt=""
+            width={640}
+            height={360}
+            loading="lazy"
+            class="h-52 w-full object-cover md:h-full md:max-h-72"
+          />
+        </a>
+      </section>
+    )
+  }
 </Layout>
