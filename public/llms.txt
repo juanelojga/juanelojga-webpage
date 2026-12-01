@@ -10,6 +10,7 @@
 - Website: https://www.juanelojga.com
 - LinkedIn: https://www.linkedin.com/in/juan-almeida-03806367
 - GitHub: https://github.com/juanelojga
+- Resume: https://www.juanelojga.com/en/resume/ (PDF: https://www.juanelojga.com/documents/juan-almeida-resume-en.pdf)
 
 ## Core Skills
 
@@ -17,6 +18,13 @@
 - Backend: Django, Express, PostgreSQL, MongoDB, REST APIs, GraphQL
 - AI/ML: Python, LangChain, OpenAI API, RAG Pipelines, ML Workflows
 - Infrastructure: AWS, Docker, CI/CD, GitHub Actions, Netlify, Vercel
+
+## Experience
+
+- Palo Alto Collaboration Company — Software Engineer (Jun 2026 – present)
+- Upwork — Senior Frontend Developer, Search & Discovery (May 2022 – May 2026)
+- Intuit — Senior Software Engineer, Data Curation Platform (Oct 2021 – Mar 2022)
+- Jobsity — Full-Stack Developer (May 2017 – Oct 2021)
 
 ## Featured Projects
 
@@ -28,6 +36,7 @@
 
 - /en/ — English homepage
 - /es/ — Spanish homepage
+- /en/resume/ — Resume (English), /es/resume/ — Resume (Spanish)
 - /en/case-study/[slug] — Project case studies (English)
 - /es/case-study/[slug] — Project case studies (Spanish)
 

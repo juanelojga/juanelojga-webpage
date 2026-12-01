@@ -78,6 +78,15 @@ describe('translations', () => {
     }
   });
 
+  it('keeps the resume facts identical across locales', () => {
+    const facts = (json: typeof enJson) => ({
+      experience: json.resume.experience.map(e => [e.company, e.stack]),
+      certifications: json.resume.certifications.map(c => c.name),
+    });
+    expect(enJson.resume.experience.length).toBeGreaterThanOrEqual(4);
+    expect(facts(esJson)).toEqual(facts(enJson));
+  });
+
   it('keeps the same metric values across locales', () => {
     const numeric = (json: typeof enJson) =>
       json.home.proof.items.map(item => item.value).filter(value => /\d/.test(value));

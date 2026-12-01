@@ -32,8 +32,10 @@ describe('site contact config', () => {
   });
 
   it('points the resume and profiles at real destinations', async () => {
-    const { RESUME_URL, SOCIAL, CORE_STACK } = await import('../site');
-    expect(RESUME_URL).toBe('/documents/resume.pdf');
+    const { resumePdfUrl, resumePageUrl, SOCIAL, CORE_STACK } = await import('../site');
+    expect(resumePdfUrl('en')).toBe('/documents/juan-almeida-resume-en.pdf');
+    expect(resumePdfUrl('es')).toBe('/documents/juan-almeida-resume-es.pdf');
+    expect(resumePageUrl('es')).toBe('/es/resume/');
     expect(SOCIAL.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\//);
     expect(SOCIAL.github).toMatch(/^https:\/\/github\.com\//);
     expect(CORE_STACK.length).toBeGreaterThan(0);
