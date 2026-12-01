@@ -22,7 +22,8 @@
     "github": "GitHub",
     "blog": "Blog",
     "rss": "Canal RSS",
-    "resume": "Currículum"
+    "resume": "Currículum",
+    "caseStudies": "Casos de estudio"
   },
   "home": {
     "hero": {
@@ -113,6 +114,7 @@
       "eyebrow": "/ casos de estudio",
       "title": "Problemas que me trajeron los clientes, y lo que se entregó",
       "cta": "Leer el caso de estudio",
+      "viewAll": "Ver los {count} casos de estudio",
       "items": [
         {
           "slug": "aiecommerce-agent-pipeline",
@@ -326,6 +328,18 @@
       "backToPortfolio": "Volver al inicio"
     },
     "next": { "label": "Siguiente caso de estudio", "cta": "Leer" }
+  },
+  "projects": {
+    "eyebrow": "/ casos de estudio",
+    "title": "Cada problema que me trajo un cliente, y lo que se entregó",
+    "subtitle": "Agentes de IA, sistemas de voz, plataformas logísticas y herramientas internas. Cada caso empieza con el problema del negocio y termina con lo que cambió.",
+    "breadcrumbHome": "Inicio",
+    "breadcrumbProjects": "Casos de estudio",
+    "cta": {
+      "title": "¿Tienes un problema parecido?",
+      "body": "Tráelo a una llamada de 30 minutos. En español o inglés.",
+      "button": "Agenda una llamada"
+    }
   },
   "blog": {
     "eyebrow": "/ blog",

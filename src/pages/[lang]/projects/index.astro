@@ -1,0 +1,107 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import CaseStudyCard from '../../../components/CaseStudyCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { projects, resolveProjectImage } from '../../../utils/projects';
+
+interface WorkItem {
+  slug: string;
+  name: string;
+  tag: string;
+  title: string;
+  body: string;
+  metrics: { value: string; label: string }[];
+}
+
+export async function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params;
+const t = await import(`../../../i18n/${lang}.json`).then(m => m.default);
+const labels = t.projects;
+
+// Client-facing framing lives in the translations (home.work.items), keyed by slug.
+const workItems: WorkItem[] = t.home.work.items;
+const items = workItems.flatMap(item => {
+  const project = projects.find(p => p.slug === item.slug);
+  return project
+    ? [{ ...item, image: resolveProjectImage(project.heroImage), featured: project.featured }]
+    : [];
+});
+// Featured studies first, the rest in their homepage order.
+const sorted = [...items.filter(i => i.featured), ...items.filter(i => !i.featured)];
+
+const canonicalBase = 'https://www.juanelojga.com';
+const canonicalUrl = `${canonicalBase}/${lang}/projects/`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: labels.breadcrumbHome,
+      item: `${canonicalBase}/${lang}/`,
+    },
+    { '@type': 'ListItem', position: 2, name: labels.breadcrumbProjects },
+  ],
+};
+
+const collectionPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': canonicalUrl,
+  name: labels.title,
+  description: labels.subtitle,
+  url: canonicalUrl,
+  isPartOf: { '@id': `${canonicalBase}/#website` },
+  about: { '@id': `${canonicalBase}/#person` },
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: sorted.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.title,
+      url: `${canonicalBase}/${lang}/projects/${item.slug}/`,
+    })),
+  },
+};
+---
+
+<Layout
+  title={`${labels.breadcrumbProjects} | Juan Almeida`}
+  description={labels.subtitle}
+  canonicalUrl={canonicalUrl}
+  structuredData={[breadcrumbSchema, collectionPageSchema]}
+>
+  <header class="shell flex flex-col gap-6 pb-8 pt-12 md:pt-20">
+    <span class="eyebrow">{labels.eyebrow}</span>
+    <h1 class="max-w-4xl text-balance text-page">{labels.title}</h1>
+    <p class="max-w-2xl text-lead text-text-secondary">{labels.subtitle}</p>
+  </header>
+
+  <section class="shell pb-14 md:pb-20">
+    <ul
+      role="list"
+      data-reveal-stagger="80"
+      class="grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3"
+    >
+      {sorted.map(item => (
+        <CaseStudyCard item={item} lang={lang!} as="h2" />
+      ))}
+    </ul>
+  </section>
+
+  <section class="shell pb-14 md:pb-20">
+    <CtaBand
+      title={labels.cta.title}
+      body={labels.cta.body}
+      button={labels.cta.button}
+      lang={lang!}
+      location="projects-index"
+    />
+  </section>
+</Layout>

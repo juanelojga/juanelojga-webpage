@@ -1,0 +1,51 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  item: {
+    slug: string;
+    tag: string;
+    title: string;
+    metrics: { value: string; label: string }[];
+    image: ImageMetadata;
+  };
+  lang: string;
+  /** Heading level: h3 inside a homepage section, h2 on the case-study index. */
+  as?: 'h2' | 'h3';
+}
+
+const { item, lang, as: Heading = 'h3' } = Astro.props;
+const metric = item.metrics[0];
+---
+
+<li
+  data-reveal
+  class="card-link relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface-secondary"
+>
+  <Image
+    src={item.image}
+    alt=""
+    width={480}
+    height={268}
+    loading="lazy"
+    class="card-zoom aspect-[717/400] w-full object-cover"
+  />
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
+    <Heading class="text-xl font-semibold leading-snug tracking-[-0.02em]">
+      <a
+        href={`/${lang}/projects/${item.slug}/`}
+        class="no-underline transition-colors after:absolute after:inset-0 hover:text-accent"
+      >
+        {item.title}
+      </a>
+    </Heading>
+    {metric && (
+      <p class="mt-auto flex items-baseline gap-2 border-t border-border pt-3 text-sm text-text-secondary">
+        <span class="text-lg font-semibold tracking-[-0.02em] text-accent">{metric.value}</span>
+        {metric.label}
+      </p>
+    )}
+  </div>
+</li>

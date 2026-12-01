@@ -22,7 +22,8 @@
     "github": "GitHub",
     "blog": "Blog",
     "rss": "RSS feed",
-    "resume": "Resume"
+    "resume": "Resume",
+    "caseStudies": "Case studies"
   },
   "home": {
     "hero": {
@@ -98,6 +99,7 @@
       "eyebrow": "/ case studies",
       "title": "Problems clients brought me, and what shipped",
       "cta": "Read the case study",
+      "viewAll": "See all {count} case studies",
       "items": [
         {
           "slug": "aiecommerce-agent-pipeline",
@@ -307,6 +309,18 @@
       "backToPortfolio": "Back to home"
     },
     "next": { "label": "Next case study", "cta": "Read" }
+  },
+  "projects": {
+    "eyebrow": "/ case studies",
+    "title": "Every problem a client brought me, and what shipped",
+    "subtitle": "AI agents, voice systems, logistics platforms and internal tools. Each one starts with the business problem and ends with what changed.",
+    "breadcrumbHome": "Home",
+    "breadcrumbProjects": "Case studies",
+    "cta": {
+      "title": "Have a similar problem?",
+      "body": "Bring it to a 30-minute call. English or Spanish.",
+      "button": "Book a call"
+    }
   },
   "blog": {
     "eyebrow": "/ blog",
