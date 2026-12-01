@@ -18,6 +18,7 @@ interface Props {
     eyebrow: string;
     title: string;
     cta: string;
+    viewAll: string;
     items: WorkItem[];
   };
   lang: string;
@@ -31,9 +32,8 @@ const items = labels.items.flatMap(item => {
   return project && image ? [{ ...item, image, featured: project.featured }] : [];
 });
 
-// Featured studies get the large cards; the rest go in a compact grid below them.
+// Only the featured studies show on the homepage; the full list lives at /{lang}/projects/.
 const featured = items.filter(item => item.featured);
-const more = items.filter(item => !item.featured);
 ---
 
 <section id="work" class="shell flex flex-col gap-10 py-20 md:py-28">
@@ -90,46 +90,12 @@ const more = items.filter(item => !item.featured);
     ))}
   </div>
 
-  {more.length > 0 && (
-    <ul
-      role="list"
-      data-reveal-stagger="80"
-      class="grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3"
-    >
-      {more.map(item => (
-        <li
-          data-reveal
-          class="card-link relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface-secondary"
-        >
-          <Image
-            src={item.image}
-            alt=""
-            width={480}
-            height={268}
-            loading="lazy"
-            class="card-zoom aspect-[717/400] w-full object-cover"
-          />
-          <div class="flex flex-1 flex-col gap-3 p-6">
-            <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
-            <h3 class="text-xl leading-snug font-semibold tracking-[-0.02em]">
-              <a
-                href={`/${lang}/projects/${item.slug}/`}
-                class="no-underline transition-colors after:absolute after:inset-0 hover:text-accent"
-              >
-                {item.title}
-              </a>
-            </h3>
-            {item.metrics[0] && (
-              <p class="mt-auto flex items-baseline gap-2 border-t border-border pt-3 text-sm text-text-secondary">
-                <span class="text-lg font-semibold tracking-[-0.02em] text-accent">
-                  {item.metrics[0].value}
-                </span>
-                {item.metrics[0].label}
-              </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  )}
+  <a
+    href={`/${lang}/projects/`}
+    data-cta="work-all"
+    class="flex min-h-11 items-center gap-2 self-start font-semibold underline underline-offset-4 transition-colors hover:text-accent"
+  >
+    {labels.viewAll.replace('{count}', String(items.length))}
+    <Arrow size={16} />
+  </a>
 </section>
