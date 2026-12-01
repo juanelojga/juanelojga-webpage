@@ -4,7 +4,6 @@ date: 2026-04-09
 tags: ['rag', 'ai pipelines', 'scalability']
 summary: 'A lean, practical approach to building RAG pipelines without unnecessary complexity. Learn how to create scalable, efficient architectures for retrieval-augmented generation systems.'
 language: en
-slug: stop-overcomplicating-rag-pipelines-the-simple-architecture-that-scales
 category: ai
 draft: false
 readingTime: 5

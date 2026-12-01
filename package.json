@@ -23,10 +23,13 @@
     "generate:blog": "tsx scripts/generate-blog-post.ts"
   },
   "dependencies": {
+    "@astrojs/netlify": "^8.2.14",
     "@astrojs/partytown": "^2.1.9",
     "@astrojs/react": "^7.1.9",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
     "@tailwindcss/typography": "^0.5.20",
     "astro": "^7.4.13",
     "react": "^19.3.1",

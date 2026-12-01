@@ -41,8 +41,9 @@ Translation files: `src/i18n/en.json` and `src/i18n/es.json` — nested JSON wit
 
 ### Content management
 
-- Case studies: `src/content/projects.json` (English-only body copy). The client-facing headline, summary and metric labels for each case study are translated in `home.work.items` (keyed by `slug`) and reused on the case-study page.
-- Blog: Markdown in `src/content/blog/{en,es}/` (Astro content collection, schema in `src/content.config.ts`).
+- Case studies: one JSON file per study in `src/content/projects/<slug>.json` (English-only body copy; the slug is the filename), loaded by `src/utils/projects.ts`. The client-facing headline, summary and metric labels for each case study are translated in `home.work.items` (keyed by `slug`) and reused on the case-study page.
+- Blog: Markdown in `src/content/blog/{en,es}/` (Astro content collection, schema in `src/content.config.ts`). The filename is the slug; use `getPostSlug()` from `src/utils/blog.ts`, since Keystatic-saved posts have no `slug` in frontmatter.
+- CMS: Keystatic (`keystatic.config.ts`) edits these same files at `/keystatic`: local mode in `pnpm dev`, GitHub mode (saves are commits) on the live site, sign-in limited to `KEYSTATIC_ALLOWED_USERS` by `src/middleware.ts`. A field missing from the Keystatic schema is dropped on save, so update `keystatic.config.ts` whenever a content schema changes. Setup: `docs/keystatic.md`.
 
 ## Code Style
 
@@ -87,7 +88,7 @@ Translation files: `src/i18n/en.json` and `src/i18n/es.json` — nested JSON wit
 
 ## Deployment
 
-Netlify config in `netlify.toml`: builds with `pnpm run build`, publishes `dist/`. Cache headers set 1-year immutable for `/_astro/*` and `/assets/*`. Redirect `/` → `/en/` (301, force).
+Netlify config in `netlify.toml`: builds with `pnpm run build`, publishes `dist/`. All pages are prerendered; the `@astrojs/netlify` adapter only exists to serve Keystatic's `/keystatic` and `/api/keystatic` routes as a function. Cache headers set 1-year immutable for `/_astro/*` and `/assets/*`. Redirect `/` → `/en/` (301, force).
 
 ## Images & Icons
 

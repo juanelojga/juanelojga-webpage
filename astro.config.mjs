@@ -2,6 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
+import netlify from '@astrojs/netlify';
+import keystatic from '@keystatic/astro';
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,12 +11,17 @@ export default defineConfig({
   // Astro 7 defaults to 'jsx' whitespace rules, which drop the space between an
   // expression and an inline element on the next line. Keep Astro 6's lossless mode.
   compressHTML: true,
+  // Pages stay prerendered; the adapter only serves Keystatic's admin and API routes
+  // (/keystatic, /api/keystatic) as Netlify Functions.
+  output: 'static',
+  adapter: netlify({ imageCDN: false }), // keep build-time sharp images, as before
   integrations: [
-    sitemap(),
+    sitemap({ filter: page => !page.includes('/keystatic') }),
     partytown({
       config: { forward: ['dataLayer.push', 'gtag'] },
     }),
     react(),
+    keystatic(),
   ],
   markdown: {
     shikiConfig: {

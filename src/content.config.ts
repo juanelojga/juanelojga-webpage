@@ -8,7 +8,9 @@ const blog = defineCollection({
     generateId: ({ data, entry }) => {
       // Include language prefix to avoid collisions between en/es posts with the same slug
       const lang = (data as { language?: string }).language ?? 'en';
-      const slug = (data as { slug?: string }).slug ?? entry.replace(/\.md$/, '');
+      // Keystatic stores the slug as the filename only, so fall back to it.
+      const filename = entry.split('/').pop()!.replace(/\.md$/, '');
+      const slug = (data as { slug?: string }).slug ?? filename;
       return `${lang}/${slug}`;
     },
   }),
@@ -18,7 +20,7 @@ const blog = defineCollection({
     tags: z.array(z.string()),
     summary: z.string(),
     language: z.enum(['en', 'es']),
-    slug: z.string(),
+    slug: z.string().optional(),
     category: z.string(),
     draft: z.boolean().default(false),
     readingTime: z.number().optional(),

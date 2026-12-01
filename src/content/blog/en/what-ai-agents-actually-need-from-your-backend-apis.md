@@ -4,7 +4,6 @@ date: 2026-04-16
 tags: ['ai', 'api design', 'backend']
 summary: 'AI agents need structured, low-latency APIs with reliable error handling and context-awareness to deliver smarter and faster outcomes.'
 language: en
-slug: what-ai-agents-actually-need-from-your-backend-apis
 category: ai
 draft: false
 readingTime: 6

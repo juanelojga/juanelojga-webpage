@@ -4,7 +4,6 @@ date: 2026-04-09
 tags: ['engineering leadership', 'remote teams', 'code reviews']
 summary: 'Code reviews in remote teams often feel inefficient or superficial. This post dives into strategies for building a culture of meaningful, impactful reviews that improve both your codebase and your engineers.'
 language: en
-slug: making-code-reviews-actually-useful-in-remote-teams
 category: career
 draft: false
 readingTime: 6

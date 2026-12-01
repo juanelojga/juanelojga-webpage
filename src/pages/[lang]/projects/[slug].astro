@@ -1,13 +1,12 @@
 ---
 import { getImage, Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import Arrow from '../../../components/Arrow.astro';
 import CodeBlock from '../../../components/CodeBlock.astro';
 import { ctaHref, isExternalBooking } from '../../../config/site';
-import projects from '../../../content/projects.json';
+import { projects, resolveProjectImage as resolveImage } from '../../../utils/projects';
 
 interface WorkItem {
   slug: string;
@@ -17,23 +16,9 @@ interface WorkItem {
   body: string;
 }
 
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/images/*.{jpg,jpeg,png,webp}',
-  { eager: true }
-);
-
-function resolveImage(filename: string): ImageMetadata {
-  const key = `/src/assets/images/${filename}`;
-  const mod = images[key];
-  if (!mod) {
-    throw new Error(`Image not found: ${key}. Available: ${Object.keys(images).join(', ')}`);
-  }
-  return mod.default;
-}
-
 export async function getStaticPaths() {
   const langs = ['en', 'es'];
-  const caseStudyProjects = projects.filter(p => 'metadata' in p);
+  const caseStudyProjects = projects.filter(p => p.metadata);
 
   return langs.flatMap(lang =>
     caseStudyProjects.map(project => ({

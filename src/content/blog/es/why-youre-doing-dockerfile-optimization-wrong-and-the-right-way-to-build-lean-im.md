@@ -4,7 +4,6 @@ date: 2026-04-09
 tags: ['docker', 'devops', 'contenedores', 'optimización']
 summary: 'La mayoría de los Dockerfiles están inflados debido a malas prácticas como capas innecesarias, imágenes base demasiado grandes y dependencias sin usar. Este artículo detalla errores comunes y técnicas avanzadas para crear imágenes más pequeñas, rápidas y seguras.'
 language: es
-slug: why-youre-doing-dockerfile-optimization-wrong-and-the-right-way-to-build-lean-im
 category: devops
 draft: false
 readingTime: 6

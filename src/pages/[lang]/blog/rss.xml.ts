@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getBlogPostsByLang } from '../../../utils/blog';
+import { getBlogPostsByLang, getPostSlug } from '../../../utils/blog';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
@@ -21,7 +21,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       pubDate: post.data.date,
       description: post.data.summary,
-      link: `/${lang}/blog/${post.data.slug}/`,
+      link: `/${lang}/blog/${getPostSlug(post)}/`,
       categories: post.data.tags,
     })),
     customData: `<language>${lang}</language>`,

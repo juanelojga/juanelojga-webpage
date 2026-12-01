@@ -4,7 +4,6 @@ date: 2026-04-09
 tags: ['docker', 'devops', 'containerization', 'optimization']
 summary: 'Most Dockerfiles are bloated due to bad practices like unnecessary layers, oversized base images, and unused dependencies. This post walks through common mistakes and advanced techniques to build smaller, faster, and more secure images.'
 language: en
-slug: why-youre-doing-dockerfile-optimization-wrong-and-the-right-way-to-build-lean-im
 category: devops
 draft: false
 readingTime: 6

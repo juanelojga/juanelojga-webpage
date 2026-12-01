@@ -4,7 +4,6 @@ date: 2026-04-09
 tags: ['liderazgo en ingeniería', 'equipos remotos', 'revisiones de código']
 summary: 'Las revisiones de código en equipos remotos suelen ser ineficaces o superficiales. Este post detalla estrategias para construir una cultura de revisiones significativas que beneficien tanto a la base de código como al desarrollo del equipo.'
 language: es
-slug: making-code-reviews-actually-useful-in-remote-teams
 category: career
 draft: false
 readingTime: 7

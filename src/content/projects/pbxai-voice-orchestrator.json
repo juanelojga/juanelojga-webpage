@@ -1,0 +1,143 @@
+{
+  "title": "PBXAI - Real-time Voice AI Orchestration Engine",
+  "featured": true,
+  "description": "Architected a low-latency Node.js system to bridge traditional VoIP telephony (Asterisk) with generative AI brains, enabling real-time, bidirectional voice interactions.",
+  "category": "AI & Infrastructure",
+  "tags": ["Node.js", "TypeScript", "Asterisk ARI", "WebSockets", "VoIP"],
+  "image": "/images/pbxai-orchestrator.jpg",
+  "links": {
+    "github": "#"
+  },
+  "heroImage": "/src/assets/images/pbxai-voice-orchestrator/heroImage.jpg",
+  "metadata": {
+    "role": "Lead Systems Architect",
+    "duration": "12+ Months",
+    "techStack": [
+      "Node.js",
+      "TypeScript",
+      "Fastify",
+      "Asterisk REST Interface (ARI)",
+      "Redis",
+      "WebSockets"
+    ],
+    "target": "Enterprise Telecom and AI Voice Platforms"
+  },
+  "challenge": [
+    "Traditional telephony systems and modern AI models operate on vastly different protocols. Bridging them requires maintaining sub-millisecond latency to prevent conversation lag and 'unnatural' pauses in voice interactions.",
+    "The system needed to handle complex SIP call states (ringing, answered, bridged, hung up) while simultaneously managing high-bandwidth audio streaming, silence detection, and jitter buffering.",
+    "Ensuring high availability was critical; any failure in the orchestration layer would lead to dropped calls or broken AI logic, requiring a robust recovery and circuit-breaker mechanism."
+  ],
+  "solution": {
+    "narrative": [
+      "I engineered a custom media gateway using the Asterisk REST Interface (ARI) to capture raw audio streams and route them to AI 'Brains' via high-concurrency WebSockets. The architecture utilizes a state-machine pattern to manage call lifecycles predictably.",
+      "To ensure a natural conversation flow, I implemented an advanced media processing layer that includes a silence detector for intelligent turn-taking and a jitter buffer to handle network-induced audio artifacts."
+    ],
+    "features": [
+      {
+        "title": "Bidirectional Audio Routing",
+        "description": "High-performance media router that handles full-duplex audio streaming between PSTN channels and WebSocket-based AI clients."
+      },
+      {
+        "title": "Intelligent Silence Detection",
+        "description": "Real-time audio analysis engine that detects user speech end-points to trigger AI response generation with minimal latency."
+      },
+      {
+        "title": "Stateful Call Management",
+        "description": "A robust state machine that tracks Asterisk channel events and ensures the AI context remains synchronized with the telephony state."
+      },
+      {
+        "title": "Resilient AI Clients",
+        "description": "Integration layer featuring circuit breakers and error recovery handlers to maintain call stability during AI service interruptions."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The orchestrator is built on Fastify for its high throughput and low overhead. It leverages an ARI Gateway to interface with Asterisk, while a dedicated Media Manager handles the intricacies of audio chunking, buffering, and protocol transformation.",
+    "techPills": [
+      {
+        "label": "Node.js (LTS)",
+        "color": "#339933"
+      },
+      {
+        "label": "TypeScript Strict",
+        "color": "#3178c6"
+      },
+      {
+        "label": "Asterisk ARI",
+        "color": "#E31B23"
+      },
+      {
+        "label": "Fastify",
+        "color": "#000000"
+      },
+      {
+        "label": "WebSockets",
+        "color": "#010101"
+      },
+      {
+        "label": "Redis State Store",
+        "color": "#DC382D"
+      }
+    ],
+    "codeSnippet": {
+      "language": "typescript",
+      "code": "// Audio Receiver implementation with silence detection\nclass AudioReceiver extends EventEmitter {\n  private silenceDetector: SilenceDetector;\n  \n  constructor(config: ReceiverConfig) {\n    super();\n    this.silenceDetector = new SilenceDetector(config.threshold);\n  }\n\n  public handleAudioFrame(frame: Buffer) {\n    const isSilent = this.silenceDetector.analyze(frame);\n    \n    if (!isSilent) {\n      // Stream to AI Brain\n      this.wsClient.send(frame);\n      this.lastSpeechTimestamp = Date.now();\n    } else if (this.isUserSpeaking && this.isTurnThresholdMet()) {\n      this.emit('user_finished_speaking');\n      this.isUserSpeaking = false;\n    }\n  }\n}"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "< 50ms",
+        "label": "Average orchestration latency"
+      },
+      {
+        "value": "99.9%",
+        "label": "Call state accuracy"
+      },
+      {
+        "value": "Real-time",
+        "label": "Bidirectional streaming"
+      }
+    ],
+    "narrative": "The implementation of the Node Orchestrator successfully transformed legacy telephony into a modern AI-ready platform. By optimizing the media path and implementing a rigorous state machine, the system now supports thousands of concurrent voice sessions with natural, low-latency AI interaction."
+  },
+  "inheritanceStory": {
+    "parentClass": {
+      "name": "Real-time Media Gateway",
+      "description": "A high-concurrency runtime that bridges protocol boundaries, manages bidirectional media streams, and maintains stateful channel lifecycles with built-in resilience patterns.",
+      "icon": "cell_tower"
+    },
+    "inheritedTraits": [
+      {
+        "label": "Bidirectional Streaming",
+        "evidence": "Full-duplex audio routing between PSTN channels and WebSocket-based AI clients with real-time protocol transformation.",
+        "origin": "Media transport layer"
+      },
+      {
+        "label": "Stateful Channel Management",
+        "evidence": "A state machine tracks Asterisk channel events — ringing, answered, bridged, hung up — keeping AI context synchronized with telephony state.",
+        "origin": "Core lifecycle engine"
+      },
+      {
+        "label": "Circuit-Breaker Resilience",
+        "evidence": "Integration layer with circuit breakers and error recovery handlers maintains call stability during AI service interruptions.",
+        "origin": "Fault tolerance pattern"
+      }
+    ],
+    "overrides": [
+      {
+        "label": "Silence Detection Turn-Taking",
+        "description": "Real-time audio analysis that detects user speech endpoints to trigger AI response generation, enabling natural conversational flow with minimal latency.",
+        "proofMetric": "< 50ms average orchestration latency",
+        "relatedTraits": ["Bidirectional Streaming", "Stateful Channel Management"]
+      },
+      {
+        "label": "Low-Latency AI Brain Bridging",
+        "description": "Custom media processing pipeline with jitter buffering that routes raw audio to generative AI brains via high-concurrency WebSockets while maintaining sub-millisecond timing.",
+        "proofMetric": "99.9% call state accuracy",
+        "relatedTraits": ["Bidirectional Streaming", "Circuit-Breaker Resilience"]
+      }
+    ],
+    "resultingIdentity": "A specialized voice AI orchestrator that bridges legacy telephony with generative AI through real-time audio processing and intelligent turn-taking."
+  }
+}

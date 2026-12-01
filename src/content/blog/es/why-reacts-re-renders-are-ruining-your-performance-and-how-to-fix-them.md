@@ -4,7 +4,6 @@ date: 2026-03-18
 tags: ['react', 'rendimiento', 'frontend', 'optimización']
 summary: 'Descubre por qué los re-renders en React pueden afectar el rendimiento de tu aplicación, cómo identificarlos usando herramientas prácticas y, lo más importante, cómo solucionarlos aplicando memoización, gestión eficiente del estado y diseño optimizado de componentes.'
 language: es
-slug: why-reacts-re-renders-are-ruining-your-performance-and-how-to-fix-them
 category: frontend
 draft: false
 readingTime: 6

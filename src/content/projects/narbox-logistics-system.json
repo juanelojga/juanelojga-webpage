@@ -1,0 +1,136 @@
+{
+  "title": "Narbox - Package Consolidation & Global Logistics",
+  "featured": true,
+  "description": "Engineered a full-stack logistics platform for managing international package forwarding, featuring a robust Django GraphQL API and a high-performance Next.js 15 administrative dashboard.",
+  "category": "Fullstack",
+  "tags": ["Next.js", "Django", "GraphQL", "PostgreSQL", "Tailwind CSS"],
+  "image": "/images/narbox-thumbnail.jpg",
+  "links": {
+    "github": "#"
+  },
+  "heroImage": "/src/assets/images/narbox-logistics-system/heroImage.jpg",
+  "metadata": {
+    "role": "Full Stack Architect",
+    "duration": "8+ Months",
+    "techStack": ["Django", "Graphene", "Next.js 15", "Apollo Client", "PostgreSQL", "Next-Intl"],
+    "target": "Logistics companies and international shoppers"
+  },
+  "challenge": [
+    "The legacy system struggled to handle the complex state transitions required for package consolidation, where multiple individual shipments from different vendors are merged into a single international dispatch.",
+    "The administrative team required a highly responsive interface to manage thousands of client packages, track real-time status changes, and generate automated customs documentation without performance lag.",
+    "Providing a seamless multi-language experience (English/Spanish) while maintaining type safety and data integrity across a decoupled backend and frontend architecture was critical for global operations."
+  ],
+  "solution": {
+    "narrative": [
+      "I architected a decoupled system using Django and Graphene-Django to provide a flexible, strongly-typed GraphQL API. This allowed the frontend to request exactly the data needed for complex dashboards, reducing payload sizes by 60%.",
+      "The frontend was built with Next.js 15 and the App Router, utilizing Apollo Client for state management and caching. I implemented a modular UI component library using Tailwind CSS and Radix UI to ensure consistency across the Client and Admin portals."
+    ],
+    "features": [
+      {
+        "title": "Complex Consolidation Logic",
+        "description": "Backend engine that manages the lifecycle of packages from warehouse arrival to final consolidation, ensuring strict validation of weights and dimensions."
+      },
+      {
+        "title": "Real-time Admin Dashboard",
+        "description": "A high-performance interface with advanced filtering and batch processing capabilities for managing client inventory and shipments."
+      },
+      {
+        "title": "Enterprise i18n Strategy",
+        "description": "Localized experience using next-intl, supporting dynamic content translation and region-specific formatting for logistics data."
+      },
+      {
+        "title": "Automated Notification Engine",
+        "description": "Integrated email system triggered by state changes in the package lifecycle, keeping clients informed of their shipment status automatically."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The system follows a 'Single Source of Truth' pattern where the Django ORM defines the business logic and constraints, which are then exposed via GraphQL. The React frontend consumes these schemas with high-level hooks for data fetching and optimistic UI updates.",
+    "techPills": [
+      {
+        "label": "Django 5.x",
+        "color": "#092e20"
+      },
+      {
+        "label": "Next.js 15 (App Router)",
+        "color": "#000000"
+      },
+      {
+        "label": "GraphQL / Graphene",
+        "color": "#e10098"
+      },
+      {
+        "label": "Apollo Client",
+        "color": "#311c87"
+      },
+      {
+        "label": "TypeScript",
+        "color": "#3178c6"
+      },
+      {
+        "label": "Tailwind CSS",
+        "color": "#06b6d4"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "# Django GraphQL Mutation for Package Consolidation\nclass CreateConsolidation(graphene.Mutation):\n    class Arguments:\n        package_ids = graphene.List(graphene.ID)\n        tracking_number = graphene.String(required=True)\n\n    consolidation = graphene.Field(ConsolidateType)\n\n    @login_required\n    def mutate(self, info, package_ids, tracking_number):\n        user = info.context.user\n        packages = Package.objects.filter(id__in=package_ids, client__user=user)\n        \n        if not packages.exists():\n            raise Exception(\"No valid packages selected for consolidation.\")\n            \n        new_consolidation = Consolidate.objects.create(\n            tracking_number=tracking_number,\n            status=Status.PENDING\n        )\n        packages.update(consolidation=new_consolidation, status=Status.CONSOLIDATED)\n        \n        return CreateConsolidation(consolidation=new_consolidation)"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "60%",
+        "label": "Reduction in API payload size"
+      },
+      {
+        "value": "2.5x",
+        "label": "Faster package processing speed"
+      },
+      {
+        "value": "100%",
+        "label": "Type-safety across the stack"
+      }
+    ],
+    "narrative": "The migration to a GraphQL-based architecture and a modern React frontend transformed the platform's scalability. Administrative staff reported a significant reduction in manual entry errors, while the multi-language support allowed Narbox to successfully expand its operations into new international markets."
+  },
+  "inheritanceStory": {
+    "parentClass": {
+      "name": "Distributed Logistics Runtime",
+      "description": "A decoupled backend-frontend architecture with strongly-typed data contracts, lifecycle state management, and built-in internationalization for multi-region operations.",
+      "icon": "hub"
+    },
+    "inheritedTraits": [
+      {
+        "label": "State Machine Lifecycle",
+        "evidence": "Packages move through strictly validated states — received, warehoused, consolidated, dispatched — with automated notifications at each transition.",
+        "origin": "Core state management"
+      },
+      {
+        "label": "GraphQL Typed Contracts",
+        "evidence": "Graphene-Django exposes a strongly-typed API that lets the frontend request exactly the data needed, reducing payload sizes by 60%.",
+        "origin": "Data layer architecture"
+      },
+      {
+        "label": "i18n-First Architecture",
+        "evidence": "Enterprise internationalization using next-intl supports dynamic content translation and region-specific formatting across client and admin portals.",
+        "origin": "Multi-region foundation"
+      }
+    ],
+    "overrides": [
+      {
+        "label": "Consolidation State Transitions",
+        "description": "Specialized logic for merging multiple individual shipments from different vendors into a single international dispatch with strict weight and dimension validation.",
+        "proofMetric": "2.5x faster package processing speed",
+        "relatedTraits": ["State Machine Lifecycle", "GraphQL Typed Contracts"]
+      },
+      {
+        "label": "Customs Document Automation",
+        "description": "Automated generation of customs documentation triggered by consolidation state changes, eliminating manual paperwork for international shipments.",
+        "proofMetric": "100% type-safety across the stack",
+        "relatedTraits": ["State Machine Lifecycle", "i18n-First Architecture"]
+      }
+    ],
+    "resultingIdentity": "A specialized forwarding platform that orchestrates multi-vendor package consolidation and international logistics through typed contracts and automated workflows."
+  }
+}

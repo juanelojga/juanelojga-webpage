@@ -2,7 +2,12 @@
 import Layout from '../../../layouts/Layout.astro';
 import BlogIndex from '../../../components/blog/BlogIndex';
 import CtaBand from '../../../components/CtaBand.astro';
-import { getBlogPostsByLang, getUniqueCategories, POSTS_PER_PAGE } from '../../../utils/blog';
+import {
+  getBlogPostsByLang,
+  getPostSlug,
+  getUniqueCategories,
+  POSTS_PER_PAGE,
+} from '../../../utils/blog';
 
 export async function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
@@ -51,7 +56,7 @@ const collectionPageSchema = {
     blogPost: posts.slice(0, 10).map(p => ({
       '@type': 'BlogPosting',
       headline: p.data.title,
-      url: `${canonicalBase}/${lang}/blog/${p.data.slug}/`,
+      url: `${canonicalBase}/${lang}/blog/${getPostSlug(p)}/`,
       datePublished: p.data.date.toISOString(),
     })),
   },
@@ -63,7 +68,7 @@ const serializedPosts = posts.map(p => ({
   date: p.data.date.toISOString(),
   tags: p.data.tags,
   summary: p.data.summary,
-  slug: p.data.slug,
+  slug: getPostSlug(p),
   category: p.data.category,
   readingTime: p.data.readingTime,
 }));
