@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/images/hero-build-final.jpg';
+import { bookingHref, isExternalBooking, mailtoHref } from '../../config/site';
+
+interface Props {
+  labels: { label: string; email: string; book: string };
+  portraitAlt: string;
+  emailSubject: string;
+}
+
+const { labels, portraitAlt, emailSubject } = Astro.props;
+const external = isExternalBooking();
+---
+
+<!-- Floating call bar: shows once the hero has scrolled away, hides again at the contact section. -->
+<aside
+  aria-label={labels.label}
+  data-call-dock
+  class="call-dock fixed inset-x-4 z-40 mx-auto flex max-w-max items-center gap-1.5 rounded-full border border-border-strong bg-surface-primary/95 p-1.5 backdrop-blur"
+  style="bottom: max(1rem, env(safe-area-inset-bottom));"
+>
+  <Image
+    src={portrait}
+    alt={portraitAlt}
+    width={88}
+    height={88}
+    loading="lazy"
+    class="size-11 rounded-full object-cover object-[60%_20%]"
+  />
+  <a
+    href={mailtoHref(emailSubject)}
+    data-cta="dock-email"
+    class="flex min-h-11 items-center px-3 text-sm text-text-primary no-underline transition-colors hover:text-accent"
+  >
+    {labels.email}
+  </a>
+  <a
+    href={bookingHref(emailSubject)}
+    data-cta="dock"
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    class="btn btn-accent btn-sm min-h-11"
+  >
+    {labels.book}
+  </a>
+</aside>
+
+<style>
+  .call-dock {
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.35s;
+  }
+
+  .call-dock:not(.is-visible) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
+  }
+</style>
+
+<script>
+  function initCallDock() {
+    const dock = document.querySelector<HTMLElement>('[data-call-dock]');
+    const hero = document.getElementById('home');
+    const contact = document.getElementById('contact');
+    if (!dock || !hero || !contact || dock.dataset.armed) return;
+    dock.dataset.armed = 'true';
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const pastHero = hero.getBoundingClientRect().bottom < 0;
+      const atContact = contact.getBoundingClientRect().top < window.innerHeight;
+      dock.classList.toggle('is-visible', pastHero && !atContact);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+      },
+      { once: true }
+    );
+    update();
+  }
+
+  initCallDock();
+  document.addEventListener('astro:page-load', initCallDock);
+</script>

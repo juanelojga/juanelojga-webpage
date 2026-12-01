@@ -33,18 +33,25 @@
       "body": "I turn what your business needs into a working product: scoped like a product manager, built with AI and the right stack, deployed on infrastructure that holds. One person from first call to production.",
       "primaryCta": "Book a 30-min call",
       "secondaryCta": "See what I've shipped",
-      "roles": ["AI Engineer", "Product Manager", "Full-Stack Developer", "Infra", "Toptal top 3%"],
       "portraitAlt": "Portrait of Juan Almeida",
-      "portraitRole": "Full-Stack & AI Engineer",
-      "languages": "EN · ES"
+      "fieldLabel": "What are you building?",
+      "fieldPlaceholder": "A booking app, an ERP, an AI agent",
+      "shippedTitle": "Shipped",
+      "shippedCount": "{count} case studies",
+      "shippedStatus": "Shipped"
     },
     "proof": {
       "label": "Results from shipped projects",
       "items": [
         { "value": "< 50ms", "label": "orchestration latency on a real-time voice AI engine" },
         { "value": "100%", "label": "of marketplace listings created by an agent pipeline" },
-        { "value": "2.5x", "label": "faster package processing on a logistics platform" }
+        { "value": "2.5x", "label": "faster package processing on a logistics platform" },
+        { "value": "Top 3%", "label": "of engineers in the Toptal network" }
       ]
+    },
+    "sectors": {
+      "label": "Shipped for teams in",
+      "items": ["Logistics", "Telecom", "E-commerce", "Healthcare", "GovTech", "Education"]
     },
     "services": {
       "eyebrow": "/ services",
@@ -52,21 +59,27 @@
       "items": [
         {
           "title": "AI agents and automation",
-          "body": "Agents, RAG pipelines and workflows that take manual work off your team, built with Claude, LangGraph and the model that fits the job."
+          "body": "Agents, RAG pipelines and workflows that take manual work off your team, built with Claude, LangGraph and the model that fits the job.",
+          "example": "whatsapp-support-agent"
         },
         {
           "title": "Product from idea to launch",
-          "body": "You describe the business need. I scope it, design the system and build the full product."
+          "body": "You describe the business need. I scope it, design the system and build the full product.",
+          "example": "narbox-logistics-system"
         },
         {
           "title": "AI inside the product you have",
-          "body": "Search, assistants, voice or content generation added to an existing system without a rewrite."
+          "body": "Search, assistants, voice or content generation added to an existing system without a rewrite.",
+          "example": "pbx-deployment-wizard"
         },
         {
           "title": "Infrastructure and delivery",
-          "body": "AWS, Docker and CI/CD set up so releases are routine. Deployed, monitored and documented so your team can run it."
+          "body": "AWS, Docker and CI/CD set up so releases are routine. Deployed, monitored and documented so your team can run it.",
+          "example": "nonprofit-site-migration"
         }
-      ]
+      ],
+      "tabsLabel": "Services",
+      "exampleLabel": "Shipped example"
     },
     "process": {
       "eyebrow": "/ how I work",
@@ -277,7 +290,8 @@
       "emailCta": "Email me instead",
       "languageNote": "¿Prefieres español? La llamada puede ser en español.",
       "emailSubject": "Project inquiry"
-    }
+    },
+    "dock": { "label": "Contact Juan", "email": "Email me", "book": "Book a call" }
   },
   "caseStudy": {
     "breadcrumb": { "home": "Home", "projects": "Case studies" },
@@ -478,30 +492,18 @@
         "label": "AI & LLM",
         "items": "LangGraph agents, MCP, RAG with pgvector, eval suites, LangChain, Anthropic Claude, OpenAI, Gemini"
       },
-      {
-        "label": "Languages",
-        "items": "TypeScript, JavaScript, Python, Go, PHP"
-      },
-      {
-        "label": "Frontend",
-        "items": "React, Next.js, Vue.js, Nuxt, Astro, Tailwind CSS"
-      },
+      { "label": "Languages", "items": "TypeScript, JavaScript, Python, Go, PHP" },
+      { "label": "Frontend", "items": "React, Next.js, Vue.js, Nuxt, Astro, Tailwind CSS" },
       {
         "label": "Backend & APIs",
         "items": "Django/DRF, Node.js, FastAPI, NestJS, Express, GraphQL, REST, Celery, Prisma"
       },
-      {
-        "label": "Data",
-        "items": "PostgreSQL, Redis, MongoDB, Elasticsearch, DynamoDB"
-      },
+      { "label": "Data", "items": "PostgreSQL, Redis, MongoDB, Elasticsearch, DynamoDB" },
       {
         "label": "Cloud & DevOps",
         "items": "AWS (EC2, RDS, Lambda, S3, ALB, Route 53, CloudWatch), Terraform, Docker, GitHub Actions, Datadog"
       },
-      {
-        "label": "Testing",
-        "items": "Playwright, Vitest, Jest, Cypress"
-      }
+      { "label": "Testing", "items": "Playwright, Vitest, Jest, Cypress" }
     ],
     "education": {
       "school": "Escuela Politécnica Nacional",

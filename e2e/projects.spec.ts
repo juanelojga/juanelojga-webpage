@@ -19,7 +19,7 @@ test.describe('Case studies', () => {
     await page.goto('/en/', { waitUntil: 'domcontentloaded' });
     const work = page.locator('#work');
 
-    await expect(work.locator('article')).toHaveCount(featuredCount);
+    await expect(work.locator('ul > li')).toHaveCount(featuredCount);
     const viewAll = work.getByRole('link', { name: `See all ${total} case studies` });
     await expect(viewAll).toHaveAttribute('href', '/en/projects/');
   });

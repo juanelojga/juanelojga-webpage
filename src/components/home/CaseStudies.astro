@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import SectionHeading from '../SectionHeading.astro';
 import Arrow from '../Arrow.astro';
+import FrameHeading from './FrameHeading.astro';
 import { projects, resolveProjectImage } from '../../utils/projects';
 
 interface WorkItem {
@@ -36,66 +36,57 @@ const items = labels.items.flatMap(item => {
 const featured = items.filter(item => item.featured);
 ---
 
-<section id="work" class="shell flex flex-col gap-10 py-20 md:py-28">
-  <SectionHeading eyebrow={labels.eyebrow} title={labels.title} />
-
-  <div class="flex flex-col gap-4">
-    {featured.map(item => (
-      <article
-        data-reveal
-        class="card-link grid overflow-hidden rounded-3xl border border-border bg-surface-secondary md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+<section id="work" class="frame-row">
+  <div class="frame">
+    <FrameHeading eyebrow={labels.eyebrow} title={labels.title}>
+      <a
+        href={`/${lang}/projects/`}
+        data-cta="work-all"
+        class="btn btn-sm btn-ghost shrink-0 self-start md:self-auto"
       >
-        <Image
-          src={item.image}
-          alt=""
-          width={760}
-          height={520}
-          loading="lazy"
-          class="card-zoom h-60 w-full object-cover md:h-full md:min-h-[22rem]"
-        />
-        <div class="flex flex-col gap-[1.125rem] p-6 md:p-10">
-          <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
-          <h3 class="text-card">
+        {labels.viewAll.replace('{count}', String(items.length))}
+        <Arrow size={15} />
+      </a>
+    </FrameHeading>
+
+    <ul data-reveal-stagger="100" class="grid gap-px bg-border md:grid-cols-3">
+      {featured.map(item => (
+        <li
+          data-reveal
+          class="card-link relative flex flex-col gap-4 bg-surface-primary p-4 md:p-7"
+        >
+          <div class="overflow-hidden rounded-2xl border border-border">
+            <Image
+              src={item.image}
+              alt=""
+              width={480}
+              height={268}
+              loading="lazy"
+              class="card-zoom aspect-[717/400] w-full object-cover"
+            />
+          </div>
+          <span class="font-mono text-[11px] uppercase text-accent">{item.tag}</span>
+          <h3 class="text-xl font-medium leading-snug tracking-[-0.02em]">
             <a
               href={`/${lang}/projects/${item.slug}/`}
-              class="no-underline transition-colors hover:text-accent"
+              aria-label={`${labels.cta}: ${item.title}`}
+              class="no-underline transition-colors after:absolute after:inset-0 hover:text-accent"
             >
               {item.title}
             </a>
           </h3>
-          <p class="text-base text-text-secondary">{item.body}</p>
-          <dl
-            data-reveal-stagger="100"
-            class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-[1.125rem] sm:grid-cols-3"
-          >
+          <dl class="mt-auto grid grid-cols-3 gap-2.5 border-t border-border pt-4">
             {item.metrics.map(metric => (
-              <div data-reveal class="flex flex-col gap-0.5">
-                <dt class="order-2 text-sm text-text-secondary">{metric.label}</dt>
-                <dd class="order-1 text-[1.625rem] font-semibold leading-tight tracking-[-0.03em] text-accent">
+              <div class="flex flex-col gap-1">
+                <dt class="order-2 text-xs leading-snug text-text-secondary">{metric.label}</dt>
+                <dd class="order-1 text-lg font-semibold tracking-[-0.02em] text-accent">
                   {metric.value}
                 </dd>
               </div>
             ))}
           </dl>
-          <a
-            href={`/${lang}/projects/${item.slug}/`}
-            aria-label={`${labels.cta}: ${item.name}`}
-            class="mt-auto flex min-h-11 items-center gap-2 self-start font-semibold underline underline-offset-4 transition-colors hover:text-accent"
-          >
-            {labels.cta}
-            <Arrow size={16} />
-          </a>
-        </div>
-      </article>
-    ))}
+        </li>
+      ))}
+    </ul>
   </div>
-
-  <a
-    href={`/${lang}/projects/`}
-    data-cta="work-all"
-    class="flex min-h-11 items-center gap-2 self-start font-semibold underline underline-offset-4 transition-colors hover:text-accent"
-  >
-    {labels.viewAll.replace('{count}', String(items.length))}
-    <Arrow size={16} />
-  </a>
 </section>

@@ -18,15 +18,17 @@ const items = labels.items.map(item => {
 });
 ---
 
-<section aria-label={labels.label} class="shell">
-  <dl
-    data-reveal-stagger
-    class="grid gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-3"
-  >
-    {items.map(item => (
-      <div data-reveal class="flex flex-col gap-1.5 bg-surface-secondary p-7">
-        <dt class="order-2 text-[15px] text-text-secondary">{item.label}</dt>
-        <dd class="order-1 text-[2.875rem] font-semibold leading-none tracking-[-0.04em]">
+<section aria-label={labels.label} class="frame-row">
+  <dl data-reveal-stagger class="frame grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
+    {items.map((item, i) => (
+      <div data-reveal class="flex flex-col gap-2 bg-surface-primary px-4 py-6 md:px-8 md:py-7">
+        <dt class="order-2 text-sm text-text-secondary">{item.label}</dt>
+        <dd
+          class:list={[
+            'order-1 text-[clamp(1.875rem,2.4vw+0.75rem,2.75rem)] font-semibold leading-none tracking-[-0.04em]',
+            i === items.length - 1 && 'text-accent',
+          ]}
+        >
           {item.parts ? (
             <>
               <span class="sr-only">{item.value}</span>

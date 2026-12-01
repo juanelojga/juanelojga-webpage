@@ -43,11 +43,33 @@ describe('translations', () => {
     ['es', esJson],
   ])('%s has the sections the homepage renders', (_lang, json) => {
     expect(Object.keys(json.home).sort()).toEqual(
-      ['contact', 'hero', 'hiring', 'process', 'proof', 'services', 'work', 'writing'].sort()
+      [
+        'contact',
+        'dock',
+        'hero',
+        'hiring',
+        'process',
+        'proof',
+        'sectors',
+        'services',
+        'work',
+        'writing',
+      ].sort()
     );
     expect(json.home.services.items).toHaveLength(4);
     expect(json.home.process.steps).toHaveLength(4);
-    expect(json.home.proof.items).toHaveLength(3);
+    expect(json.home.proof.items).toHaveLength(4);
+    expect(json.home.sectors.items).toHaveLength(6);
+  });
+
+  it.each([
+    ['en', enJson],
+    ['es', esJson],
+  ])('%s services each point at a real case study as their example', (_lang, json) => {
+    const cards = json.home.work.items.map(item => item.slug);
+    for (const service of json.home.services.items) {
+      expect(cards).toContain(service.example);
+    }
   });
 
   it.each([

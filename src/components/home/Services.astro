@@ -1,45 +1,190 @@
 ---
-import SectionHeading from '../SectionHeading.astro';
+import { Image } from 'astro:assets';
+import Arrow from '../Arrow.astro';
+import FrameHeading from './FrameHeading.astro';
+import { projects, resolveProjectImage } from '../../utils/projects';
+
+interface WorkItem {
+  slug: string;
+  name: string;
+  tag: string;
+  title: string;
+  metrics: { value: string; label: string }[];
+}
 
 interface Props {
   labels: {
     eyebrow: string;
     title: string;
-    items: { title: string; body: string }[];
+    tabsLabel: string;
+    exampleLabel: string;
+    items: { title: string; body: string; example: string }[];
   };
+  /** Translated case-study cards, used for each service's shipped example. */
+  work: WorkItem[];
+  readCaseStudy: string;
+  lang: string;
 }
 
-const { labels } = Astro.props;
-// Bento rhythm: wide/narrow on the first row, narrow/wide on the second.
-const spans = ['lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3'];
+const { labels, work, readCaseStudy, lang } = Astro.props;
+
+const services = labels.items.map((item, i) => {
+  const example = work.find(w => w.slug === item.example);
+  const project = projects.find(p => p.slug === item.example);
+  const image = project ? resolveProjectImage(project.heroImage) : undefined;
+  return { ...item, id: `service-${i + 1}`, example, image };
+});
 ---
 
-<section id="services" class="shell flex flex-col gap-10 py-20 md:py-28">
-  <SectionHeading eyebrow={labels.eyebrow} title={labels.title} />
-  <div data-reveal-stagger="90" class="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-    {labels.items.map((item, i) => {
-      const featured = i === labels.items.length - 1;
-      return (
-        <article
-          data-reveal="scale"
-          class:list={[
-            'card-lift flex min-h-60 flex-col gap-3.5 rounded-3xl p-7 md:p-9',
-            spans[i % spans.length],
-            featured ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
-          ]}
+<div aria-hidden="true" class="hatch"></div>
+
+<section id="services" class="frame-row">
+  <div class="frame">
+    <FrameHeading eyebrow={labels.eyebrow} title={labels.title} />
+
+    <div
+      role="tablist"
+      aria-label={labels.tabsLabel}
+      data-service-tabs
+      class="grid grid-cols-2 gap-px border-b border-border bg-border lg:grid-cols-4"
+    >
+      {services.map((service, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${service.id}-tab`}
+          aria-controls={`${service.id}-panel`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="service-tab flex min-h-24 flex-col items-start gap-1.5 bg-surface-primary px-4 py-5 text-left transition-colors md:px-7 md:py-6"
         >
           <span
-            class:list={['font-mono text-[13px]', featured ? '' : 'text-text-muted']}
             aria-hidden="true"
-          >
-            {String(i + 1).padStart(2, '0')}
+            class="service-tab-mark mb-2 size-[18px] rounded-[5px] bg-border transition-colors"
+          ></span>
+          <span class="service-tab-title text-base font-medium leading-snug text-text-secondary md:text-lg">
+            {service.title}
           </span>
-          <h3 class="mt-auto text-card">{item.title}</h3>
-          <p class:list={['max-w-xl text-base', featured ? '' : 'text-text-secondary']}>
-            {item.body}
-          </p>
-        </article>
-      );
-    })}
+        </button>
+      ))}
+    </div>
+
+    {services.map(service => (
+      <div
+        role="tabpanel"
+        id={`${service.id}-panel`}
+        aria-labelledby={`${service.id}-tab`}
+        data-service-panel
+        class="grid lg:grid-cols-2"
+      >
+        <div class="grid-fine flex items-center justify-center border-b border-border p-6 md:p-10 lg:border-b-0 lg:border-r">
+          {service.image && (
+            <div class="brackets w-full max-w-md">
+              <Image
+                src={service.image}
+                alt=""
+                width={640}
+                height={357}
+                loading="lazy"
+                class="aspect-[717/400] w-full rounded-xl border border-border-strong object-cover"
+              />
+            </div>
+          )}
+        </div>
+        <div class="flex flex-col justify-center gap-4 px-4 py-10 md:px-11 md:py-12">
+          <h3 class="text-card">{service.title}</h3>
+          <p class="text-text-secondary">{service.body}</p>
+          {service.example && (
+            <div class="mt-3 flex flex-col gap-3 border-t border-border pt-5">
+              <span class="font-mono text-xs uppercase text-text-muted">{labels.exampleLabel}</span>
+              <a
+                href={`/${lang}/projects/${service.example.slug}/`}
+                class="text-lg font-medium leading-snug tracking-[-0.015em] no-underline transition-colors hover:text-accent"
+              >
+                {service.example.title}
+              </a>
+              <ul class="flex flex-wrap gap-2">
+                {service.example.metrics.map(metric => (
+                  <li class="chip chip-sm">
+                    {metric.value} {metric.label}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`/${lang}/projects/${service.example.slug}/`}
+                aria-label={`${readCaseStudy}: ${service.example.name}`}
+                class="mt-1 flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-accent no-underline hover:underline"
+              >
+                {readCaseStudy}
+                <Arrow size={15} />
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    ))}
   </div>
 </section>
+
+<style>
+  .service-tab:hover .service-tab-title {
+    color: var(--color-text-primary);
+  }
+
+  .service-tab[aria-selected='true'] {
+    background: var(--color-surface-secondary);
+    box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+
+  .service-tab[aria-selected='true'] .service-tab-mark {
+    background: var(--color-accent);
+  }
+
+  .service-tab[aria-selected='true'] .service-tab-title {
+    color: var(--color-accent);
+  }
+</style>
+
+<script>
+  // Service tabs. Without this script every panel stays visible, stacked.
+  function initServiceTabs() {
+    const list = document.querySelector<HTMLElement>('[data-service-tabs]');
+    if (!list || list.dataset.armed) return;
+    list.dataset.armed = 'true';
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map(tab =>
+      document.getElementById(tab.getAttribute('aria-controls') ?? '')
+    );
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i]?.toggleAttribute('hidden', !active);
+      });
+      if (focus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', event => {
+        const keys: Record<string, number> = {
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (event.key in keys) {
+          event.preventDefault();
+          select(keys[event.key], true);
+        }
+      });
+    });
+
+    select(0);
+  }
+
+  initServiceTabs();
+  document.addEventListener('astro:page-load', initServiceTabs);
+</script>
