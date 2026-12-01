@@ -2,12 +2,22 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const pages = [
-  { lang: 'en', heading: 'Experience', download: 'Download PDF' },
-  { lang: 'es', heading: 'Experiencia', download: 'Descargar PDF' },
+  {
+    lang: 'en',
+    heading: 'Experience',
+    download: 'Download PDF',
+    allWork: 'See all 12 case studies',
+  },
+  {
+    lang: 'es',
+    heading: 'Experiencia',
+    download: 'Descargar PDF',
+    allWork: 'Ver los 12 casos de estudio',
+  },
 ] as const;
 
 test.describe('Resume', () => {
-  for (const { lang, heading, download } of pages) {
+  for (const { lang, heading, download, allWork } of pages) {
     test(`renders the ${lang} resume with a working PDF download`, async ({ page, request }) => {
       await page.goto(`/${lang}/resume/`, { waitUntil: 'domcontentloaded' });
 
@@ -16,6 +26,12 @@ test.describe('Resume', () => {
       await expect(
         page.getByRole('heading', { level: 3, name: 'Palo Alto Collaboration Company' })
       ).toBeVisible();
+
+      await expect(page.locator('.r-project')).toHaveCount(3);
+      await expect(page.getByRole('link', { name: allWork })).toHaveAttribute(
+        'href',
+        `https://www.juanelojga.com/${lang}/#work`
+      );
 
       const pdfLink = page.getByRole('link', { name: download });
       await expect(pdfLink).toHaveAttribute('href', `/documents/juan-almeida-resume-${lang}.pdf`);

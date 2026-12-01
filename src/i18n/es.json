@@ -384,13 +384,13 @@
   },
   "resume": {
     "seo": {
-      "title": "Currículum | Juan Almeida, Ingeniero de Software Senior y Líder Técnico",
-      "description": "Currículum de Juan Almeida: ingeniero de software senior y líder técnico con más de 10 años en ingeniería full-stack y backend, productos con LLM y sistemas agénticos. Experiencia en Upwork, Intuit y Jobsity."
+      "title": "Currículum | Juan Almeida, Ingeniero Senior de IA y Full-Stack · Tech Lead",
+      "description": "Currículum de Juan Almeida: ingeniero senior de IA y full-stack y líder técnico con más de 10 años entregando productos, hoy construyendo productos con LLM y sistemas agénticos en producción. Experiencia en Upwork, Intuit y Jobsity."
     },
     "eyebrow": "/ currículum",
     "name": "Juan Almeida",
-    "headline": "Ingeniero de Software Senior y Líder Técnico",
-    "tagline": "Full-stack y backend · Python, TypeScript, React, Node · Productos con LLM, sistemas agénticos e infraestructura escalable",
+    "headline": "Ingeniero Senior de IA y Full-Stack · Tech Lead",
+    "tagline": "Construyo productos con LLM y sistemas agénticos que corren en producción, junto con las aplicaciones full-stack y la infraestructura en AWS que los rodean.",
     "location": "Quito, Ecuador · Remoto",
     "download": "Descargar PDF",
     "otherLanguage": "English version (PDF)",
@@ -399,14 +399,15 @@
     "headings": {
       "summary": "Resumen",
       "experience": "Experiencia",
-      "projects": "Proyectos y casos de estudio",
+      "projects": "Casos de estudio destacados",
       "skills": "Habilidades",
       "certifications": "Certificaciones",
       "education": "Educación",
       "languages": "Idiomas"
     },
     "caseStudy": "Leer el caso de estudio",
-    "summary": "Ingeniero de software senior y líder técnico con más de 10 años construyendo productos full-stack en Python, TypeScript, React y Node. Hoy construyo productos con LLM y sistemas agénticos que corren en producción: pipelines de LangGraph validados con evals, control de acceso multi-tenant en SaaS y la infraestructura en AWS que los sostiene, gestionada con Terraform. Antes, cuatro años en las superficies de búsqueda y descubrimiento de Upwork, con más de 800K usuarios activos al mes.",
+    "allCaseStudies": "Ver los {count} casos de estudio",
+    "summary": "Ingeniero senior de IA y full-stack y líder técnico con más de 10 años entregando productos en Python, TypeScript, React y Node. Hoy construyo productos con LLM y sistemas agénticos que corren en producción: un sistema de entrega en LangGraph validado con evals, control de acceso multi-tenant en SaaS y la infraestructura en AWS que los sostiene, gestionada con Terraform. Antes, cuatro años liderando el frontend de las superficies de búsqueda y descubrimiento de Upwork, con más de 800K usuarios activos al mes. Trabajo en remoto, en español e inglés.",
     "experience": [
       {
         "company": "Palo Alto Collaboration Company",
@@ -414,11 +415,10 @@
         "role": "Ingeniero de Software",
         "type": "Tiempo completo · Remoto",
         "bullets": [
-          "Ingeniería de producto full-stack en dos plataformas de clientes en producción (Django/DRF, Next.js, PostgreSQL), además de la gestión de releases y la automatización de entrega sobre la que opera el tablero de ingeniería.",
-          "Entregué de punta a punta el control de acceso multi-tenant de un SaaS de cumplimiento: alcance de registros por miembro y por proveedor, restricciones por plan y permisos, y los casos límite de planes compartidos entre espacios de trabajo.",
-          "Implementé control de acceso basado en roles en una plataforma de operaciones de salud, además de creación de órdenes con numeración secuencial, manejo de inventario y detección de procesos de ingreso de documentos colgados.",
           "Construí y opero el sistema de entrega con agentes del equipo: una jerarquía en LangGraph que planifica tickets, los revisa con paneles de varios evaluadores, revisa pull requests y fusiona lo que aprueba, con checkpoints en Postgres y una suite de evals que valida cada cambio de prompt o modelo.",
-          "Responsable del tren de releases sobre tres ramas de larga vida y de una suite de 365 pruebas Playwright de caja negra; infraestructura como código en AWS con Terraform (VPC, EC2, RDS, ALB, Route 53, S3) para staging y producción."
+          "Entregué el control de acceso de dos plataformas de clientes en producción (Django/DRF, Next.js, PostgreSQL): alcance de registros multi-tenant con restricciones por plan y permisos en un SaaS de cumplimiento, y acceso basado en roles en una plataforma de operaciones de salud.",
+          "Entregué de punta a punta funciones de operaciones de salud: creación de órdenes con numeración secuencial, manejo de inventario y detección de procesos de ingreso de documentos colgados.",
+          "Responsable del tren de releases sobre tres ramas de larga vida, de una suite de 365 pruebas Playwright de caja negra y de la infraestructura como código en AWS con Terraform (VPC, EC2, RDS, ALB, Route 53, S3) para staging y producción."
         ],
         "stack": [
           "Django/DRF",
@@ -436,11 +436,11 @@
         "role": "Senior Frontend Developer, Marketplace Engineering (Search & Discovery)",
         "type": "Contrato · Remoto",
         "bullets": [
-          "Lideré la entrega frontend en aplicaciones del marketplace en Vue.js/Nuxt (descubrimiento de talento, detalle de trabajos, verificación de perfiles, navegación) con más de 800K usuarios activos al mes.",
+          "Lideré la entrega frontend de aplicaciones del marketplace en Vue.js/Nuxt (descubrimiento de talento, detalle de trabajos, verificación de perfiles, navegación) con más de 800K usuarios activos al mes.",
           "Diseñé la migración de un monolito PHP heredado a microservicios GraphQL, reduciendo un 35% el tiempo de respuesta de la API y sumando observabilidad con CloudWatch y Datadog.",
-          "Construí experiencias de búsqueda e insights de freelancers con IA, con manejo de fallbacks, orquestación de experimentos y recuperación de errores.",
-          "Líder técnico en iniciativas entre equipos con Producto, Diseño y Analítica, definiendo la estrategia de pruebas A/B y mejorando la relevancia de búsqueda.",
-          "Impulsé la modernización de pruebas: más cobertura unitaria, de integración y E2E con Playwright, y la migración fuera de Cypress."
+          "Construí búsqueda e insights de freelancers con IA, con manejo de fallbacks, orquestación de experimentos y recuperación de errores.",
+          "Lideré técnicamente iniciativas entre equipos con Producto, Diseño y Analítica: estrategia de pruebas A/B e iteración sobre la relevancia de búsqueda.",
+          "Modernicé las pruebas: más cobertura unitaria, de integración y E2E con Playwright, y lideré la migración fuera de Cypress."
         ],
         "stack": ["Vue.js", "Nuxt", "TypeScript", "GraphQL", "Playwright", "Datadog"]
       },
@@ -450,8 +450,8 @@
         "role": "Ingeniero de Software Senior, Data Curation Platform",
         "type": "Edmonton, Canadá",
         "bullets": [
-          "Desarrollé una aplicación web de curación de datos en React, Node.js y GraphQL para gestionar y visualizar grandes conjuntos de datos en tiempo real.",
-          "Unifiqué cuatro APIs separadas en una sola interfaz GraphQL entre sistemas internos y proveedores externos, reduciendo el tiempo de consulta.",
+          "Construí una aplicación de curación de datos en tiempo real para grandes conjuntos de datos en React, Node.js y GraphQL.",
+          "Unifiqué cuatro APIs separadas, entre sistemas internos y proveedores externos, en una sola interfaz GraphQL, reduciendo el tiempo de consulta.",
           "Construí dashboards en tiempo real para stakeholders y mentoricé al equipo con revisiones de código, mejorando la calidad y la cobertura de pruebas."
         ],
         "stack": ["React", "Node.js", "GraphQL", "Jest", "Cypress"]
@@ -462,49 +462,51 @@
         "role": "Desarrollador Full-Stack (Staff Augmentation)",
         "type": "Quito, Ecuador",
         "bullets": [
-          "Entregué aplicaciones full-stack para varios clientes con React, TypeScript, Node.js, GraphQL, Django, Laravel y Docker: visualizaciones en D3.js, dashboards de analítica financiera y de marketing, y apps móviles en React Native.",
+          "Entregué aplicaciones full-stack para varios clientes en React, TypeScript, Node.js, GraphQL, Django, Laravel y Docker: visualizaciones en D3.js, dashboards de analítica financiera y de marketing, y apps móviles en React Native.",
           "Lideré la adopción de TypeScript, diseñé arquitecturas para requerimientos complejos y trabajé directamente con ejecutivos en la dirección del producto."
         ],
         "stack": ["React", "TypeScript", "Node.js", "Django", "React Native", "D3.js"]
       },
       {
-        "company": "Dataprensa",
-        "dates": "May 2015 – May 2017",
+        "company": "Dataprensa · Palosanto Solutions",
+        "dates": "Ago 2011 – May 2017",
         "role": "Desarrollador de Software e Ingeniero VoIP",
         "type": "Quito, Ecuador",
         "bullets": [
-          "Diseñé y construí aplicaciones VoIP sobre Asterisk y aplicaciones web en PHP, AngularJS y Ember.js; asesoré a clientes externos en arquitectura de sistemas, flujos de datos y diseño de bases de datos."
+          "Construí aplicaciones VoIP sobre Asterisk y aplicaciones web en PHP, AngularJS y Ember.js; gestioné los flujos DevOps y los servidores Linux que las sostenían y asesoré a clientes externos en arquitectura y diseño de bases de datos."
         ],
-        "stack": ["Asterisk", "PHP", "AngularJS", "Ember.js"]
-      },
-      {
-        "company": "Palosanto Solutions",
-        "dates": "Ago 2011 – May 2016",
-        "role": "Especialista de TI y Desarrollador de Software",
-        "type": "Quito, Ecuador",
-        "bullets": [
-          "Construí aplicaciones VoIP y web, y gestioné los flujos DevOps y la infraestructura de servidores para su despliegue."
-        ],
-        "stack": ["Asterisk", "PHP", "Linux"]
+        "stack": ["Asterisk", "PHP", "AngularJS", "Linux"]
       }
     ],
     "skills": [
-      { "label": "Lenguajes", "items": "TypeScript, JavaScript, Python, Node.js, Go, PHP" },
-      { "label": "Frontend", "items": "React, Next.js, Vue.js, Nuxt, Astro, Tailwind CSS" },
-      {
-        "label": "Backend y APIs",
-        "items": "Django/DRF, GraphQL, REST, FastAPI, NestJS, Express, Prisma"
-      },
       {
         "label": "IA y LLM",
-        "items": "LangGraph, LangChain, RAG pipelines, eval suites, OpenAI, Anthropic Claude, Gemini, vector databases"
+        "items": "Agentes con LangGraph, MCP, RAG con pgvector, suites de evals, LangChain, Anthropic Claude, OpenAI, Gemini"
       },
-      { "label": "Datos", "items": "PostgreSQL, Redis, MongoDB, Elasticsearch, DynamoDB" },
+      {
+        "label": "Lenguajes",
+        "items": "TypeScript, JavaScript, Python, Go, PHP"
+      },
+      {
+        "label": "Frontend",
+        "items": "React, Next.js, Vue.js, Nuxt, Astro, Tailwind CSS"
+      },
+      {
+        "label": "Backend y APIs",
+        "items": "Django/DRF, Node.js, FastAPI, NestJS, Express, GraphQL, REST, Celery, Prisma"
+      },
+      {
+        "label": "Datos",
+        "items": "PostgreSQL, Redis, MongoDB, Elasticsearch, DynamoDB"
+      },
       {
         "label": "Nube y DevOps",
         "items": "AWS (EC2, RDS, Lambda, S3, ALB, Route 53, CloudWatch), Terraform, Docker, GitHub Actions, Datadog"
       },
-      { "label": "Pruebas", "items": "Playwright, Vitest, Jest, Cypress" }
+      {
+        "label": "Pruebas",
+        "items": "Playwright, Vitest, Jest, Cypress"
+      }
     ],
     "education": {
       "school": "Escuela Politécnica Nacional",
@@ -522,13 +524,8 @@
         "name": "AWS Certified Solutions Architect – Associate",
         "issuer": "Amazon Web Services",
         "date": "Sep 2018"
-      },
-      { "name": "Zend Certified PHP Engineer", "issuer": "Perforce Zend", "date": "May 2014" },
-      {
-        "name": "LPIC-2 Linux Professional",
-        "issuer": "Linux Professional Institute",
-        "date": "May 2012"
       }
-    ]
+    ],
+    "earlierCertifications": "Anteriores: Zend Certified PHP Engineer (2014) · LPIC-2 Linux Professional (2012)"
   }
 }
