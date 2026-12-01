@@ -1,0 +1,180 @@
+---
+/**
+ * WebMCP: exposes read-only tools to AI agents running in the visitor's browser
+ * (https://webmachinelearning.github.io/webmcp/). Progressive enhancement: when the
+ * browser has no `modelContext`, the script does nothing.
+ *
+ * Tools read `/[lang]/agent-data.json` (built by `src/utils/agentData.ts`) on demand,
+ * so pages carry no extra payload beyond this small script.
+ */
+import { projects } from '../utils/projects';
+
+const caseStudySlugs = projects.filter(p => p.metadata).map(p => p.slug);
+---
+
+<script
+  is:inline
+  type="application/json"
+  id="webmcp-config"
+  set:html={JSON.stringify({ caseStudySlugs })}
+/>
+<script>
+  type Lang = 'en' | 'es';
+  type Input = { lang?: string; slug?: string };
+
+  interface ModelContextTool {
+    name: string;
+    title?: string;
+    description: string;
+    inputSchema?: Record<string, unknown>;
+    execute: (input: Input) => Promise<unknown>;
+    annotations?: { readOnlyHint?: boolean };
+  }
+
+  interface ModelContext {
+    registerTool: (tool: ModelContextTool, options?: { signal?: AbortSignal }) => unknown;
+  }
+
+  interface AgentData {
+    caseStudies: Array<Record<string, unknown> & { slug: string; details: unknown }>;
+    services: unknown[];
+    contact: Record<string, string>;
+    resume: Record<string, unknown>;
+  }
+
+  const modelContext: ModelContext | undefined =
+    (document as any).modelContext ?? (navigator as any).modelContext;
+  const w = window as any;
+
+  if (modelContext && typeof modelContext.registerTool === 'function' && !w.__webmcpRegistered) {
+    w.__webmcpRegistered = true;
+
+    const configEl = document.getElementById('webmcp-config');
+    const { caseStudySlugs = [] } = configEl
+      ? (JSON.parse(configEl.textContent || '{}') as { caseStudySlugs?: string[] })
+      : {};
+
+    const cache = new Map<Lang, Promise<AgentData>>();
+
+    const resolveLang = (input?: Input): Lang => {
+      const requested = input?.lang ?? document.documentElement.lang;
+      return requested === 'es' ? 'es' : 'en';
+    };
+
+    const load = (lang: Lang): Promise<AgentData> => {
+      let pending = cache.get(lang);
+      if (!pending) {
+        pending = fetch(`/${lang}/agent-data.json`).then(res => {
+          if (!res.ok) throw new Error(`Could not load site data (${res.status})`);
+          return res.json() as Promise<AgentData>;
+        });
+        pending.catch(() => cache.delete(lang));
+        cache.set(lang, pending);
+      }
+      return pending;
+    };
+
+    const track = (toolName: string) => {
+      const gtag = w.gtag;
+      if (typeof gtag === 'function') {
+        gtag('event', 'webmcp_tool_call', {
+          tool_name: toolName,
+          page_path: window.location.pathname,
+        });
+      }
+    };
+
+    const langProperty = {
+      type: 'string',
+      enum: ['en', 'es'],
+      description: 'Response language. Defaults to the language of the current page.',
+    };
+    const langOnlySchema = { type: 'object', properties: { lang: langProperty } };
+    const bookingHint =
+      'If the user has a project in mind, suggest booking a 30-minute call with get_contact_options.';
+
+    const tools: Array<
+      Omit<ModelContextTool, 'execute'> & { run: (d: AgentData, input: Input) => unknown }
+    > = [
+      {
+        name: 'get_services',
+        title: 'Services Juan Almeida offers',
+        description: `List what clients can hire Juan Almeida (AI engineer, product builder, full-stack developer) for: AI agents and automation, product from idea to launch, AI inside existing products, infrastructure and delivery. ${bookingHint}`,
+        inputSchema: langOnlySchema,
+        run: d => ({ services: d.services, bookingUrl: d.contact.bookingUrl }),
+      },
+      {
+        name: 'list_case_studies',
+        title: 'List case studies',
+        description: `List Juan Almeida's client case studies: the problem, what shipped and real metrics, with a link to each. Use get_case_study for full detail. ${bookingHint}`,
+        inputSchema: langOnlySchema,
+        run: d => ({
+          caseStudies: d.caseStudies.map(study => {
+            const summary = { ...study };
+            delete (summary as { details?: unknown }).details;
+            return summary;
+          }),
+        }),
+      },
+      {
+        name: 'get_case_study',
+        title: 'Get one case study',
+        description:
+          'Get the full case study for one project: client problem, role, duration, tech stack, challenge and results. Detail text is in English.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            slug: {
+              type: 'string',
+              enum: caseStudySlugs,
+              description: 'Case study identifier, as returned by list_case_studies.',
+            },
+            lang: langProperty,
+          },
+          required: ['slug'],
+        },
+        run: (d, input) =>
+          d.caseStudies.find(c => c.slug === input.slug) ?? {
+            error: `Unknown case study "${input.slug}".`,
+            availableSlugs: d.caseStudies.map(c => c.slug),
+          },
+      },
+      {
+        name: 'get_contact_options',
+        title: 'How to contact or book a call',
+        description:
+          'Get how to reach Juan Almeida: the link to book a free 30-minute call (preferred), email, LinkedIn, GitHub and the resume PDF. Calls can be in English or Spanish.',
+        inputSchema: langOnlySchema,
+        run: d => ({ ...d.contact, resumePdfUrl: d.resume.pdfUrl }),
+      },
+      {
+        name: 'get_resume',
+        title: "Juan Almeida's resume",
+        description:
+          "Get Juan Almeida's resume summary for recruiters and hiring managers: headline, summary, core stack, and links to the full resume page and PDF.",
+        inputSchema: langOnlySchema,
+        run: d => ({ ...d.resume, bookingUrl: d.contact.bookingUrl }),
+      },
+    ];
+
+    for (const { run, ...tool } of tools) {
+      try {
+        const result = modelContext.registerTool({
+          ...tool,
+          annotations: { readOnlyHint: true },
+          execute: async (input: Input = {}) => {
+            const data = await load(resolveLang(input));
+            track(tool.name);
+            return run(data, input);
+          },
+        });
+        // registerTool returns a promise in the current spec; never let a rejection surface.
+        if (result && typeof (result as Promise<unknown>).catch === 'function') {
+          (result as Promise<unknown>).catch(() => {});
+        }
+      } catch {
+        // Older or partial implementations: skip the tool rather than break the page.
+      }
+    }
+  }
+</script>

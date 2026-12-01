@@ -49,6 +49,15 @@ Technical articles on AI systems, full-stack development, and engineering cultur
 - RSS (English): https://www.juanelojga.com/en/blog/rss.xml
 - RSS (Spanish): https://www.juanelojga.com/es/blog/rss.xml
 
+## WebMCP tools
+
+Every page registers read-only WebMCP tools (`document.modelContext`) for in-browser agents:
+`get_services`, `list_case_studies`, `get_case_study`, `get_contact_options`, `get_resume`.
+The same data is available as JSON:
+
+- https://www.juanelojga.com/en/agent-data.json
+- https://www.juanelojga.com/es/agent-data.json
+
 ## Optional
 
 - llms-full.txt: https://www.juanelojga.com/llms-full.txt

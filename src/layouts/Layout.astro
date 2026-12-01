@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import WebMcp from '../components/WebMcp.astro';
 import { useTranslations } from '../utils/translate';
 import '../css/global.css';
 
@@ -241,6 +242,7 @@ const profilePageSchema = isHomepage
       <slot />
     </main>
     <Footer />
+    <WebMcp />
 
     <script>
       // Reveal-on-scroll and CTA click tracking.
