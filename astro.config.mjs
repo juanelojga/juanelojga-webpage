@@ -4,6 +4,8 @@ import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import netlify from '@astrojs/netlify';
 import keystatic from '@keystatic/astro';
+import { satteri } from '@astrojs/markdown-satteri';
+import { markdocTables } from './src/utils/markdocTables';
 
 // https://astro.build/config
 export default defineConfig({
@@ -29,6 +31,8 @@ export default defineConfig({
     keystatic(),
   ],
   markdown: {
+    // Keystatic saves tables as Markdoc `{% table %}` tags; render them as real tables.
+    processor: satteri({ mdastPlugins: [markdocTables] }),
     shikiConfig: {
       theme: 'github-dark',
     },

@@ -495,6 +495,23 @@
   margin-block: 2em;
 }
 
+/* Wide tables scroll sideways instead of widening the page on mobile */
+.prose-blog table {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.prose-blog :where(th, td) {
+  min-width: 9rem;
+  vertical-align: top;
+}
+
+.prose-blog thead th {
+  font-weight: 600;
+}
+
 /* Faded grid texture on the featured blog card */
 .featured-grid {
   background-size: 48px 48px;
