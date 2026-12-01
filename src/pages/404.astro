@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Arrow from '../components/Arrow.astro';
+import { ctaHref, isExternalBooking } from '../config/site';
+
+const external = isExternalBooking();
+const links = [
+  { href: '/en/', label: 'Home', es: 'Inicio', esHref: '/es/' },
+  { href: '/en/projects/', label: 'Case studies', es: 'Casos de estudio', esHref: '/es/projects/' },
+  { href: '/en/blog/', label: 'Blog', es: 'Blog', esHref: '/es/blog/' },
+  { href: '/en/resume/', label: 'Resume', es: 'Currículum', esHref: '/es/resume/' },
+];
+---
+
+<Layout
+  title="Page not found | Juan Almeida"
+  description="This page does not exist. Go back to the homepage, see the case studies or book a call."
+  alternatePath="/es/"
+  noindex
+>
+  <PageHeader
+    eyebrow="/ 404"
+    title="This page does not exist."
+    lead="The link may be old or mistyped. Here is where to go instead. ¿Buscas la versión en español? Abajo están los enlaces."
+  >
+    <div class="flex flex-wrap gap-2.5">
+      <a
+        href={ctaHref('en')}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        data-cta="404"
+        class="btn btn-md btn-accent"
+      >
+        Book a 30-min call
+        <Arrow size={14} />
+      </a>
+      <a href="/en/" class="btn btn-md btn-ghost">
+        Back to the homepage
+      </a>
+    </div>
+  </PageHeader>
+
+  <section class="frame-row">
+    <div class="frame grid gap-px bg-border sm:grid-cols-2">
+      {links.map(link => (
+        <div class="flex flex-col gap-1 bg-surface-primary px-4 py-6 md:px-8">
+          <a
+            href={link.href}
+            class="flex min-h-11 items-center gap-2 text-lg font-semibold no-underline transition-colors hover:text-accent"
+          >
+            {link.label}
+            <Arrow size={14} />
+          </a>
+          <a
+            href={link.esHref}
+            lang="es"
+            class="flex min-h-11 items-center text-sm text-text-secondary no-underline transition-colors hover:text-accent"
+          >
+            {link.es} (español)
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

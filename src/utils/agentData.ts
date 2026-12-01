@@ -9,6 +9,7 @@ import {
   resumePdfUrl,
 } from '../config/site';
 import { projects } from './projects';
+import { SITE_ORIGIN } from './seo';
 
 /**
  * Data behind the WebMCP tools (`src/components/WebMcp.astro`), served as
@@ -18,7 +19,7 @@ import { projects } from './projects';
 
 export type AgentLang = 'en' | 'es';
 
-export const SITE_ORIGIN = 'https://www.juanelojga.com';
+export { SITE_ORIGIN };
 
 interface WorkItem {
   slug: string;
