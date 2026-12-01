@@ -1,36 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import projects from '../../content/projects.json';
+import { projects, type Project } from '../../utils/projects';
 
-interface CaseStudyProject {
-  title: string;
-  slug: string;
-  description: string;
-  category: string;
-  tags: string[];
-  image: string;
-  links: { live: string; github: string };
-  heroImage: string;
-  metadata: {
-    role: string;
-    duration: string;
-    techStack: string[];
-    target: string;
-  };
-  challenge: string[];
-  solution: {
-    narrative: string[];
-    features: { title: string; description: string }[];
-  };
-  implementation: {
-    description: string;
-    techPills: { label: string; color: string }[];
-    codeSnippet: { language: string; code: string };
-  };
-  results: {
-    metrics: { value: string; label: string }[];
-    narrative: string;
-  };
-}
+type CaseStudyProject = Project;
 
 const caseStudyProjects = projects.filter((p): p is CaseStudyProject => 'metadata' in p);
 

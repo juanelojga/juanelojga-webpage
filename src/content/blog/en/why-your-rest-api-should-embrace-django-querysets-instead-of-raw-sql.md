@@ -4,7 +4,6 @@ date: 2026-04-02
 tags: ['django', 'rest api', 'querysets', 'raw sql', 'backend']
 summary: 'Django Querysets are a safer, more expressive, and scalable way to interact with databases in REST APIs. Learn why raw SQL should be a rare exception and how Querysets can simplify your backend development.'
 language: en
-slug: why-your-rest-api-should-embrace-django-querysets-instead-of-raw-sql
 category: backend
 draft: false
 readingTime: 5

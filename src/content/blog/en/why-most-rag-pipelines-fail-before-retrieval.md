@@ -4,7 +4,6 @@ date: 2026-04-20
 tags: ['ai', 'rag', 'retrieval systems']
 summary: 'Most RAG pipelines fail before retrieval due to poor preprocessing, indexing, and query formulation. Learn how to fix these critical mistakes.'
 language: en
-slug: why-most-rag-pipelines-fail-before-retrieval
 category: ai
 draft: false
 readingTime: 6

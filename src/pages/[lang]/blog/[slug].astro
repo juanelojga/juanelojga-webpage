@@ -6,14 +6,14 @@ import TableOfContents from '../../../components/blog/TableOfContents.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import { Image } from 'astro:assets';
 import portrait from '../../../assets/images/hero-build-final.jpg';
-import { generateTableOfContents, getBilingualSlug } from '../../../utils/blog';
+import { generateTableOfContents, getBilingualSlug, getPostSlug } from '../../../utils/blog';
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('blog');
   const publishedPosts = allPosts.filter(post => !post.data.draft);
 
   return publishedPosts.map(post => ({
-    params: { lang: post.data.language, slug: post.data.slug },
+    params: { lang: post.data.language, slug: getPostSlug(post) },
     props: { post },
   }));
 }
@@ -31,7 +31,7 @@ const allPosts = await getCollection('blog');
 const publishedPosts = allPosts.filter(p => !p.data.draft);
 const counterpartLang = lang === 'en' ? 'es' : 'en';
 const counterpart = publishedPosts.find(
-  p => p.data.slug === slug && p.data.language === counterpartLang
+  p => getPostSlug(p) === slug && p.data.language === counterpartLang
 );
 
 // Find prev/next posts in same language
@@ -39,7 +39,7 @@ const sameLangPosts = publishedPosts
   .filter(p => p.data.language === lang)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-const currentIndex = sameLangPosts.findIndex(p => p.data.slug === slug);
+const currentIndex = sameLangPosts.findIndex(p => getPostSlug(p) === slug);
 const prevPost = currentIndex < sameLangPosts.length - 1 ? sameLangPosts[currentIndex + 1] : null;
 const nextPost = currentIndex > 0 ? sameLangPosts[currentIndex - 1] : null;
 
@@ -254,7 +254,7 @@ const breadcrumbSchema = {
     <div class="grid gap-4 md:grid-cols-2">
       {prevPost && (
         <a
-          href={`/${lang}/blog/${prevPost.data.slug}/`}
+          href={`/${lang}/blog/${getPostSlug(prevPost)}/`}
           class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
         >
           <span class="font-mono text-[13px] text-text-muted">{blog.previousPost}</span>
@@ -265,7 +265,7 @@ const breadcrumbSchema = {
       )}
       {nextPost && (
         <a
-          href={`/${lang}/blog/${nextPost.data.slug}/`}
+          href={`/${lang}/blog/${getPostSlug(nextPost)}/`}
           class="card flex flex-col gap-2.5 rounded-[22px] p-6 no-underline md:p-[1.625rem]"
         >
           <span class="font-mono text-[13px] text-text-muted">{blog.nextPost}</span>

@@ -1,0 +1,136 @@
+{
+  "title": "AIEcommerce - Autonomous PC Assembly & Marketplace Pipeline",
+  "featured": true,
+  "description": "Architected a distributed system using LangGraph agents to automate the end-to-end process of scraping hardware components, assembling optimized PC builds, and publishing enriched listings to MercadoLibre.",
+  "category": "AI & Backend",
+  "tags": ["Python", "Django", "LangGraph", "MedusaJS", "PostgreSQL"],
+  "image": "/images/aiecommerce-pipeline.jpg",
+  "links": {
+    "github": "#"
+  },
+  "heroImage": "/src/assets/images/aiecommerce-agent-pipeline/heroImage.jpg",
+  "metadata": {
+    "role": "Lead Software Architect",
+    "duration": "6+ Months",
+    "techStack": ["Python", "Django", "LangGraph", "MedusaJS", "OpenAI/Gemini API", "Redis"],
+    "target": "E-commerce retailers and hardware distributors"
+  },
+  "challenge": [
+    "Managing a high-volume hardware catalog required manual intervention for compatibility checks, pricing updates, and SEO-optimized descriptions, leading to significant operational bottlenecks.",
+    "The data source (Tecnomega) provided raw PDF and web data that lacked the structured attributes necessary for high-conversion listings on platforms like MercadoLibre.",
+    "Synchronizing stock and volatile pricing across a decoupled architecture (Django backend + MedusaJS storefront) while maintaining a multi-agent assembly logic was a complex orchestration hurdle."
+  ],
+  "solution": {
+    "narrative": [
+      "I designed a multi-agent orchestration layer using LangGraph that treats PC assembly as a stateful graph. Agents act as specialized roles: an Inventory Architect audits stock, a Bundle Creator validates component compatibility (CPU sockets, RAM types, Power requirements), and a Creative Director generates marketing assets.",
+      "The system utilizes a 'Sentinel' pattern for health monitoring and a centralized product 'Master' record in Django that acts as the single source of truth for the MedusaJS store and external marketplace synchronizers."
+    ],
+    "features": [
+      {
+        "title": "Autonomous PC Builder Agent",
+        "description": "LangGraph-powered logic that selects compatible parts from the database to create high-margin computer 'Towers' based on real-time stock."
+      },
+      {
+        "title": "AI Content Enrichment",
+        "description": "Automated pipeline that extracts technical specs from raw text/PDFs and uses LLMs to generate SEO-optimized titles and descriptions for MercadoLibre."
+      },
+      {
+        "title": "Cross-Platform Sync Engine",
+        "description": "Robust synchronization service that manages inventory state between the internal Django DB, the MedusaJS storefront, and MercadoLibre API."
+      },
+      {
+        "title": "Intelligent Image Upscaling",
+        "description": "Integrated processing pipeline that fetches low-res supplier images and enhances them for high-quality marketplace display."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The architecture follows a modular service-oriented pattern. The 'Agents' service communicates with the 'Core' Django API via structured Pydantic schemas. LangGraph manages the state of assembly tasks, ensuring that if a component goes out of stock during the process, the graph self-heals by selecting an alternative.",
+    "techPills": [
+      {
+        "label": "Python LangGraph",
+        "color": "#3776ab"
+      },
+      {
+        "label": "Django REST Framework",
+        "color": "#092e20"
+      },
+      {
+        "label": "MedusaJS",
+        "color": "#fbbf24"
+      },
+      {
+        "label": "Pydantic V2",
+        "color": "#e92063"
+      },
+      {
+        "label": "PostgreSQL",
+        "color": "#336791"
+      },
+      {
+        "label": "Docker Compose",
+        "color": "#2496ed"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "# Example of the Inventory Architect Node in LangGraph\nasync def inventory_architect_node(state: AgentState):\n    # Audit available components for a specific category\n    components = await aiecommerce_service.get_available_components(\n        category=state[\"target_category\"],\n        min_stock=5\n    )\n    \n    if not components:\n        return {\"status\": \"error\", \"error_message\": \"Insufficient stock\"}\n        \n    return {\n        \"available_components\": components,\n        \"next_step\": \"validate_compatibility\"\n    }"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "100%",
+        "label": "Automation of listing creation"
+      },
+      {
+        "value": "Real-time",
+        "label": "Price & Stock synchronization"
+      },
+      {
+        "value": "Zero",
+        "label": "Incompatible component bundles"
+      }
+    ],
+    "narrative": "The transformation from manual entry to an agentic pipeline allowed for the rapid expansion of the product catalog. The system now autonomously maintains thousands of listings, ensuring that every PC 'Tower' offered is technically compatible, profitably priced, and marketed with AI-generated precision."
+  },
+  "inheritanceStory": {
+    "parentClass": {
+      "name": "Autonomous Agent Orchestration Engine",
+      "description": "A stateful, graph-driven execution runtime that coordinates specialized AI agents through defined workflows, handles failures gracefully, and maintains a single source of truth for downstream consumers.",
+      "icon": "account_tree"
+    },
+    "inheritedTraits": [
+      {
+        "label": "Stateful Graph Execution",
+        "evidence": "LangGraph manages assembly tasks as a directed graph where each node is a specialized agent with defined state transitions.",
+        "origin": "Core orchestration pattern"
+      },
+      {
+        "label": "Self-Healing Inventory",
+        "evidence": "When a component goes out of stock mid-assembly, the graph automatically selects an alternative without human intervention.",
+        "origin": "Resilience layer"
+      },
+      {
+        "label": "LLM Content Generation",
+        "evidence": "A Creative Director agent generates SEO-optimized titles and descriptions from raw technical specs using OpenAI and Gemini APIs.",
+        "origin": "AI enrichment pipeline"
+      }
+    ],
+    "overrides": [
+      {
+        "label": "Autonomous PC Assembly Logic",
+        "description": "Specialized bundle creation that validates hardware compatibility — CPU sockets, RAM types, power requirements — before producing sellable computer builds.",
+        "proofMetric": "Zero incompatible component bundles shipped",
+        "relatedTraits": ["Stateful Graph Execution", "Self-Healing Inventory"]
+      },
+      {
+        "label": "Marketplace-Specific Enrichment",
+        "description": "Tailored content pipeline that transforms raw supplier data into MercadoLibre-optimized listings with upscaled images, structured attributes, and localized descriptions.",
+        "proofMetric": "100% automation of listing creation",
+        "relatedTraits": ["LLM Content Generation"]
+      }
+    ],
+    "resultingIdentity": "A specialized e-commerce agent pipeline that autonomously assembles, validates, enriches, and publishes hardware products at scale."
+  }
+}

@@ -8,7 +8,7 @@ export interface BlogPost {
     tags: string[];
     summary: string;
     language: 'en' | 'es';
-    slug: string;
+    slug?: string;
     category: string;
     draft: boolean;
     readingTime?: number;
@@ -84,6 +84,14 @@ export function generateTableOfContents(headings: Heading[]): TocEntry[] {
   }
 
   return toc;
+}
+
+/**
+ * A post's URL slug. Keystatic keeps the slug as the filename only, so fall back to the last
+ * segment of the collection id (`<lang>/<filename>`) when the frontmatter has no `slug`.
+ */
+export function getPostSlug(post: { id: string; data: { slug?: string } }): string {
+  return post.data.slug ?? post.id.split('/').pop()!;
 }
 
 export function getBilingualSlug(slug: string, targetLang: 'en' | 'es'): string {

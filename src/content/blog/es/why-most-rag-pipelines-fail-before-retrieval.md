@@ -4,7 +4,6 @@ date: 2026-04-20
 tags: ['ia', 'rag', 'sistemas de recuperación']
 summary: 'Las pipas RAG suelen fallar antes de la recuperación por problemas de preprocesamiento, indexación y consultas. Aprende cómo solucionarlos.'
 language: es
-slug: why-most-rag-pipelines-fail-before-retrieval
 category: ai
 draft: false
 readingTime: 7

@@ -5,3 +5,7 @@ test-results
 .screenshots
 pnpm-lock.yaml
 .claude/skills
+
+# Written by Keystatic (its own formatting; commits from the CMS skip the pre-commit hook)
+src/content/blog
+src/content/projects

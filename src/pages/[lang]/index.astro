@@ -8,7 +8,8 @@ import CaseStudies from '../../components/home/CaseStudies.astro';
 import Recruiters from '../../components/home/Recruiters.astro';
 import Writing from '../../components/home/Writing.astro';
 import Contact from '../../components/home/Contact.astro';
-import { getBlogPostsByLang } from '../../utils/blog';
+import { getBlogPostsByLang, getPostSlug } from '../../utils/blog';
+import { projects } from '../../utils/projects';
 import { ctaHref, isExternalBooking } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -17,13 +18,12 @@ export async function getStaticPaths() {
 
 const { lang } = Astro.params;
 const t = await import(`../../i18n/${lang}.json`).then(m => m.default);
-const projects = await import('../../content/projects.json').then(m => m.default);
 const home = t.home;
 
 const blogPosts = await getBlogPostsByLang(lang as 'en' | 'es');
 const latestPosts = blogPosts.slice(0, 3).map(post => ({
   title: post.data.title,
-  slug: post.data.slug,
+  slug: getPostSlug(post),
   category: post.data.category,
   readingTime: post.data.readingTime,
 }));
@@ -33,13 +33,13 @@ const bookHref = ctaHref(lang!);
 const bookExternal = isExternalBooking();
 
 // Structured data: ItemList of featured case studies
-const featured = projects.filter((p: any) => p.featured);
+const featured = projects.filter(p => p.featured);
 const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Case studies by Juan Almeida',
   numberOfItems: featured.length,
-  itemListElement: featured.map((project: any, index: number) => ({
+  itemListElement: featured.map((project, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: project.title,

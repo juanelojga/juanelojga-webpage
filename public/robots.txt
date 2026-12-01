@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /keystatic
+Disallow: /api/
 
 # AI search crawlers — allowed (appear in AI-generated answers)
 User-agent: OAI-SearchBot

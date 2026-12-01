@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import enJson from '../../i18n/en.json';
 import esJson from '../../i18n/es.json';
-import projects from '../../content/projects.json';
+import { projects } from '../../utils/projects';
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 

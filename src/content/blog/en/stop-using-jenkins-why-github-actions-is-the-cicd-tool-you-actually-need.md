@@ -4,7 +4,6 @@ date: 2026-04-09
 tags: ['devops', 'ci/cd', 'github actions']
 summary: "Jenkins was revolutionary for its time, but modern CI/CD demands simplicity and scalability. GitHub Actions integrates seamlessly with GitHub, eliminates infrastructure headaches, and offers powerful pre-built actions. It's time to say goodbye to Jenkins and embrace the future."
 language: en
-slug: stop-using-jenkins-why-github-actions-is-the-cicd-tool-you-actually-need
 category: devops
 draft: false
 readingTime: 5

@@ -1,9 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import SectionHeading from '../SectionHeading.astro';
 import Arrow from '../Arrow.astro';
-import projects from '../../content/projects.json';
+import { projects, resolveProjectImage } from '../../utils/projects';
 
 interface WorkItem {
   slug: string;
@@ -26,14 +25,9 @@ interface Props {
 
 const { labels, lang } = Astro.props;
 
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/images/*.{jpg,jpeg,png,webp}',
-  { eager: true }
-);
-
 const items = labels.items.flatMap(item => {
   const project = projects.find(p => p.slug === item.slug);
-  const image = project ? images[`/src/assets/images/${project.heroImage}`]?.default : undefined;
+  const image = project ? resolveProjectImage(project.heroImage) : undefined;
   return project && image ? [{ ...item, image }] : [];
 });
 ---

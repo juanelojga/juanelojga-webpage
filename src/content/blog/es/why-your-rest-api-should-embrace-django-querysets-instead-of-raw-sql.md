@@ -4,7 +4,6 @@ date: 2026-04-02
 tags: ['django', 'api rest', 'querysets', 'sql puro', 'backend']
 summary: 'Los Querysets de Django son una opción más segura, expresiva y escalable para interactuar con bases de datos en APIs REST. Aprende por qué el SQL puro debería ser una excepción rarísima y cómo los Querysets pueden simplificar el desarrollo backend.'
 language: es
-slug: why-your-rest-api-should-embrace-django-querysets-instead-of-raw-sql
 category: backend
 draft: false
 readingTime: 6

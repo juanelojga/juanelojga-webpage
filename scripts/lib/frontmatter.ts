@@ -6,6 +6,7 @@ interface FrontmatterData {
   tags: string[];
   summary: string;
   language: 'en' | 'es';
+  /** Not written: the filename is the slug (Keystatic rejects a `slug` key). */
   slug: string;
   category: string;
   readingTime: number;
@@ -40,7 +41,6 @@ date: ${data.date}
 tags: [${tags}]
 summary: ${yamlQuote(data.summary)}
 language: ${data.language}
-slug: ${data.slug}
 category: ${data.category}
 draft: false
 readingTime: ${data.readingTime}`;

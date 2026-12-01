@@ -42,6 +42,19 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# Keystatic admin and API (served by Netlify Functions): never index or cache
+[[headers]]
+  for = "/keystatic/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/api/keystatic/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
 # LLM and AI discovery files
 [[headers]]
   for = "/llms.txt"

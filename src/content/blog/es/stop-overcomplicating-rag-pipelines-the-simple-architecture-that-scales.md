@@ -4,7 +4,6 @@ date: 2026-04-09
 tags: ['rag', 'pipelines de ia', 'escalabilidad']
 summary: 'Un enfoque práctico para construir arquitecturas RAG sin complicaciones innecesarias. Aprende a diseñar pipelines de generación con recuperación de información que sean escalables y eficientes.'
 language: es
-slug: stop-overcomplicating-rag-pipelines-the-simple-architecture-that-scales
 category: ai
 draft: false
 readingTime: 6

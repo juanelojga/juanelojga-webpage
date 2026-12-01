@@ -4,7 +4,6 @@ date: 2026-04-13
 tags: ['serverless', 'aws lambda', 'concurrency']
 summary: 'Serverless is cost-effective, but ignoring concurrency limits can lead to throttling, dropped requests, and unexpected costs in high-volume workloads.'
 language: en
-slug: serverless-is-cheap-until-you-ignore-concurrency-limits
 category: ai
 draft: false
 readingTime: 6

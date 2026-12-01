@@ -4,7 +4,6 @@ date: 2026-04-16
 tags: ['agentes de ia', 'diseño de apis', 'backend']
 summary: 'Los agentes de IA necesitan APIs estructuradas, rápidas y con manejo de errores confiable para ofrecer resultados inteligentes y eficientes.'
 language: es
-slug: what-ai-agents-actually-need-from-your-backend-apis
 category: ai
 draft: false
 readingTime: 7
