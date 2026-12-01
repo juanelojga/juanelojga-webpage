@@ -44,10 +44,17 @@ const bookExternal = isExternalBooking();
       <a
         href={home}
         aria-label={t('navbar.home')}
-        class="flex min-h-11 items-center gap-2.5 whitespace-nowrap text-base font-semibold tracking-tight text-text-primary no-underline sm:text-lg"
+        class="flex min-h-11 items-center whitespace-nowrap no-underline"
       >
-        <span aria-hidden="true" class="size-2.5 rounded-[3px] bg-accent"></span>
-        Juan Almeida
+        <span
+          aria-hidden="true"
+          class="flex flex-col items-start text-[17px] font-semibold leading-none tracking-[-0.03em] sm:text-lg"
+        >
+          <span class="mb-[0.18em] pl-[1.5em] text-text-primary">juan</span>
+          <span class="rounded-full bg-accent px-[0.7em] pb-[0.3em] pt-[0.22em] text-on-accent"
+            >almeida</span
+          >
+        </span>
       </a>
 
       <nav aria-label={t('navbar.primary')} class="hidden items-center gap-7 lg:flex">
