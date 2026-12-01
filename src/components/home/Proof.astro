@@ -7,17 +7,93 @@ interface Props {
 }
 
 const { labels } = Astro.props;
+
+// Split "< 50ms" into prefix "< ", number 50, suffix "ms" so the number can count up.
+const items = labels.items.map(item => {
+  const match = item.value.match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/);
+  if (!match) return { ...item, parts: null };
+  const [, prefix, num, suffix] = match;
+  const decimals = num.split(/[.,]/)[1]?.length ?? 0;
+  return { ...item, parts: { prefix, num, suffix, decimals } };
+});
 ---
 
 <section aria-label={labels.label} class="shell">
-  <dl class="grid gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-3">
-    {labels.items.map(item => (
-      <div class="flex flex-col gap-1.5 bg-surface-secondary p-7">
+  <dl
+    data-reveal-stagger
+    class="grid gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-3"
+  >
+    {items.map(item => (
+      <div data-reveal class="flex flex-col gap-1.5 bg-surface-secondary p-7">
         <dt class="order-2 text-[15px] text-text-secondary">{item.label}</dt>
         <dd class="order-1 text-[2.875rem] font-semibold leading-none tracking-[-0.04em]">
-          {item.value}
+          {item.parts ? (
+            <>
+              <span class="sr-only">{item.value}</span>
+              <span aria-hidden="true" class="inline-flex items-baseline">
+                <span class="whitespace-pre">{item.parts.prefix}</span>
+                <span
+                  class="tabular-nums"
+                  data-count={item.parts.num.replace(',', '.')}
+                  data-decimals={item.parts.decimals}
+                >
+                  {item.parts.num}
+                </span>
+                <span>{item.parts.suffix}</span>
+              </span>
+            </>
+          ) : (
+            item.value
+          )}
         </dd>
       </div>
     ))}
   </dl>
 </section>
+
+<script>
+  // Count proof numbers up from zero the first time they scroll into view.
+  // The final value is rendered in the HTML, so nothing changes if this never runs.
+  function initCountUp() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = [...document.querySelectorAll<HTMLElement>('[data-count]')].filter(
+      el => !el.dataset.countArmed
+    );
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    const run = (el: HTMLElement) => {
+      const end = Number(el.dataset.count);
+      const decimals = Number(el.dataset.decimals) || 0;
+      const final = el.dataset.final ?? '';
+      const duration = 1400;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = t < 1 ? (end * eased).toFixed(decimals) : final;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          run(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.6 }
+    );
+    for (const el of targets) {
+      el.dataset.countArmed = 'true';
+      el.dataset.final = el.textContent ?? '';
+      el.textContent = (0).toFixed(Number(el.dataset.decimals) || 0);
+      observer.observe(el);
+    }
+  }
+
+  initCountUp();
+  document.addEventListener('astro:page-load', initCountUp);
+</script>

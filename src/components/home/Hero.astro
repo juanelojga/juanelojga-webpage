@@ -27,19 +27,24 @@ const { labels, bookHref, bookExternal } = Astro.props;
   <div aria-hidden="true" class="hero-grid grid-lines absolute inset-0"></div>
   <div class="shell relative flex flex-col gap-12 py-14 md:py-20 lg:flex-row lg:items-center lg:gap-16 lg:py-24">
     <div class="flex min-w-0 flex-col gap-7 lg:flex-[1.35]">
-      <span class="flex items-center gap-2.5 self-start rounded-full border border-border-strong bg-surface-secondary px-3.5 py-2 font-mono text-[13px] text-text-soft">
-        <span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
+      <span
+        style="--d: 0ms"
+        class="hero-in flex items-center gap-2.5 self-start rounded-full border border-border-strong bg-surface-secondary px-3.5 py-2 font-mono text-[13px] text-text-soft"
+      >
+        <span aria-hidden="true" class="badge-dot relative size-2 rounded-full bg-accent"></span>
         {labels.badge}
       </span>
 
-      <h1 id="hero-narrative" class="text-balance text-hero">
+      <h1 id="hero-narrative" style="--d: 90ms" class="hero-in text-balance text-hero">
         {labels.titleLead}
-        <span class="text-accent">{labels.titleAccent}</span>
+        <span class="hero-accent text-accent">{labels.titleAccent}</span>
       </h1>
 
-      <p class="max-w-xl text-pretty text-lead text-text-secondary">{labels.body}</p>
+      <p style="--d: 180ms" class="hero-in max-w-xl text-pretty text-lead text-text-secondary">
+        {labels.body}
+      </p>
 
-      <div class="flex flex-wrap items-center gap-x-3.5 gap-y-3">
+      <div style="--d: 270ms" class="hero-in flex flex-wrap items-center gap-x-3.5 gap-y-3">
         <a
           href={bookHref}
           data-cta="hero"
@@ -56,15 +61,18 @@ const { labels, bookHref, bookExternal } = Astro.props;
       </div>
 
       <ul class="flex flex-wrap gap-2 pt-1">
-        {labels.roles.map(role => (
-          <li class="rounded-lg border border-border px-2.5 py-1.5 font-mono text-[13px] text-text-secondary">
+        {labels.roles.map((role, i) => (
+          <li
+            style={`--d: ${360 + i * 60}ms`}
+            class="hero-in rounded-lg border border-border px-2.5 py-1.5 font-mono text-[13px] text-text-secondary"
+          >
             {role}
           </li>
         ))}
       </ul>
     </div>
 
-    <div class="relative w-full max-w-[27.5rem] self-center lg:flex-1 lg:self-auto">
+    <div class="hero-portrait relative w-full max-w-[27.5rem] self-center lg:flex-1 lg:self-auto">
       <div aria-hidden="true" class="portrait-glow absolute"></div>
       <Image
         src={portrait}
@@ -75,7 +83,10 @@ const { labels, bookHref, bookExternal } = Astro.props;
         fetchpriority="high"
         class="relative aspect-[4/5] w-full rounded-[28px] border border-border-strong object-cover object-[60%_20%]"
       />
-      <div class="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-[rgba(6,9,11,0.86)] px-4 py-3 backdrop-blur">
+      <div
+        style="--d: 650ms"
+        class="hero-in absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-[rgba(6,9,11,0.86)] px-4 py-3 backdrop-blur"
+      >
         <span class="flex flex-col">
           <span class="font-semibold leading-snug">Juan Almeida</span>
           <span class="font-mono text-xs text-text-secondary">{labels.portraitRole}</span>
@@ -90,10 +101,99 @@ const { labels, bookHref, bookExternal } = Astro.props;
   .hero-grid {
     mask-image: radial-gradient(ellipse 70% 80% at 60% 40%, #000 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 70% 80% at 60% 40%, #000 20%, transparent 75%);
+    animation: grid-drift 40s linear infinite;
   }
 
   .portrait-glow {
     inset: -12% -18%;
     background: radial-gradient(closest-side, rgba(155, 140, 255, 0.26), transparent);
+    animation: glow-breathe 8s ease-in-out infinite;
+  }
+
+  /* Staggered entrance: each element sets its own delay through --d. */
+  .hero-in {
+    animation: hero-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  }
+
+  .hero-portrait {
+    animation: portrait-in 1s cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+  }
+
+  /* Accent words sweep in from a dimmer tone once the headline has landed. */
+  .hero-accent {
+    background: linear-gradient(90deg, var(--color-accent) 50%, var(--color-text-muted) 50%) 100%
+      0 / 200% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: accent-sweep 1.1s cubic-bezier(0.65, 0, 0.35, 1) 450ms both;
+  }
+
+  /* "Available" ping around the badge dot. */
+  .badge-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-accent);
+    animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) 1s infinite;
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes portrait-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes accent-sweep {
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  @keyframes glow-breathe {
+    0%,
+    100% {
+      opacity: 0.75;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes grid-drift {
+    to {
+      background-position: 64px 64px;
+    }
   }
 </style>

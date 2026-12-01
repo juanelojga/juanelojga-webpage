@@ -53,7 +53,7 @@ const items = labels.items.flatMap(item => {
           width={760}
           height={520}
           loading="lazy"
-          class="h-60 w-full object-cover md:h-full md:min-h-[22rem]"
+          class="card-zoom h-60 w-full object-cover md:h-full md:min-h-[22rem]"
         />
         <div class="flex flex-col gap-[1.125rem] p-6 md:p-10">
           <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
@@ -66,9 +66,12 @@ const items = labels.items.flatMap(item => {
             </a>
           </h3>
           <p class="text-base text-text-secondary">{item.body}</p>
-          <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-[1.125rem] sm:grid-cols-3">
+          <dl
+            data-reveal-stagger="100"
+            class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-[1.125rem] sm:grid-cols-3"
+          >
             {item.metrics.map(metric => (
-              <div class="flex flex-col gap-0.5">
+              <div data-reveal class="flex flex-col gap-0.5">
                 <dt class="order-2 text-sm text-text-secondary">{metric.label}</dt>
                 <dd class="order-1 text-[1.625rem] font-semibold leading-tight tracking-[-0.03em] text-accent">
                   {metric.value}

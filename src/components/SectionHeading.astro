@@ -9,9 +9,16 @@ interface Props {
 const { eyebrow, title, as: Tag = 'h2', size = 'section', class: className } = Astro.props;
 ---
 
-<div class:list={['flex max-w-3xl flex-col gap-3.5', className]}>
-  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-  <Tag class:list={['text-balance', size === 'section' ? 'text-section' : 'text-subsection']}>
+<div data-reveal-stagger class:list={['flex max-w-3xl flex-col gap-3.5', className]}>
+  {eyebrow && (
+    <span data-reveal="fade" class="eyebrow">
+      {eyebrow}
+    </span>
+  )}
+  <Tag
+    data-reveal
+    class:list={['text-balance', size === 'section' ? 'text-section' : 'text-subsection']}
+  >
     {title}
   </Tag>
 </div>
