@@ -5,7 +5,7 @@
  * appointment page...). While it is empty, every "Book a call" button falls back
  * to an email to CONTACT_EMAIL so no button is ever dead.
  */
-export const BOOKING_URL = '';
+export const BOOKING_URL = 'https://calendly.com/juanelojga/one-on-one-meeting';
 
 export const CONTACT_EMAIL = 'juanelojga@gmail.com';
 
