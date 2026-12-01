@@ -2,6 +2,8 @@
 import Layout from '../../../layouts/Layout.astro';
 import BlogIndex from '../../../components/blog/BlogIndex';
 import CtaBand from '../../../components/CtaBand.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PageHeader from '../../../components/PageHeader.astro';
 import {
   getBlogPostsByLang,
   getPostSlug,
@@ -94,30 +96,31 @@ const blogLabels = {
   canonicalUrl={canonicalUrl}
   structuredData={[breadcrumbSchema, collectionPageSchema]}
 >
-  <header class="shell flex flex-col gap-6 pb-8 pt-12 md:pt-20">
-    <span class="eyebrow">{blog.eyebrow}</span>
-    <h1 class="max-w-4xl text-balance text-page">{blog.title}</h1>
-    <p class="max-w-2xl text-lead text-text-secondary">{blog.subtitle}</p>
-  </header>
-
-  <section class="shell pb-14 md:pb-20">
-    <BlogIndex
-      client:load
-      posts={serializedPosts}
-      categories={categories}
-      lang={lang!}
-      labels={blogLabels}
-      postsPerPage={POSTS_PER_PAGE}
+  <PageHeader eyebrow={blog.eyebrow} title={blog.title} lead={blog.subtitle}>
+    <Breadcrumbs
+      slot="top"
+      items={[{ label: blog.breadcrumbHome, href: `/${lang}/` }, { label: blog.breadcrumbBlog }]}
     />
+  </PageHeader>
+
+  <section class="frame-row">
+    <div class="frame">
+      <BlogIndex
+        client:load
+        posts={serializedPosts}
+        categories={categories}
+        lang={lang!}
+        labels={blogLabels}
+        postsPerPage={POSTS_PER_PAGE}
+      />
+    </div>
   </section>
 
-  <section class="shell pb-14 md:pb-20">
-    <CtaBand
-      title={blog.cta.title}
-      body={blog.cta.body}
-      button={blog.cta.button}
-      lang={lang!}
-      location="blog-index"
-    />
-  </section>
+  <CtaBand
+    title={blog.cta.title}
+    body={blog.cta.body}
+    button={blog.cta.button}
+    lang={lang!}
+    location="blog-index"
+  />
 </Layout>

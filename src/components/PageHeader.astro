@@ -1,0 +1,55 @@
+---
+/**
+ * Subpage header drawn inside the framed column: faint dot texture, optional breadcrumbs
+ * (slot "top"), eyebrow, h1 and lead. The default slot holds meta rows or calls to action.
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<header class="frame-row">
+  <div class="frame relative overflow-hidden">
+    <svg
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox="0 0 1152 420"
+      preserveAspectRatio="xMaxYMid slice"
+      fill="none"
+    >
+      <defs>
+        <pattern id="page-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="1" fill="#1a242c"></circle>
+        </pattern>
+        <radialGradient id="page-fade" cx="1040" cy="210" r="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0.2" stop-color="#fff"></stop>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+        </radialGradient>
+        <mask id="page-mask">
+          <rect width="1152" height="420" fill="url(#page-fade)"></rect>
+        </mask>
+      </defs>
+      <rect width="1152" height="420" fill="url(#page-dots)" mask="url(#page-mask)"></rect>
+      <g stroke="#10171c">
+        <circle cx="1040" cy="210" r="240"></circle>
+        <circle cx="1040" cy="210" r="320"></circle>
+        <circle cx="1040" cy="210" r="400"></circle>
+      </g>
+      <circle cx="1040" cy="210" r="280" stroke="#1f1b3d"></circle>
+    </svg>
+
+    <div class="relative flex flex-col gap-5 px-4 pb-10 pt-6 md:px-8 md:pb-14 md:pt-8">
+      <slot name="top" />
+      <div class="flex flex-col gap-5 pt-4 md:pt-8">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1 class="max-w-5xl text-balance text-page">{title}</h1>
+        {lead && <p class="max-w-3xl text-pretty text-lead text-text-secondary">{lead}</p>}
+      </div>
+      <slot />
+    </div>
+  </div>
+</header>

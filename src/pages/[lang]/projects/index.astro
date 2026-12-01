@@ -1,6 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import CaseStudyCard from '../../../components/CaseStudyCard.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PageHeader from '../../../components/PageHeader.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import { projects, resolveProjectImage } from '../../../utils/projects';
 
@@ -31,6 +33,16 @@ const items = workItems.flatMap(item => {
 });
 // Featured studies first, the rest in their homepage order.
 const sorted = [...items.filter(i => i.featured), ...items.filter(i => !i.featured)];
+
+// Widen the last card so the hairline grid has no empty cell at md (2 cols) or lg (3 cols).
+const lastSpan = [
+  sorted.length % 2 === 1 ? 'md:col-span-2' : '',
+  sorted.length % 3 === 1
+    ? 'lg:col-span-3'
+    : sorted.length % 3 === 2
+      ? 'lg:col-span-2'
+      : 'lg:col-span-1',
+].join(' ');
 
 const canonicalBase = 'https://www.juanelojga.com';
 const canonicalUrl = `${canonicalBase}/${lang}/projects/`;
@@ -77,31 +89,40 @@ const collectionPageSchema = {
   canonicalUrl={canonicalUrl}
   structuredData={[breadcrumbSchema, collectionPageSchema]}
 >
-  <header class="shell flex flex-col gap-6 pb-8 pt-12 md:pt-20">
-    <span class="eyebrow">{labels.eyebrow}</span>
-    <h1 class="max-w-4xl text-balance text-page">{labels.title}</h1>
-    <p class="max-w-2xl text-lead text-text-secondary">{labels.subtitle}</p>
-  </header>
-
-  <section class="shell pb-14 md:pb-20">
-    <ul
-      role="list"
-      data-reveal-stagger="80"
-      class="grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3"
-    >
-      {sorted.map(item => (
-        <CaseStudyCard item={item} lang={lang!} as="h2" />
-      ))}
-    </ul>
-  </section>
-
-  <section class="shell pb-14 md:pb-20">
-    <CtaBand
-      title={labels.cta.title}
-      body={labels.cta.body}
-      button={labels.cta.button}
-      lang={lang!}
-      location="projects-index"
+  <PageHeader eyebrow={labels.eyebrow} title={labels.title} lead={labels.subtitle}>
+    <Breadcrumbs
+      slot="top"
+      items={[
+        { label: labels.breadcrumbHome, href: `/${lang}/` },
+        { label: labels.breadcrumbProjects },
+      ]}
     />
+  </PageHeader>
+
+  <section class="frame-row">
+    <div class="frame">
+      <ul
+        role="list"
+        data-reveal-stagger="80"
+        class="grid list-none gap-px bg-border p-0 md:grid-cols-2 lg:grid-cols-3"
+      >
+        {sorted.map((item, i) => (
+          <CaseStudyCard
+            item={item}
+            lang={lang!}
+            as="h2"
+            class={i === sorted.length - 1 ? lastSpan : undefined}
+          />
+        ))}
+      </ul>
+    </div>
   </section>
+
+  <CtaBand
+    title={labels.cta.title}
+    body={labels.cta.body}
+    button={labels.cta.button}
+    lang={lang!}
+    location="projects-index"
+  />
 </Layout>

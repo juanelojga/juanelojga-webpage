@@ -11,41 +11,49 @@ interface Props {
     image: ImageMetadata;
   };
   lang: string;
+  /** Accessible link label prefix, e.g. "Read the case study". */
+  linkLabel?: string;
   /** Heading level: h3 inside a homepage section, h2 on the case-study index. */
   as?: 'h2' | 'h3';
+  class?: string;
 }
 
-const { item, lang, as: Heading = 'h3' } = Astro.props;
-const metric = item.metrics[0];
+const { item, lang, linkLabel, as: Heading = 'h3', class: className } = Astro.props;
 ---
 
 <li
   data-reveal
-  class="card-link relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface-secondary"
+  class:list={[
+    'card-link group relative flex flex-col gap-4 bg-surface-primary p-4 transition-colors hover:bg-surface-secondary md:p-7',
+    className,
+  ]}
 >
-  <Image
-    src={item.image}
-    alt=""
-    width={480}
-    height={268}
-    loading="lazy"
-    class="card-zoom aspect-[717/400] w-full object-cover"
-  />
-  <div class="flex flex-1 flex-col gap-3 p-6">
-    <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
-    <Heading class="text-xl font-semibold leading-snug tracking-[-0.02em]">
-      <a
-        href={`/${lang}/projects/${item.slug}/`}
-        class="no-underline transition-colors after:absolute after:inset-0 hover:text-accent"
-      >
-        {item.title}
-      </a>
-    </Heading>
-    {metric && (
-      <p class="mt-auto flex items-baseline gap-2 border-t border-border pt-3 text-sm text-text-secondary">
-        <span class="text-lg font-semibold tracking-[-0.02em] text-accent">{metric.value}</span>
-        {metric.label}
-      </p>
-    )}
+  <div class="overflow-hidden rounded-2xl border border-border">
+    <Image
+      src={item.image}
+      alt=""
+      width={480}
+      height={268}
+      loading="lazy"
+      class="card-zoom aspect-[717/400] w-full object-cover"
+    />
   </div>
+  <span class="font-mono text-[11px] uppercase text-accent">{item.tag}</span>
+  <Heading class="text-xl font-medium leading-snug tracking-[-0.02em]">
+    <a
+      href={`/${lang}/projects/${item.slug}/`}
+      aria-label={linkLabel ? `${linkLabel}: ${item.title}` : undefined}
+      class="no-underline transition-colors after:absolute after:inset-0 group-hover:text-accent"
+    >
+      {item.title}
+    </a>
+  </Heading>
+  <dl class="mt-auto grid grid-cols-3 gap-2.5 border-t border-border pt-4">
+    {item.metrics.map(metric => (
+      <div class="flex flex-col gap-1">
+        <dt class="order-2 text-xs leading-snug text-text-secondary">{metric.label}</dt>
+        <dd class="order-1 text-lg font-semibold tracking-[-0.02em] text-accent">{metric.value}</dd>
+      </div>
+    ))}
+  </dl>
 </li>

@@ -78,18 +78,29 @@ export default function BlogIndex({
     .replace('{total}', String(totalPages));
 
   const filterClass = (active: boolean) =>
-    `min-h-11 shrink-0 cursor-pointer rounded-full border px-[1.125rem] text-[15px] font-medium transition-colors ${
+    `min-h-11 shrink-0 cursor-pointer rounded-full border px-4 font-mono text-xs uppercase transition-colors ${
       active
-        ? 'border-text-primary bg-text-primary text-surface-primary'
-        : 'border-border-strong bg-surface-secondary text-text-soft hover:border-accent hover:text-accent'
+        ? 'border-accent bg-accent text-on-accent'
+        : 'border-border-strong bg-surface-primary text-text-secondary hover:border-accent hover:text-accent'
     }`;
 
   const pagerClass =
     'btn btn-md btn-ghost cursor-pointer disabled:cursor-not-allowed disabled:opacity-40';
 
+  // Widen the last card so the hairline grid has no empty cell at md (2 cols) or lg (3 cols).
+  const count = paginatedPosts.length;
+  const lastSpan = [
+    count % 2 === 1 ? 'md:col-span-2' : '',
+    count % 3 === 1 ? 'lg:col-span-3' : count % 3 === 2 ? 'lg:col-span-2' : 'lg:col-span-1',
+  ].join(' ');
+
   return (
-    <div className="flex flex-col gap-8">
-      <div role="group" aria-label={labels.filterByTag} className="flex flex-wrap gap-2">
+    <div className="flex flex-col">
+      <div
+        role="group"
+        aria-label={labels.filterByTag}
+        className="flex flex-wrap gap-2 border-b border-border px-4 py-5 md:px-8"
+      >
         <button
           type="button"
           aria-pressed={activeCategory === null}
@@ -115,11 +126,11 @@ export default function BlogIndex({
         <a
           href={`/${lang}/blog/${featured.slug}/`}
           data-testid="featured-post"
-          className="card relative flex flex-col gap-8 overflow-hidden rounded-[28px] p-7 no-underline md:p-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:p-16"
+          className="group relative flex flex-col gap-8 overflow-hidden border-b border-border px-4 py-10 no-underline md:px-8 md:py-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:py-16"
         >
-          <span aria-hidden="true" className="featured-grid grid-lines absolute inset-0" />
+          <span aria-hidden="true" className="featured-grid grid-fine absolute inset-0" />
           <span className="relative flex min-w-0 flex-col gap-[1.125rem] lg:flex-1">
-            <span className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] text-text-secondary">
+            <span className="flex flex-wrap items-center gap-2.5 font-mono text-xs uppercase text-text-secondary">
               <span className="rounded-md bg-accent px-2 py-[3px] text-on-accent">
                 {labels.latest}
               </span>
@@ -129,7 +140,9 @@ export default function BlogIndex({
                 {labels.readingTime.replace('{minutes}', String(featured.readingTime ?? 1))}
               </span>
             </span>
-            <h2 className="text-balance text-subsection text-text-primary">{featured.title}</h2>
+            <h2 className="max-w-3xl text-balance text-subsection text-text-primary transition-colors group-hover:text-accent">
+              {featured.title}
+            </h2>
             <span className="max-w-2xl text-text-secondary">{featured.summary}</span>
           </span>
           <span className="btn btn-md btn-accent relative self-start lg:self-auto">
@@ -139,17 +152,20 @@ export default function BlogIndex({
         </a>
       )}
 
-      {paginatedPosts.length === 0 && !featured ? (
-        <p className="py-12 text-center text-text-secondary">{labels.noPostsFound}</p>
-      ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {paginatedPosts.map(post => (
+      {paginatedPosts.length === 0 && !featured && (
+        <p className="px-4 py-16 text-center text-text-secondary">{labels.noPostsFound}</p>
+      )}
+
+      {paginatedPosts.length > 0 && (
+        <div className="grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
+          {paginatedPosts.map((post, i) => (
             <BlogCard
               key={post.slug}
               post={post}
               lang={lang}
               categoryLabel={categoryLabel(post.category)}
               readingTimeLabel={labels.readingTime}
+              className={i === count - 1 ? lastSpan : undefined}
             />
           ))}
         </div>
@@ -158,9 +174,9 @@ export default function BlogIndex({
       {totalPages > 1 && (
         <nav
           aria-label={labels.pagination}
-          className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-5 md:px-8"
         >
-          <span className="font-mono text-[13px] text-text-muted">{pageLabel}</span>
+          <span className="font-mono text-xs uppercase text-text-muted">{pageLabel}</span>
           <div className="flex gap-2.5">
             <button
               type="button"

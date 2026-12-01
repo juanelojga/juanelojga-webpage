@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Arrow from '../Arrow.astro';
-import FrameHeading from './FrameHeading.astro';
+import FrameHeading from '../FrameHeading.astro';
+import CaseStudyCard from '../CaseStudyCard.astro';
 import { projects, resolveProjectImage } from '../../utils/projects';
 
 interface WorkItem {
@@ -51,41 +51,7 @@ const featured = items.filter(item => item.featured);
 
     <ul data-reveal-stagger="100" class="grid gap-px bg-border md:grid-cols-3">
       {featured.map(item => (
-        <li
-          data-reveal
-          class="card-link relative flex flex-col gap-4 bg-surface-primary p-4 md:p-7"
-        >
-          <div class="overflow-hidden rounded-2xl border border-border">
-            <Image
-              src={item.image}
-              alt=""
-              width={480}
-              height={268}
-              loading="lazy"
-              class="card-zoom aspect-[717/400] w-full object-cover"
-            />
-          </div>
-          <span class="font-mono text-[11px] uppercase text-accent">{item.tag}</span>
-          <h3 class="text-xl font-medium leading-snug tracking-[-0.02em]">
-            <a
-              href={`/${lang}/projects/${item.slug}/`}
-              aria-label={`${labels.cta}: ${item.title}`}
-              class="no-underline transition-colors after:absolute after:inset-0 hover:text-accent"
-            >
-              {item.title}
-            </a>
-          </h3>
-          <dl class="mt-auto grid grid-cols-3 gap-2.5 border-t border-border pt-4">
-            {item.metrics.map(metric => (
-              <div class="flex flex-col gap-1">
-                <dt class="order-2 text-xs leading-snug text-text-secondary">{metric.label}</dt>
-                <dd class="order-1 text-lg font-semibold tracking-[-0.02em] text-accent">
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </li>
+        <CaseStudyCard item={item} lang={lang} linkLabel={labels.cta} />
       ))}
     </ul>
   </div>

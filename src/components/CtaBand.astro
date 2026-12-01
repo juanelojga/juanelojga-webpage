@@ -8,39 +8,72 @@ interface Props {
   button: string;
   lang: string;
   location: string;
-  /** "band" is the wide strip under listings; "card" sits inside an article column. */
+  /** "band" is a full framed row under a page; "card" sits inside an article column. */
   variant?: 'band' | 'card';
+  id?: string;
 }
 
-const { title, body, button, lang, location, variant = 'band' } = Astro.props;
+const { title, body, button, lang, location, variant = 'band', id } = Astro.props;
 const external = isExternalBooking();
+
+// Faint lines converging on the panel from both sides (same motif as the homepage contact).
+const rays = [-120, 0, 120, 280, 440, 560, 680];
 ---
 
-<div
-  class:list={[
-    'not-prose flex flex-col gap-5 bg-accent text-on-accent sm:flex-row sm:items-center sm:justify-between sm:gap-8',
-    variant === 'band' ? 'rounded-[28px] p-7 md:p-12' : 'rounded-3xl p-6 md:p-9',
-  ]}
->
-  <div class="flex min-w-0 flex-col gap-2">
-    <h2
-      class:list={[
-        'font-semibold leading-[1.05] tracking-[-0.04em]',
-        variant === 'band' ? 'text-subsection' : 'text-2xl',
-      ]}
-    >
-      {title}
-    </h2>
-    <p class="max-w-xl text-base">{body}</p>
+{variant === 'band' ? (
+  <>
+    <div aria-hidden="true" class="hatch" />
+    <section id={id} class="frame-row">
+      <div class="frame relative flex justify-center overflow-hidden px-3 py-14 md:px-8 md:py-20">
+        <svg
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 1056 560"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          <g stroke="#10171c">
+            {rays.map(y => (
+              <path d={`M0 ${y}L528 280M1056 ${y}L528 280`} />
+            ))}
+          </g>
+        </svg>
+        <div data-reveal="scale" class="brackets relative w-full max-w-[45rem]">
+          <div class="flex flex-col items-center gap-5 rounded-[1.75rem] border border-border-strong bg-surface-primary px-6 py-11 text-center md:px-14 md:py-14">
+            <h2 class="max-w-xl text-balance text-subsection">{title}</h2>
+            <p class="max-w-[33rem] text-text-secondary">{body}</p>
+            <a
+              href={ctaHref(lang)}
+              data-cta={location}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              class="btn btn-accent mt-2"
+            >
+              {button}
+              <Arrow />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </>
+) : (
+  <div class="brackets not-prose">
+    <div class="flex flex-col gap-5 rounded-2xl border border-border-strong bg-surface-secondary p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 md:p-8">
+      <div class="flex min-w-0 flex-col gap-2">
+        <h2 class="text-2xl font-semibold leading-[1.1] tracking-[-0.035em]">{title}</h2>
+        <p class="max-w-xl text-[0.9375rem] text-text-secondary">{body}</p>
+      </div>
+      <a
+        href={ctaHref(lang)}
+        data-cta={location}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        class="btn btn-md btn-accent shrink-0 self-start sm:self-auto"
+      >
+        {button}
+        <Arrow />
+      </a>
+    </div>
   </div>
-  <a
-    href={ctaHref(lang)}
-    data-cta={location}
-    target={external ? '_blank' : undefined}
-    rel={external ? 'noopener noreferrer' : undefined}
-    class:list={['btn btn-dark shrink-0 self-start sm:self-auto', variant === 'card' && 'btn-md']}
-  >
-    {button}
-    <Arrow />
-  </a>
-</div>
+)}

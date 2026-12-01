@@ -273,7 +273,8 @@
   }
 
   .card-link:hover .card-zoom,
-  a.card:hover .card-zoom {
+  a.card:hover .card-zoom,
+  a.group:hover .card-zoom {
     transform: scale(1.04);
   }
 
