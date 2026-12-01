@@ -1,155 +1,258 @@
 {
   "navbar": {
+    "home": "Juan Almeida, home",
+    "services": "Services",
+    "process": "How I work",
+    "work": "Case studies",
+    "blog": "Blog",
+    "hiring": "For recruiters",
+    "bookCall": "Book a call",
+    "bookCallShort": "Book a call",
     "resume": "Resume",
-    "blog": "Blog"
-  },
-  "construction": {
-    "tagline": "Full Stack & AI Engineer",
-    "message": "New portfolio coming soon."
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu",
+    "language": "Language",
+    "primary": "Primary",
+    "skip": "Skip to content"
   },
   "footer": {
+    "role": "Full-Stack & AI Engineer.",
     "rights": "All Rights Reserved.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "twitter": "Twitter"
+    "blog": "Blog",
+    "rss": "RSS feed"
+  },
+  "home": {
+    "hero": {
+      "badge": "Available for new projects · EN / ES",
+      "titleLead": "You bring the requirement.",
+      "titleAccent": "I ship the product.",
+      "body": "I turn what your business needs into a working product: scoped like a product manager, built with AI and the right stack, deployed on infrastructure that holds. One person from first call to production.",
+      "primaryCta": "Book a 30-min call",
+      "secondaryCta": "See what I've shipped",
+      "roles": ["AI Engineer", "Product Manager", "Full-Stack Developer", "Infra", "Toptal top 3%"],
+      "portraitAlt": "Portrait of Juan Almeida",
+      "portraitRole": "Full-Stack & AI Engineer",
+      "languages": "EN · ES"
+    },
+    "proof": {
+      "label": "Results from shipped projects",
+      "items": [
+        { "value": "< 50ms", "label": "orchestration latency on a real-time voice AI engine" },
+        { "value": "100%", "label": "of marketplace listings created by an agent pipeline" },
+        { "value": "2.5x", "label": "faster package processing on a logistics platform" }
+      ]
+    },
+    "services": {
+      "eyebrow": "/ services",
+      "title": "What you can hire me for",
+      "items": [
+        {
+          "title": "AI agents and automation",
+          "body": "Agents, RAG pipelines and workflows that take manual work off your team, built with Claude, LangGraph and the model that fits the job."
+        },
+        {
+          "title": "Product from idea to launch",
+          "body": "You describe the business need. I scope it, design the system and build the full product."
+        },
+        {
+          "title": "AI inside the product you have",
+          "body": "Search, assistants, voice or content generation added to an existing system without a rewrite."
+        },
+        {
+          "title": "Infrastructure and delivery",
+          "body": "AWS, Docker and CI/CD set up so releases are routine. Deployed, monitored and documented so your team can run it."
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "/ how I work",
+      "title": "One person. Four roles. No handoffs.",
+      "body": "Most projects lose time and meaning between the person who took the brief and the people who build it. Here they are the same person.",
+      "steps": [
+        {
+          "role": "Product manager",
+          "title": "Understand",
+          "body": "I translate your requirement into a scoped plan: what to build first, what to skip, and what it takes."
+        },
+        {
+          "role": "AI engineer",
+          "title": "Choose the tools",
+          "body": "The right model, framework and architecture for the problem, chosen for fit and cost rather than for what is trending."
+        },
+        {
+          "role": "Developer",
+          "title": "Build",
+          "body": "Full-stack in TypeScript, Python, React and Django. Working software you can click through early, not slideware."
+        },
+        {
+          "role": "Infra specialist",
+          "title": "Ship and hand over",
+          "body": "Deployed to production with pipelines, monitoring and documentation, so it keeps running after I leave."
+        }
+      ]
+    },
+    "work": {
+      "eyebrow": "/ case studies",
+      "title": "Problems clients brought me, and what shipped",
+      "cta": "Read the case study",
+      "items": [
+        {
+          "slug": "aiecommerce-agent-pipeline",
+          "name": "AIEcommerce",
+          "tag": "AI & Backend · E-commerce",
+          "title": "A hardware catalog that needed a person for every listing now runs on agents",
+          "body": "LangGraph agents scrape components, assemble compatible PC builds and publish enriched listings to MercadoLibre.",
+          "metrics": [
+            { "value": "100%", "label": "listing creation automated" },
+            { "value": "Zero", "label": "incompatible bundles" },
+            { "value": "Real-time", "label": "price and stock sync" }
+          ]
+        },
+        {
+          "slug": "pbxai-voice-orchestrator",
+          "name": "PBXAI",
+          "tag": "AI & Infrastructure · Telecom",
+          "title": "Legacy phone lines that can hold a natural conversation with an AI",
+          "body": "A low-latency Node.js orchestrator that bridges Asterisk telephony with generative AI for real-time, two-way voice.",
+          "metrics": [
+            { "value": "< 50ms", "label": "orchestration latency" },
+            { "value": "99.9%", "label": "call state accuracy" },
+            { "value": "Real-time", "label": "bidirectional streaming" }
+          ]
+        },
+        {
+          "slug": "narbox-logistics-system",
+          "name": "Narbox",
+          "tag": "Full-stack · Logistics",
+          "title": "A package-forwarding business rebuilt to expand into new markets",
+          "body": "A logistics platform with a Django GraphQL API and a multi-language Next.js admin dashboard, built as co-founder and full-stack lead.",
+          "metrics": [
+            { "value": "2.5x", "label": "faster package processing" },
+            { "value": "60%", "label": "smaller API payloads" },
+            { "value": "100%", "label": "type-safe across the stack" }
+          ]
+        }
+      ]
+    },
+    "hiring": {
+      "eyebrow": "/ for recruiters",
+      "title": "Hiring for a team? Here is the short version.",
+      "body": "Senior full-stack and AI engineer, open to contract and full-time roles. I work in English and Spanish.",
+      "resume": "Download resume",
+      "roles": [
+        { "company": "Upwork", "role": "Senior Frontend Engineer", "duration": "2+ years" },
+        { "company": "Narbox", "role": "Full-Stack Lead & Co-Founder", "duration": "1.5 years" },
+        {
+          "company": "JuaneloJGAC Tech",
+          "role": "Freelance Engineer & Consultant",
+          "duration": "Ongoing"
+        }
+      ],
+      "stackLabel": "Core stack"
+    },
+    "writing": {
+      "eyebrow": "/ blog",
+      "title": "How I think about building",
+      "all": "All posts"
+    },
+    "contact": {
+      "title": "Tell me what you need built.",
+      "body": "Thirty minutes, no pitch deck. You describe the problem. I tell you how I would build it, what it takes, and whether I am the right person for it.",
+      "primaryCta": "Book a 30-min call",
+      "emailCta": "Email me instead",
+      "languageNote": "¿Prefieres español? La llamada puede ser en español.",
+      "emailSubject": "Project inquiry"
+    }
   },
   "caseStudy": {
-    "breadcrumb": { "home": "Home", "projects": "Projects" },
+    "breadcrumb": { "home": "Home", "projects": "Case studies" },
     "sections": {
-      "challenge": "The Challenge",
-      "solution": "The Solution",
-      "implementation": "Technical Implementation",
-      "results": "Results & Impact"
+      "resultsEyebrow": "/ results",
+      "results": "What changed for the business",
+      "challengeEyebrow": "/ the challenge",
+      "challenge": "Where it started",
+      "solutionEyebrow": "/ the solution",
+      "solution": "What I built",
+      "implementationEyebrow": "/ under the hood",
+      "implementation": "For the technical reader"
     },
     "metadata": {
       "role": "Role",
       "duration": "Duration",
-      "techStack": "Tech Stack",
-      "target": "Target"
+      "techStack": "Stack",
+      "target": "Built for"
     },
-    "hero": { "viewSource": "View Source" },
+    "hero": {
+      "viewSource": "View Source",
+      "primaryCta": "Build something like this",
+      "skipToResults": "Skip to results"
+    },
     "cta": {
       "headline": "Have a similar project in mind?",
-      "getInTouch": "Get in Touch",
-      "backToPortfolio": "Back to Portfolio"
+      "body": "Tell me where your team is doing work a system could do. Thirty minutes, in English or Spanish.",
+      "getInTouch": "Book a 30-min call",
+      "backToPortfolio": "Back to home"
     },
-    "inheritance": {
-      "sectionTitle": "// class lineage",
-      "subtitle": "Read this project as a specialized implementation built on a reusable engineering base.",
-      "parentClassLabel": "Base Class",
-      "inheritedTraitsLabel": "Inherited Traits",
-      "overridesLabel": "Overrides",
-      "resultingIdentityLabel": "Resulting Identity",
-      "returnCta": "Back to work log"
+    "next": {
+      "label": "Next case study",
+      "cta": "Read"
     }
   },
-  "todoRail": {
-    "label": "Progress",
-    "bootIdentity": "Boot identity",
-    "loadProfile": "Load profile",
-    "compileStrengths": "Compile strengths",
-    "unlockWorkLog": "Unlock work log",
-    "parseTheLog": "Parse the log",
-    "openChannel": "Open channel",
-    "statePending": "Pending",
-    "stateActive": "In progress",
-    "stateCompleted": "Completed"
-  },
-  "themeToggle": {
-    "label": "Switch theme",
-    "buildMode": "Build Mode",
-    "afterHours": "After Hours"
-  },
-  "localeSwitcher": {
-    "label": "Change language"
-  },
-  "heroNarrative": {
-    "name": "Juan Almeida",
-    "role": "Full Stack & AI Engineer",
-    "headline": "Hello World",
-    "translatorLine": "I build AI systems, automations, and applications that ship.",
-    "primaryCta": "Explore my work",
-    "secondaryCta": "Get in touch",
-    "toptalLabel": "Verified Top 3% Talent",
-    "toptalSr": "(opens in new tab)"
-  },
-  "bio": {
-    "sectionTitle": "// about",
-    "narrative": "I'm a full-stack engineer who builds end-to-end — from data pipelines and AI integrations to the interfaces people actually use. I've shipped search platforms handling millions of records, courier logistics systems, and machine-learning workflows that run in production.\n\nMy work sits at the intersection of product thinking and engineering depth. I don't just write code; I figure out what needs to exist, then build it. TypeScript, Python, React, Django, cloud infrastructure — I pick the right tool for the problem, not the other way around.\n\nI care about software that works reliably, scales gracefully, and solves real problems. No over-engineering, no hype — just useful things, built well.",
-    "highlightLabel": "What I bring"
-  },
-  "skillMatrix": {
-    "sectionTitle": "// toolkit",
-    "subtitle": "The stack I reach for — grouped by what it does.",
-    "categories": {
-      "build": "Build",
-      "scale": "Scale",
-      "ai": "AI",
-      "ship": "Ship"
-    },
-    "proofPoints": {
-      "build": "Shipped reactive interfaces and SSR apps serving millions of page views with React, Next.js, and Astro.",
-      "scale": "Designed backend systems and APIs handling 10M+ records — search platforms, logistics engines, data pipelines.",
-      "ai": "Built production ML workflows, RAG pipelines, and AI integrations that run reliably at scale.",
-      "ship": "Containerized deployments, automated CI/CD, and infrastructure-as-code across AWS, Docker, and edge platforms."
-    },
-    "expandLabel": "Show skills",
-    "collapseLabel": "Hide skills"
-  },
-  "workLog": {
-    "sectionTitle": "// work log",
-    "subtitle": "Projects I've built and the problems they solve.",
-    "featuredLabel": "Featured",
-    "viewCaseStudy": "View case study",
-    "role": "Role",
-    "duration": "Duration",
-    "techStack": "Tech Stack"
-  },
-  "contact": {
-    "sectionTitle": "// open channel",
-    "headline": "Let's build something.",
-    "description": "I'm always open to interesting projects, collaborations, or just a good technical conversation.",
-    "emailCta": "Copy email",
-    "emailToast": "Email copied to clipboard",
-    "resumeLink": "View resume",
-    "socialLabel": "Find me elsewhere",
-    "ariaEmailCopied": "Email address copied to clipboard"
-  },
   "blog": {
-    "sectionTitle": "// parse the log",
-    "subtitle": "Thoughts on building software, AI systems, and engineering culture.",
+    "eyebrow": "/ blog",
+    "title": "Notes on building AI products that hold up in production",
+    "sectionTitle": "Blog",
+    "subtitle": "Practical writing on AI systems, backend architecture and shipping software. No hype, only what worked and what broke.",
+    "latest": "Latest",
+    "readPost": "Read the post",
     "readMore": "Read more",
     "readingTime": "{minutes} min read",
     "publishedOn": "Published on {date}",
     "filterAll": "All",
-    "filterByTag": "Filter by tag",
+    "filterByTag": "Filter by topic",
     "noPostsFound": "No posts found.",
     "previousPage": "Previous",
     "nextPage": "Next",
     "pageOf": "Page {current} of {total}",
-    "tableOfContents": "Table of Contents",
+    "pagination": "Pagination",
+    "tableOfContents": "On this page",
+    "faqTitle": "Questions people ask",
     "sources": "Research sources",
     "backToBlog": "Back to blog",
     "alsoAvailableIn": "Also available in {language}",
+    "readIn": "Leer en español",
     "languageEnglish": "English",
     "languageSpanish": "Spanish",
     "rssFeed": "RSS Feed",
     "previousPost": "Previous post",
     "nextPost": "Next post",
+    "morePosts": "More posts",
     "breadcrumbHome": "Home",
-    "breadcrumbBlog": "Blog"
-  },
-  "featuredPosts": {
-    "sectionTitle": "// parse the log",
-    "subtitle": "Latest thoughts on building software, AI systems, and engineering culture.",
-    "viewAll": "View all posts",
-    "readMore": "Read more",
-    "readingTime": "{minutes} min read",
-    "noPosts": "No posts yet. Stay tuned."
+    "breadcrumbBlog": "Blog",
+    "cta": {
+      "title": "Building something like this?",
+      "body": "Bring the problem to a 30-minute call. English or Spanish.",
+      "button": "Book a call"
+    },
+    "authorCta": {
+      "title": "Need this built for your product?",
+      "body": "I design and ship AI systems end to end. Bring the problem to a 30-minute call.",
+      "button": "Book a call"
+    },
+    "categories": {
+      "ai": "AI",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "devops": "DevOps",
+      "architecture": "Architecture",
+      "career": "Career"
+    }
   },
   "seo": {
-    "title": "Juan Almeida | Full Stack & AI Engineer",
-    "description": "Juan Almeida is a full-stack and AI engineer specializing in TypeScript, Python, React, and Django. He builds search platforms, AI agent pipelines, logistics systems, and voice AI orchestrators.",
+    "title": "Juan Almeida | AI Engineer & Product Builder",
+    "description": "Juan Almeida is a full-stack and AI engineer who turns business requirements into working products: AI agents, automation, full-stack applications and the infrastructure to run them. English and Spanish.",
     "jobTitle": "Full Stack & AI Engineer"
   }
 }

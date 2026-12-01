@@ -1,155 +1,273 @@
 {
   "navbar": {
+    "home": "Juan Almeida, inicio",
+    "services": "Servicios",
+    "process": "Cómo trabajo",
+    "work": "Casos de estudio",
+    "blog": "Blog",
+    "hiring": "Para reclutadores",
+    "bookCall": "Agenda una llamada",
+    "bookCallShort": "Agendar",
     "resume": "Currículum",
-    "blog": "Blog"
-  },
-  "construction": {
-    "tagline": "Ingeniero Full Stack e IA",
-    "message": "Nuevo portafolio próximamente."
+    "menuOpen": "Abrir menú de navegación",
+    "menuClose": "Cerrar menú de navegación",
+    "language": "Idioma",
+    "primary": "Principal",
+    "skip": "Saltar al contenido"
   },
   "footer": {
+    "role": "Ingeniero Full-Stack y de IA.",
     "rights": "Todos los derechos reservados.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "twitter": "Twitter"
+    "blog": "Blog",
+    "rss": "Canal RSS"
+  },
+  "home": {
+    "hero": {
+      "badge": "Disponible para nuevos proyectos · EN / ES",
+      "titleLead": "Tú traes el requerimiento.",
+      "titleAccent": "Yo entrego el producto.",
+      "body": "Convierto lo que tu negocio necesita en un producto que funciona: definido como lo haría un product manager, construido con IA y el stack correcto, desplegado en infraestructura que aguanta. Una sola persona desde la primera llamada hasta producción.",
+      "primaryCta": "Agenda una llamada de 30 min",
+      "secondaryCta": "Mira lo que he entregado",
+      "roles": [
+        "Ingeniero de IA",
+        "Product Manager",
+        "Desarrollador Full-Stack",
+        "Infraestructura",
+        "Toptal top 3%"
+      ],
+      "portraitAlt": "Retrato de Juan Almeida",
+      "portraitRole": "Ingeniero Full-Stack y de IA",
+      "languages": "ES · EN"
+    },
+    "proof": {
+      "label": "Resultados de proyectos entregados",
+      "items": [
+        {
+          "value": "< 50ms",
+          "label": "de latencia de orquestación en un motor de IA de voz en tiempo real"
+        },
+        {
+          "value": "100%",
+          "label": "de las publicaciones de marketplace creadas por un pipeline de agentes"
+        },
+        {
+          "value": "2.5x",
+          "label": "más rápido el procesamiento de paquetes en una plataforma logística"
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "/ servicios",
+      "title": "Para qué puedes contratarme",
+      "items": [
+        {
+          "title": "Agentes de IA y automatización",
+          "body": "Agentes, pipelines RAG y flujos que le quitan trabajo manual a tu equipo, construidos con Claude, LangGraph y el modelo adecuado para cada tarea."
+        },
+        {
+          "title": "Producto de la idea al lanzamiento",
+          "body": "Tú describes la necesidad del negocio. Yo defino el alcance, diseño el sistema y construyo el producto completo."
+        },
+        {
+          "title": "IA dentro del producto que ya tienes",
+          "body": "Búsqueda, asistentes, voz o generación de contenido sobre un sistema existente, sin reescribirlo."
+        },
+        {
+          "title": "Infraestructura y entrega",
+          "body": "AWS, Docker y CI/CD configurados para que publicar sea rutina. Desplegado, monitoreado y documentado para que tu equipo lo opere."
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "/ cómo trabajo",
+      "title": "Una persona. Cuatro roles. Sin traspasos.",
+      "body": "La mayoría de los proyectos pierde tiempo y contexto entre quien recibió el requerimiento y quienes lo construyen. Aquí son la misma persona.",
+      "steps": [
+        {
+          "role": "Product manager",
+          "title": "Entender",
+          "body": "Traduzco tu requerimiento en un plan con alcance claro: qué construir primero, qué dejar fuera y qué se necesita."
+        },
+        {
+          "role": "Ingeniero de IA",
+          "title": "Elegir las herramientas",
+          "body": "El modelo, el framework y la arquitectura correctos para el problema, elegidos por ajuste y costo, no por moda."
+        },
+        {
+          "role": "Desarrollador",
+          "title": "Construir",
+          "body": "Full-stack en TypeScript, Python, React y Django. Software funcional que puedes probar desde temprano, no presentaciones."
+        },
+        {
+          "role": "Especialista en infraestructura",
+          "title": "Desplegar y entregar",
+          "body": "En producción con pipelines, monitoreo y documentación, para que siga funcionando cuando yo ya no esté."
+        }
+      ]
+    },
+    "work": {
+      "eyebrow": "/ casos de estudio",
+      "title": "Problemas que me trajeron los clientes, y lo que se entregó",
+      "cta": "Leer el caso de estudio",
+      "items": [
+        {
+          "slug": "aiecommerce-agent-pipeline",
+          "name": "AIEcommerce",
+          "tag": "IA y Backend · E-commerce",
+          "title": "Un catálogo de hardware que necesitaba una persona por cada publicación ahora funciona con agentes",
+          "body": "Agentes de LangGraph extraen componentes, arman PCs compatibles y publican listados enriquecidos en MercadoLibre.",
+          "metrics": [
+            { "value": "100%", "label": "de publicaciones automatizadas" },
+            { "value": "Cero", "label": "combos incompatibles" },
+            { "value": "Tiempo real", "label": "sincronización de precio y stock" }
+          ]
+        },
+        {
+          "slug": "pbxai-voice-orchestrator",
+          "name": "PBXAI",
+          "tag": "IA e Infraestructura · Telecom",
+          "title": "Líneas telefónicas tradicionales que mantienen una conversación natural con una IA",
+          "body": "Un orquestador en Node.js de baja latencia que conecta la telefonía Asterisk con IA generativa para voz bidireccional en tiempo real.",
+          "metrics": [
+            { "value": "< 50ms", "label": "latencia de orquestación" },
+            { "value": "99.9%", "label": "precisión del estado de llamada" },
+            { "value": "Tiempo real", "label": "streaming bidireccional" }
+          ]
+        },
+        {
+          "slug": "narbox-logistics-system",
+          "name": "Narbox",
+          "tag": "Full-stack · Logística",
+          "title": "Un negocio de reenvío de paquetes reconstruido para expandirse a nuevos mercados",
+          "body": "Una plataforma logística con una API GraphQL en Django y un panel administrativo multilenguaje en Next.js, construida como cofundador y líder full-stack.",
+          "metrics": [
+            { "value": "2.5x", "label": "más rápido el procesamiento de paquetes" },
+            { "value": "60%", "label": "menos peso en las respuestas de la API" },
+            { "value": "100%", "label": "tipado seguro en todo el stack" }
+          ]
+        }
+      ]
+    },
+    "hiring": {
+      "eyebrow": "/ para reclutadores",
+      "title": "¿Contratando para un equipo? Aquí va la versión corta.",
+      "body": "Ingeniero senior full-stack y de IA, abierto a contratos y a posiciones de tiempo completo. Trabajo en inglés y español.",
+      "resume": "Descargar currículum",
+      "roles": [
+        { "company": "Upwork", "role": "Senior Frontend Engineer", "duration": "2+ años" },
+        { "company": "Narbox", "role": "Líder Full-Stack y Cofundador", "duration": "1.5 años" },
+        {
+          "company": "JuaneloJGAC Tech",
+          "role": "Ingeniero Freelance y Consultor",
+          "duration": "Actualidad"
+        }
+      ],
+      "stackLabel": "Stack principal"
+    },
+    "writing": {
+      "eyebrow": "/ blog",
+      "title": "Cómo pienso al construir",
+      "all": "Todas las publicaciones"
+    },
+    "contact": {
+      "title": "Cuéntame qué necesitas construir.",
+      "body": "Treinta minutos, sin presentaciones. Tú describes el problema. Yo te digo cómo lo construiría, qué se necesita y si soy la persona indicada.",
+      "primaryCta": "Agenda una llamada de 30 min",
+      "emailCta": "Prefiero escribirte",
+      "languageNote": "Prefer English? The call can be in English.",
+      "emailSubject": "Consulta de proyecto"
+    }
   },
   "caseStudy": {
-    "breadcrumb": { "home": "Inicio", "projects": "Proyectos" },
+    "breadcrumb": { "home": "Inicio", "projects": "Casos de estudio" },
     "sections": {
-      "challenge": "El Desafío",
-      "solution": "La Solución",
-      "implementation": "Implementación Técnica",
-      "results": "Resultados e Impacto"
+      "resultsEyebrow": "/ resultados",
+      "results": "Qué cambió para el negocio",
+      "challengeEyebrow": "/ el desafío",
+      "challenge": "Dónde empezó",
+      "solutionEyebrow": "/ la solución",
+      "solution": "Qué construí",
+      "implementationEyebrow": "/ bajo el capó",
+      "implementation": "Para el lector técnico"
     },
     "metadata": {
       "role": "Rol",
       "duration": "Duración",
-      "techStack": "Stack Técnico",
-      "target": "Objetivo"
+      "techStack": "Stack",
+      "target": "Construido para"
     },
-    "hero": { "viewSource": "Ver Código" },
+    "hero": {
+      "viewSource": "Ver Código",
+      "primaryCta": "Construyamos algo así",
+      "skipToResults": "Ir a los resultados"
+    },
     "cta": {
       "headline": "¿Tienes un proyecto similar en mente?",
-      "getInTouch": "Contáctame",
-      "backToPortfolio": "Volver al Portafolio"
+      "body": "Cuéntame dónde tu equipo hace trabajo que un sistema podría hacer. Treinta minutos, en español o inglés.",
+      "getInTouch": "Agenda una llamada de 30 min",
+      "backToPortfolio": "Volver al inicio"
     },
-    "inheritance": {
-      "sectionTitle": "// linaje de clase",
-      "subtitle": "Lee este proyecto como una implementación especializada construida sobre una base de ingeniería reutilizable.",
-      "parentClassLabel": "Clase Base",
-      "inheritedTraitsLabel": "Rasgos Heredados",
-      "overridesLabel": "Sobrecargas",
-      "resultingIdentityLabel": "Identidad Resultante",
-      "returnCta": "Volver al historial"
+    "next": {
+      "label": "Siguiente caso de estudio",
+      "cta": "Leer"
     }
   },
-  "todoRail": {
-    "label": "Progreso",
-    "bootIdentity": "Iniciar identidad",
-    "loadProfile": "Cargar perfil",
-    "compileStrengths": "Compilar fortalezas",
-    "unlockWorkLog": "Desbloquear historial",
-    "parseTheLog": "Leer el log",
-    "openChannel": "Abrir canal",
-    "statePending": "Pendiente",
-    "stateActive": "En progreso",
-    "stateCompleted": "Completado"
-  },
-  "themeToggle": {
-    "label": "Cambiar tema",
-    "buildMode": "Modo Build",
-    "afterHours": "After Hours"
-  },
-  "localeSwitcher": {
-    "label": "Cambiar idioma"
-  },
-  "heroNarrative": {
-    "name": "Juan Almeida",
-    "role": "Ingeniero Full Stack e IA",
-    "headline": "Hola Mundo",
-    "translatorLine": "Construyo sistemas de IA, automatizaciones y aplicaciones que funcionan.",
-    "primaryCta": "Explorar mi trabajo",
-    "secondaryCta": "Contáctame",
-    "toptalLabel": "Verificado Top 3% Talento",
-    "toptalSr": "(se abre en nueva pestaña)"
-  },
-  "bio": {
-    "sectionTitle": "// sobre mí",
-    "narrative": "Soy un ingeniero full-stack que construye de principio a fin — desde pipelines de datos e integraciones de IA hasta las interfaces que la gente realmente usa. He lanzado plataformas de búsqueda que manejan millones de registros, sistemas de logística de mensajería y flujos de machine learning que corren en producción.\n\nMi trabajo se sitúa en la intersección entre pensamiento de producto y profundidad técnica. No solo escribo código; identifico lo que necesita existir y lo construyo. TypeScript, Python, React, Django, infraestructura cloud — elijo la herramienta correcta para el problema, no al revés.\n\nMe importa el software que funciona de forma confiable, escala con gracia y resuelve problemas reales. Sin sobre-ingeniería, sin hype — solo cosas útiles, bien construidas.",
-    "highlightLabel": "Lo que aporto"
-  },
-  "skillMatrix": {
-    "sectionTitle": "// herramientas",
-    "subtitle": "El stack que uso — agrupado por lo que hace.",
-    "categories": {
-      "build": "Construir",
-      "scale": "Escalar",
-      "ai": "IA",
-      "ship": "Desplegar"
-    },
-    "proofPoints": {
-      "build": "Interfaces reactivas y apps SSR sirviendo millones de vistas con React, Next.js y Astro.",
-      "scale": "Sistemas backend y APIs manejando 10M+ registros — plataformas de búsqueda, motores logísticos, pipelines de datos.",
-      "ai": "Flujos de ML en producción, pipelines RAG e integraciones de IA que funcionan de forma confiable a escala.",
-      "ship": "Despliegues containerizados, CI/CD automatizado e infraestructura como código en AWS, Docker y plataformas edge."
-    },
-    "expandLabel": "Mostrar habilidades",
-    "collapseLabel": "Ocultar habilidades"
-  },
-  "workLog": {
-    "sectionTitle": "// historial",
-    "subtitle": "Proyectos que he construido y los problemas que resuelven.",
-    "featuredLabel": "Destacado",
-    "viewCaseStudy": "Ver caso de estudio",
-    "role": "Rol",
-    "duration": "Duración",
-    "techStack": "Stack Técnico"
-  },
-  "contact": {
-    "sectionTitle": "// abrir canal",
-    "headline": "Construyamos algo.",
-    "description": "Siempre estoy abierto a proyectos interesantes, colaboraciones, o simplemente una buena conversación técnica.",
-    "emailCta": "Copiar correo",
-    "emailToast": "Correo copiado al portapapeles",
-    "resumeLink": "Ver currículum",
-    "socialLabel": "Encuéntrame en",
-    "ariaEmailCopied": "Dirección de correo copiada al portapapeles"
-  },
   "blog": {
-    "sectionTitle": "// leer el log",
-    "subtitle": "Ideas sobre construcción de software, sistemas de IA y cultura de ingeniería.",
+    "eyebrow": "/ blog",
+    "title": "Notas sobre construir productos de IA que aguantan en producción",
+    "sectionTitle": "Blog",
+    "subtitle": "Textos prácticos sobre sistemas de IA, arquitectura backend y cómo entregar software. Sin humo: solo lo que funcionó y lo que se rompió.",
+    "latest": "Lo último",
+    "readPost": "Leer la publicación",
     "readMore": "Leer más",
     "readingTime": "{minutes} min de lectura",
     "publishedOn": "Publicado el {date}",
     "filterAll": "Todos",
-    "filterByTag": "Filtrar por etiqueta",
+    "filterByTag": "Filtrar por tema",
     "noPostsFound": "No se encontraron publicaciones.",
     "previousPage": "Anterior",
     "nextPage": "Siguiente",
     "pageOf": "Página {current} de {total}",
-    "tableOfContents": "Tabla de Contenidos",
+    "pagination": "Paginación",
+    "tableOfContents": "En esta página",
+    "faqTitle": "Preguntas frecuentes",
     "sources": "Fuentes de investigación",
     "backToBlog": "Volver al blog",
     "alsoAvailableIn": "También disponible en {language}",
+    "readIn": "Read in English",
     "languageEnglish": "Inglés",
     "languageSpanish": "Español",
     "rssFeed": "Canal RSS",
     "previousPost": "Publicación anterior",
     "nextPost": "Publicación siguiente",
+    "morePosts": "Más publicaciones",
     "breadcrumbHome": "Inicio",
-    "breadcrumbBlog": "Blog"
-  },
-  "featuredPosts": {
-    "sectionTitle": "// leer el log",
-    "subtitle": "Últimas ideas sobre construcción de software, sistemas de IA y cultura de ingeniería.",
-    "viewAll": "Ver todas las publicaciones",
-    "readMore": "Leer más",
-    "readingTime": "{minutes} min de lectura",
-    "noPosts": "Aún no hay publicaciones. Pronto habrá más."
+    "breadcrumbBlog": "Blog",
+    "cta": {
+      "title": "¿Construyendo algo así?",
+      "body": "Trae el problema a una llamada de 30 minutos. En español o inglés.",
+      "button": "Agenda una llamada"
+    },
+    "authorCta": {
+      "title": "¿Necesitas esto en tu producto?",
+      "body": "Diseño y entrego sistemas de IA de principio a fin. Trae el problema a una llamada de 30 minutos.",
+      "button": "Agenda una llamada"
+    },
+    "categories": {
+      "ai": "IA",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "devops": "DevOps",
+      "architecture": "Arquitectura",
+      "career": "Carrera"
+    }
   },
   "seo": {
-    "title": "Juan Almeida | Ingeniero Full Stack y de IA",
-    "description": "Juan Almeida es un ingeniero full-stack y de IA especializado en TypeScript, Python, React y Django. Construye plataformas de búsqueda, pipelines de agentes de IA, sistemas logísticos y orquestadores de IA de voz.",
+    "title": "Juan Almeida | Ingeniero de IA y Constructor de Productos",
+    "description": "Juan Almeida es un ingeniero full-stack y de IA que convierte requerimientos de negocio en productos funcionales: agentes de IA, automatización, aplicaciones full-stack y la infraestructura para operarlos. Español e inglés.",
     "jobTitle": "Ingeniero Full Stack y de IA"
   }
 }

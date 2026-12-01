@@ -1,16 +1,15 @@
 ---
-import { getImage } from 'astro:assets';
-import heroBuildImg from '../../assets/images/hero-build-final.jpg';
-import heroAfterHoursImg from '../../assets/images/hero-after-hours-final.jpg';
 import Layout from '../../layouts/Layout.astro';
-import HomepageShell from '../../components/HomepageShell';
-import HeroNarrative from '../../components/HeroNarrative';
-import BioChapter from '../../components/BioChapter.astro';
-import SkillMatrix from '../../components/SkillMatrix';
-import WorkLog from '../../components/WorkLog';
-import ContactChapter from '../../components/ContactChapter';
-import FeaturedPosts from '../../components/blog/FeaturedPosts';
+import Hero from '../../components/home/Hero.astro';
+import Proof from '../../components/home/Proof.astro';
+import Services from '../../components/home/Services.astro';
+import Process from '../../components/home/Process.astro';
+import CaseStudies from '../../components/home/CaseStudies.astro';
+import Recruiters from '../../components/home/Recruiters.astro';
+import Writing from '../../components/home/Writing.astro';
+import Contact from '../../components/home/Contact.astro';
 import { getBlogPostsByLang } from '../../utils/blog';
+import { ctaHref, isExternalBooking } from '../../config/site';
 
 export async function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
@@ -19,54 +18,55 @@ export async function getStaticPaths() {
 const { lang } = Astro.params;
 const t = await import(`../../i18n/${lang}.json`).then(m => m.default);
 const projects = await import('../../content/projects.json').then(m => m.default);
+const home = t.home;
 
 const blogPosts = await getBlogPostsByLang(lang as 'en' | 'es');
-const featuredPosts = blogPosts.slice(0, 3).map(post => ({
+const latestPosts = blogPosts.slice(0, 3).map(post => ({
   title: post.data.title,
-  date: post.data.date.toISOString(),
-  tags: post.data.tags,
-  summary: post.data.summary,
   slug: post.data.slug,
   category: post.data.category,
   readingTime: post.data.readingTime,
 }));
 
 const canonicalBase = 'https://www.juanelojga.com';
+const bookHref = ctaHref(lang!);
+const bookExternal = isExternalBooking();
 
-const buildPortrait = await getImage({ src: heroBuildImg, width: 1140, format: 'webp' });
-const afterHoursPortrait = await getImage({ src: heroAfterHoursImg, width: 1140, format: 'webp' });
-
-const shellLabels = {
-  todoRail: t.todoRail,
-  themeToggle: t.themeToggle,
-  localeSwitcher: t.localeSwitcher,
-  resumeLabel: t.navbar.resume,
-};
-
-const heroLabels = t.heroNarrative;
-const skillMatrixLabels = t.skillMatrix;
-const workLogLabels = t.workLog;
-const featuredPostsLabels = t.featuredPosts;
-const contactLabels = t.contact;
-
-// Structured data: ItemList of featured projects
+// Structured data: ItemList of featured case studies
+const featured = projects.filter((p: any) => p.featured);
 const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Featured Projects by Juan Almeida',
-  numberOfItems: projects.filter((p: any) => p.featured).length,
-  itemListElement: projects
-    .filter((p: any) => p.featured)
-    .map((project: any, index: number) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: project.title,
-      description: project.description,
-      url: `${canonicalBase}/${lang}/case-study/${project.slug}`,
-    })),
+  name: 'Case studies by Juan Almeida',
+  numberOfItems: featured.length,
+  itemListElement: featured.map((project: any, index: number) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: project.title,
+    description: project.description,
+    url: `${canonicalBase}/${lang}/projects/${project.slug}/`,
+  })),
 };
 
-// Structured data: BreadcrumbList for homepage
+// Structured data: the services offered, for search and AI answers
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${canonicalBase}/#service`,
+  name: 'Juan Almeida — AI engineering and product development',
+  url: `${canonicalBase}/${lang}/`,
+  provider: { '@id': `${canonicalBase}/#person` },
+  availableLanguage: ['en', 'es'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: home.services.title,
+    itemListElement: home.services.items.map((item: { title: string; body: string }) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: item.title, description: item.body },
+    })),
+  },
+};
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -74,13 +74,12 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: lang === 'es' ? 'Inicio' : 'Home',
+      name: t.caseStudy.breadcrumb.home,
       item: `${canonicalBase}/${lang}/`,
     },
   ],
 };
 
-// Structured data: Speakable for voice assistants
 const speakableSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -88,40 +87,29 @@ const speakableSchema = {
   name: t.seo.title,
   speakable: {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['#hero-narrative', '#bio-narrative'],
+    cssSelector: ['#hero-narrative', '#services'],
   },
   isPartOf: { '@id': `${canonicalBase}/#website` },
   about: { '@id': `${canonicalBase}/#person` },
   inLanguage: lang,
 };
 
-const homepageStructuredData = [itemListSchema, breadcrumbSchema, speakableSchema];
+const homepageStructuredData = [itemListSchema, serviceSchema, breadcrumbSchema, speakableSchema];
 ---
 
 <Layout variant="homepage" structuredData={homepageStructuredData}>
-  <!-- Home / Hero -->
-  <HeroNarrative
-    client:load
-    labels={heroLabels}
-    lang={lang}
-    buildPortraitSrc={buildPortrait.src}
-    afterHoursPortraitSrc={afterHoursPortrait.src}
+  <Hero labels={home.hero} bookHref={bookHref} bookExternal={bookExternal} />
+  <Proof labels={home.proof} />
+  <Services labels={home.services} />
+  <Process labels={home.process} />
+  <CaseStudies labels={home.work} lang={lang!} />
+  <Recruiters labels={home.hiring} />
+  <Writing
+    labels={home.writing}
+    readingTimeLabel={t.blog.readingTime}
+    categories={t.blog.categories}
+    lang={lang!}
+    posts={latestPosts}
   />
-
-  <!-- About / Bio Chapter -->
-  <BioChapter bio={t.bio} />
-
-  <!-- Skills / Skill Matrix -->
-  <SkillMatrix client:visible labels={skillMatrixLabels} lang={lang} />
-
-  <!-- Projects / Work Log -->
-  <WorkLog client:visible labels={workLogLabels} lang={lang} />
-
-  <!-- Blog / Featured Posts -->
-  <FeaturedPosts client:visible labels={featuredPostsLabels} lang={lang} posts={featuredPosts} />
-
-  <!-- Contact / Open Channel -->
-  <ContactChapter client:visible labels={contactLabels} />
-
-  <HomepageShell slot="rail" client:load lang={lang} labels={shellLabels} />
+  <Contact labels={home.contact} noteLang={lang === 'en' ? 'es' : 'en'} />
 </Layout>

@@ -7,7 +7,7 @@ test.describe('Blog', () => {
       await page.goto('/en/blog/', { waitUntil: 'domcontentloaded' });
 
       // Section title
-      await expect(page.locator('h1').first()).toContainText('// parse the log');
+      await expect(page.locator('h1').first()).toContainText('Notes on building AI products');
 
       // At least one blog card should be visible
       await expect(page.locator('article').first()).toBeVisible();
@@ -17,7 +17,9 @@ test.describe('Blog', () => {
       await page.goto('/es/blog/', { waitUntil: 'domcontentloaded' });
 
       // Section title
-      await expect(page.locator('h1').first()).toContainText('// leer el log');
+      await expect(page.locator('h1').first()).toContainText(
+        'Notas sobre construir productos de IA'
+      );
 
       // At least one blog card should be visible
       await expect(page.locator('article').first()).toBeVisible();
@@ -35,11 +37,15 @@ test.describe('Blog', () => {
       expect(initialCount).toBeGreaterThan(0);
     });
 
-    test('breadcrumbs are present', async ({ page }) => {
-      await page.goto('/en/blog/', { waitUntil: 'domcontentloaded' });
-      const breadcrumb = page.getByLabel('Breadcrumb');
-      await expect(breadcrumb.getByText('Home')).toBeVisible();
-      await expect(breadcrumb.getByText('Blog')).toBeVisible();
+    test('category filter narrows the list', async ({ page }) => {
+      await page.goto('/en/blog/', { waitUntil: 'load' });
+      await expect(page.getByTestId('featured-post')).toBeVisible();
+
+      const filter = page.getByRole('button', { name: 'DevOps' });
+      await filter.click();
+      await expect(filter).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByTestId('featured-post')).toHaveCount(0);
+      await expect(page.locator('article').first()).toContainText('DevOps');
     });
   });
 
@@ -52,8 +58,8 @@ test.describe('Blog', () => {
       // Post title
       await expect(page.locator('h1').first()).toContainText('RAG Pipelines');
 
-      // Category pill
-      await expect(page.locator('header span').first()).toBeVisible();
+      // Author byline
+      await expect(page.locator('article header').getByText('Juan Almeida')).toBeVisible();
 
       // Post content
       await expect(page.locator('article').first()).toBeVisible();
@@ -65,7 +71,7 @@ test.describe('Blog', () => {
       });
 
       // Should have a link to Spanish version
-      const langLink = page.getByRole('link', { name: /Spanish|Español/ });
+      const langLink = page.getByRole('link', { name: 'Leer en español' });
       await expect(langLink).toBeVisible();
     });
 
@@ -86,7 +92,7 @@ test.describe('Blog', () => {
         waitUntil: 'domcontentloaded',
       });
 
-      await expect(page.getByText('Table of Contents')).toBeVisible();
+      await expect(page.getByRole('navigation', { name: 'On this page' })).toBeVisible();
     });
   });
 
@@ -121,7 +127,10 @@ test.describe('Blog', () => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto('/en/blog/', { waitUntil: 'domcontentloaded' });
 
-      const blogLink = page.locator('nav').getByRole('link', { name: 'Blog' });
+      const blogLink = page
+        .getByRole('navigation', { name: 'Primary' })
+        .first()
+        .getByRole('link', { name: 'Blog' });
       await expect(blogLink).toBeVisible();
     });
   });

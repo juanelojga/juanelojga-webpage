@@ -27,11 +27,8 @@
     "@astrojs/react": "^5.0.3",
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.2",
-    "@fortawesome/fontawesome-free": "^7.2.0",
     "@tailwindcss/typography": "^0.5.19",
     "astro": "^6.1.4",
-    "framer-motion": "^12.38.0",
-    "material-symbols": "^0.44.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "sharp": "^0.34.5"

@@ -2,19 +2,20 @@
 interface Props {
   language: string;
   code: string;
+  caption?: string;
 }
 
-const { language, code } = Astro.props;
+const { language, code, caption } = Astro.props;
 ---
 
-<div class="overflow-hidden rounded-xl bg-surface-tertiary">
-  <div class="flex items-center gap-2 border-b border-border px-4 py-3">
-    <span class="size-3 rounded-full bg-[#FF5F57]"></span>
-    <span class="size-3 rounded-full bg-[#FEBC2E]"></span>
-    <span class="size-3 rounded-full bg-[#28C840]"></span>
-    <span class="ml-2 text-xs text-text-secondary">{language}</span>
-  </div>
-  <div class="overflow-x-auto p-4">
-    <pre><code class="text-sm leading-relaxed text-text-primary">{code}</code></pre>
-  </div>
-</div>
+<figure class="min-w-0 overflow-hidden rounded-[20px] border border-border bg-surface-band">
+  <figcaption
+    class="flex items-center justify-between gap-3 border-b border-border px-[1.125rem] py-3 font-mono text-xs text-text-muted"
+  >
+    <span>{language}</span>
+    {caption && <span>{caption}</span>}
+  </figcaption>
+  <pre
+    class="overflow-x-auto px-[1.125rem] py-5 font-mono text-sm leading-relaxed text-text-body"
+    tabindex="0"><code>{code}</code></pre>
+</figure>
