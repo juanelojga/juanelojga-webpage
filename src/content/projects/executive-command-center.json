@@ -1,0 +1,110 @@
+{
+  "title": "Executive Command Center: Notifications Platform and AI-Client Access",
+  "featured": false,
+  "description": "On an AI product that helps leaders manage their time, relationships and priorities, migrated notifications to a dedicated platform with a flag-gated rollout and opened the product to external AI clients through MCP with OAuth.",
+  "category": "Backend & AI",
+  "tags": [
+    "Django",
+    "MCP",
+    "OAuth 2.0",
+    "LangGraph",
+    "Next.js"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/executive-command-center/heroImage.jpg",
+  "metadata": {
+    "role": "Backend / Full-stack Engineer (notifications, MCP and OAuth)",
+    "duration": "4 Months",
+    "techStack": [
+      "Python",
+      "Django 5.2 + DRF",
+      "django-oauth-toolkit",
+      "MCP",
+      "LangGraph",
+      "PostgreSQL + pgvector",
+      "Next.js 15",
+      "React Native (Expo)"
+    ],
+    "target": "Executives and leadership teams"
+  },
+  "challenge": [
+    "The product unifies a leader's calendar, contacts, documents and tasks and adds AI briefings. Its notifications (daily digests, weekly briefings, mobile push) had outgrown the in-house sender, but switching providers at once risked silencing them for every user.",
+    "Customers wanted to use their own AI assistants on their data, which meant exposing the product safely to external MCP clients that register themselves.",
+    "Several data bugs were eroding trust: wrong time zones, unbounded pagination, and contact details lost when adding an email or phone."
+  ],
+  "solution": {
+    "narrative": [
+      "I moved notifications to a dedicated notification platform behind a routing layer that decides, per recipient, which path to use from a user flag, then a team flag, then a global flag, and records why. That allowed a gradual rollout with an explanation for every routing decision, plus drift checks, preferences, a daily digest at each user's chosen hour, a weekly briefing and mobile push.",
+      "For AI clients I implemented OAuth 2.0 Dynamic Client Registration with input hardening, so MCP clients can register themselves, and extended the MCP tools: a current-user tool, wider entity search, document review status, activity logging of changes made through MCP, and AI observability."
+    ],
+    "features": [
+      {
+        "title": "Flag-gated notification routing",
+        "description": "User, team and global flags decide each recipient's path, with the reason recorded, so the migration could roll out gradually and roll back safely."
+      },
+      {
+        "title": "Digests, briefings and push",
+        "description": "Notification workflows for daily digests at a per-user hour, weekly briefings and mobile push, with user preferences respected."
+      },
+      {
+        "title": "Self-registering AI clients",
+        "description": "OAuth 2.0 Dynamic Client Registration (RFC 7591) with hardened input validation for MCP clients."
+      },
+      {
+        "title": "MCP tools with an audit trail",
+        "description": "New and broader tools for external assistants, with changes made through MCP captured in the activity log."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The backend is Django 5.2 with Django REST Framework, django-oauth-toolkit and an MCP server, on PostgreSQL with pgvector; the clients are a Next.js 15 web app and an Expo mobile app. Notification routing lives in a small module with an outbox and drift detection, fully covered by tests.",
+    "techPills": [
+      {
+        "label": "Django 5.2",
+        "color": "#092e20"
+      },
+      {
+        "label": "MCP",
+        "color": "#5a4fcf"
+      },
+      {
+        "label": "OAuth 2.0",
+        "color": "#eb5424"
+      },
+      {
+        "label": "LangGraph",
+        "color": "#1c3c3c"
+      },
+      {
+        "label": "PostgreSQL",
+        "color": "#336791"
+      },
+      {
+        "label": "Next.js 15",
+        "color": "#000000"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "def explain_route(team, recipient):\n    if not settings.NOTIFY_PROVIDER_ENABLED:\n        return LEGACY, \"environment_off\"\n    if not provider_available():\n        return LEGACY, \"no_api_key\"\n    flag = Flag.objects.filter(name=settings.NOTIFY_FLAG, is_deleted=False).first()\n    if flag is None:\n        return LEGACY, \"no_flag\"\n    user_flag = UserFlag.objects.filter(\n        flag=flag, team=team, user=recipient, is_deleted=False\n    ).first()\n    if user_flag:\n        return (PROVIDER if user_flag.enabled else LEGACY), \"user_flag\"\n    team_flag = TeamFlag.objects.filter(flag=flag, team=team, is_deleted=False).first()\n    if team_flag:\n        return (PROVIDER if team_flag.enabled else LEGACY), \"team_flag\"\n    return (PROVIDER if flag.enabled else LEGACY), \"global_flag\""
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "3",
+        "label": "Rollout levels for the migration (user, team, global)"
+      },
+      {
+        "value": "10",
+        "label": "Notification workflows on the new platform"
+      },
+      {
+        "value": "RFC 7591",
+        "label": "Self-registration for external AI clients"
+      }
+    ],
+    "narrative": "Notifications moved to a dedicated platform without a big-bang switch: each recipient's route is controlled and explained. External AI assistants can now register and act on a leader's data through audited tools."
+  }
+}

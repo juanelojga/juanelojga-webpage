@@ -1,0 +1,110 @@
+{
+  "title": "PBX Deployment Wizard & Provisioning Exports",
+  "featured": false,
+  "description": "Replaced spreadsheet-and-email onboarding for a cloud PBX provider with a guided client wizard, an admin console and audited exports that load straight into the PBX and phone provisioning tools.",
+  "category": "Full-stack & AI",
+  "tags": [
+    "Django",
+    "Celery",
+    "Next.js",
+    "LangGraph",
+    "PostgreSQL"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/pbx-deployment-wizard/heroImage.jpg",
+  "metadata": {
+    "role": "Lead Engineer (backend and frontend)",
+    "duration": "4 Months",
+    "techStack": [
+      "Python 3.12",
+      "Django 6",
+      "Django REST Framework",
+      "Celery + Redis",
+      "PostgreSQL 16",
+      "LangGraph",
+      "Next.js 16",
+      "next-intl"
+    ],
+    "target": "Cloud PBX and unified-communications providers"
+  },
+  "challenge": [
+    "Onboarding a new PBX client meant collecting extensions, users, devices, credentials, call routing and IVR menus by hand, then retyping all of it into the PBX and each phone vendor's provisioning tool.",
+    "Every retyped field was a chance for a typo that took a phone or a queue down on go-live day, and there was no record of who had changed what.",
+    "Clients needed to fill in their own configuration without understanding PBX internals, while the provider kept control of licensing limits and device catalogues."
+  ],
+  "solution": {
+    "narrative": [
+      "I designed a Django API with ten domain apps (companies, projects, devices, call routing, exports, audit, notifications and more) and a bilingual Next.js frontend. Admins manage device catalogues and licensing constraints; clients walk through a guided wizard that validates extensions, device mappings, ring groups, queues, follow-me rules, inbound numbers and IVR menus as they go.",
+      "Finished projects export directly into the formats the provisioning tools import, generated asynchronously with Celery. A LangGraph configuration assistant can propose changes in plain language, show them for review and apply them, and every change is written to an audit trail."
+    ],
+    "features": [
+      {
+        "title": "Guided client wizard",
+        "description": "Step-by-step configuration with validation against the provider's licensing limits, so clients can complete their own setup."
+      },
+      {
+        "title": "Provisioning exports",
+        "description": "Generators for FreePBX bulk import, Yealink and Grandstream phone provisioning, plus a bilingual setup guide, built in the background by Celery workers."
+      },
+      {
+        "title": "Call routing model",
+        "description": "Ring groups, queues, follow-me, inbound numbers and IVR menus modelled explicitly, so partial exports never silently drop members from a live PBX."
+      },
+      {
+        "title": "AI configuration assistant",
+        "description": "A LangGraph assistant plans a change, proposes it for review and applies it only after approval, with every change recorded in the audit log."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The backend is Django 6 with Django REST Framework and an OpenAPI schema, PostgreSQL 16, encrypted credential storage, and Celery with Redis for exports and notifications. The frontend is Next.js 16 with TanStack Query, React Hook Form and Zod, localised with next-intl. Both are covered by unit tests and Playwright end-to-end specs and deploy as containers.",
+    "techPills": [
+      {
+        "label": "Django 6 + DRF",
+        "color": "#092e20"
+      },
+      {
+        "label": "Celery + Redis",
+        "color": "#DC382D"
+      },
+      {
+        "label": "PostgreSQL 16",
+        "color": "#336791"
+      },
+      {
+        "label": "LangGraph",
+        "color": "#1c3c3c"
+      },
+      {
+        "label": "Next.js 16",
+        "color": "#000000"
+      },
+      {
+        "label": "Playwright",
+        "color": "#2ead33"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "class BaseGenerator(ABC):\n    @abstractmethod\n    def generate(\n        self,\n        project: \"Project\",\n        preview: bool = False,\n        extension_ids: Sequence[int] | None = None,\n    ) -> list[tuple[str, ExportBuffer]]:\n        \"\"\"Return (filename, buffer) pairs for a project.\n\n        extension_ids=None means the whole project. In a partial export,\n        ring groups and queues still list FULL membership: a bulk import\n        replaces membership wholesale, so a partial list would delete\n        the other members from a live PBX.\"\"\"\n\n\n# Registry mapping export format names to generator classes.\nGENERATORS: dict[str, type[BaseGenerator]] = {}"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "4",
+        "label": "Provisioning export formats generated automatically"
+      },
+      {
+        "value": "387",
+        "label": "Automated test files across backend and frontend"
+      },
+      {
+        "value": "2",
+        "label": "Languages in the client wizard (English and Spanish)"
+      }
+    ],
+    "narrative": "Client configuration now goes from a guided form to files the PBX and phone tools import directly, with no retyping in between. Each change is validated, reviewable and audited, and the AI assistant turns plain-language requests into reviewed configuration changes."
+  }
+}

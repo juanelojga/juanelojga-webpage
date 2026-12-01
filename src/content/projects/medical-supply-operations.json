@@ -1,0 +1,110 @@
+{
+  "title": "Medical Supply Operations Platform: Document Intake and Orders",
+  "featured": false,
+  "description": "On an in-house operations platform for a medical compression-garment supplier, made the AI document-intake pipeline reliable and built order creation, role-based access and a curated diagnosis-code list.",
+  "category": "Backend & Healthcare",
+  "tags": [
+    "Django",
+    "Celery",
+    "Next.js",
+    "PostgreSQL",
+    "Terraform"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/medical-supply-operations/heroImage.jpg",
+  "metadata": {
+    "role": "Full-stack Engineer (operations platform)",
+    "duration": "2 Months",
+    "techStack": [
+      "Python",
+      "Django 5.2 + DRF",
+      "Celery + Redis",
+      "PostgreSQL",
+      "PyMuPDF",
+      "Next.js 14",
+      "Tailwind CSS",
+      "Terraform (AWS)"
+    ],
+    "target": "Durable medical equipment suppliers"
+  },
+  "challenge": [
+    "The supplier handles insurance verification, claims, fitting and delivery, and was replacing third-party operations software with its own platform.",
+    "Referrals and prescriptions arrive as documents that a multi-stage AI pipeline parses and matches. When a worker hung or crashed, jobs stayed \"in progress\" forever and orders silently stalled.",
+    "Orders needed reliable sequential numbers and a full audit history, staff needed role-based access, and diagnosis codes had to come from an approved list, not free text."
+  ],
+  "solution": {
+    "narrative": [
+      "I hardened the document-intake chain (ingest, parse, vision parse, extract, match, finalize) with a heartbeat thread that proves a job is alive while a long step runs and a two-tier reaper that fails jobs whose heartbeat stops, or that never started one. I also made intake commit into orders with several documents.",
+      "I built the order-creation API with a database sequence for order numbers and a regenerated audit-history trigger, added role-based access control to the operations app, wired inventory into the flow, and introduced a curated diagnosis-code reference list that rejects anything outside it. On the front end I rolled out the clinical theme and updated patient forms with a booklet download."
+    ],
+    "features": [
+      {
+        "title": "Self-healing intake pipeline",
+        "description": "Heartbeats and a stale-job reaper turn hung or crashed AI parsing jobs into visible failures instead of silent stalls."
+      },
+      {
+        "title": "Order creation API",
+        "description": "Validated order creation with sequential order numbers generated in the database and a full audit trail."
+      },
+      {
+        "title": "Role-based access control",
+        "description": "Staff see and do only what their role allows across the operations app."
+      },
+      {
+        "title": "Curated diagnosis codes",
+        "description": "Diagnosis codes are picked from an approved reference list, and anything outside it is rejected at the API."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The operations platform is a Django 5.2 API with Celery workers on Redis, PostgreSQL and PyMuPDF for document processing, a Next.js 14 frontend, and AWS infrastructure (EC2, load balancer, RDS, S3, VPC) defined in Terraform. It sits in a monorepo with a therapist portal and a data-migration platform.",
+    "techPills": [
+      {
+        "label": "Django 5.2 + DRF",
+        "color": "#092e20"
+      },
+      {
+        "label": "Celery + Redis",
+        "color": "#DC382D"
+      },
+      {
+        "label": "PostgreSQL",
+        "color": "#336791"
+      },
+      {
+        "label": "Next.js 14",
+        "color": "#000000"
+      },
+      {
+        "label": "Terraform (AWS)",
+        "color": "#7b42bc"
+      },
+      {
+        "label": "Python",
+        "color": "#3776ab"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "@contextmanager\ndef heartbeat(job_id):\n    \"\"\"Prove liveness while a long step runs; a killed worker leaves a stale beat.\"\"\"\n    touch(job_id, timezone.now())\n    stop = threading.Event()\n    beat = threading.Thread(target=beat_loop, args=(job_id, stop), daemon=True)\n    beat.start()\n    try:\n        yield\n    finally:\n        stop.set()\n        beat.join(timeout=INTERVAL_S)\n        touch(job_id, None)  # not executing: the reaper falls back to updated_at\n\n@shared_task(ignore_result=True)\ndef reap_stale_jobs():\n    now = timezone.now()\n    Job.objects.filter(status__in=IN_FLIGHT).filter(\n        Q(heartbeat_at__lt=now - timedelta(minutes=4))\n        | Q(heartbeat_at__isnull=True, updated_at__lt=now - timedelta(minutes=30))\n    ).update(status=Job.Status.FAILED, error_message=\"Job stalled\")"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "6",
+        "label": "Stages in the document-intake pipeline"
+      },
+      {
+        "value": "4 min",
+        "label": "To detect a stalled job instead of never"
+      },
+      {
+        "value": "3",
+        "label": "Applications in the platform monorepo"
+      }
+    ],
+    "narrative": "Document intake now fails loudly instead of stalling silently, orders get reliable numbers and an audit trail, and access and diagnosis data follow the rules a medical supplier is held to."
+  }
+}

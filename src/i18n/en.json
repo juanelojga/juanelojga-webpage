@@ -133,6 +133,114 @@
             { "value": "60%", "label": "smaller API payloads" },
             { "value": "100%", "label": "type-safe across the stack" }
           ]
+        },
+        {
+          "slug": "permits-platform-ai",
+          "name": "Permits platform",
+          "tag": "AI & Full-stack · GovTech",
+          "title": "Small businesses find the permits they need by talking to an agent",
+          "body": "Product work across billing, an expert marketplace and the AI agent, plus the agent-driven review loop and black-box QA suite the team ships with.",
+          "metrics": [
+            { "value": "378", "label": "changes shipped" },
+            { "value": "365", "label": "black-box e2e specs" },
+            { "value": "81", "label": "orchestrator eval cases" }
+          ]
+        },
+        {
+          "slug": "whatsapp-support-agent",
+          "name": "WhatsApp support agent",
+          "tag": "AI & Backend · Telecom",
+          "title": "WhatsApp questions answered from the docs, with tickets opened only on a clear yes",
+          "body": "A LangGraph agent that reads voice notes and screenshots, answers from the company documentation and files exactly one complete ticket per request.",
+          "metrics": [
+            { "value": "9", "label": "agent graph nodes" },
+            { "value": "3", "label": "message types understood" },
+            { "value": "81", "label": "automated test files" }
+          ]
+        },
+        {
+          "slug": "multi-agent-service-demo",
+          "name": "Multi-agent service demo",
+          "tag": "AI & Product · Customer service",
+          "title": "A public demo where agents take real actions, and policy visibly stops them",
+          "body": "A coordinator splits a messy customer request across five specialist agents whose tools sit behind identity, policy and confirmation gates.",
+          "metrics": [
+            { "value": "16", "label": "gated tools" },
+            { "value": "5", "label": "specialist agents" },
+            { "value": "128", "label": "automated test files" }
+          ]
+        },
+        {
+          "slug": "pbx-deployment-wizard",
+          "name": "PBX deployment wizard",
+          "tag": "Full-stack & AI · Telecom",
+          "title": "PBX onboarding moved from spreadsheets to a wizard that exports ready-to-import files",
+          "body": "Clients configure extensions, devices and call routing themselves; the system generates provisioning files and an AI assistant proposes reviewed changes.",
+          "metrics": [
+            { "value": "4", "label": "export formats" },
+            { "value": "387", "label": "automated test files" },
+            { "value": "2", "label": "languages" }
+          ]
+        },
+        {
+          "slug": "nonprofit-site-migration",
+          "name": "Nonprofit site migration",
+          "tag": "Full-stack · Nonprofit",
+          "title": "A large WordPress site moved to Astro without losing a ranking URL or a lead",
+          "body": "Static Astro site with verified redirects, a headless CMS with approvals, and exactly-once lead delivery into the franchise CRM.",
+          "metrics": [
+            { "value": "2,012", "label": "redirects verified" },
+            { "value": "578", "label": "posts migrated" },
+            { "value": "16", "label": "checks per pull request" }
+          ]
+        },
+        {
+          "slug": "executive-command-center",
+          "name": "Executive command center",
+          "tag": "Backend & AI · Productivity",
+          "title": "Notifications migrated without a big-bang switch, and the product opened to AI clients",
+          "body": "Flag-gated notification routing for digests, briefings and push, plus OAuth self-registration and audited MCP tools for external assistants.",
+          "metrics": [
+            { "value": "3", "label": "rollout levels" },
+            { "value": "10", "label": "notification workflows" },
+            { "value": "RFC 7591", "label": "AI client registration" }
+          ]
+        },
+        {
+          "slug": "medical-supply-operations",
+          "name": "Medical supply operations",
+          "tag": "Backend · Healthcare",
+          "title": "Document intake that fails loudly instead of stalling orders silently",
+          "body": "Heartbeats and a stale-job reaper for the AI intake pipeline, plus order creation, role-based access and approved diagnosis codes.",
+          "metrics": [
+            { "value": "6", "label": "pipeline stages" },
+            { "value": "4 min", "label": "to detect a stalled job" },
+            { "value": "3", "label": "apps in the monorepo" }
+          ]
+        },
+        {
+          "slug": "custom-lms-platform",
+          "name": "Corporate academy LMS",
+          "tag": "Full-stack & Security · Education",
+          "title": "An open-source LMS fitted to a corporate academy, then hardened after UAT",
+          "body": "Bulk onboarding tools, a scoped completion report for managers, branded certificates and a security pass across the upstream code.",
+          "metrics": [
+            { "value": "219", "label": "changes shipped" },
+            { "value": "8", "label": "AI agent roles in delivery" },
+            { "value": "3", "label": "report locales" }
+          ]
+        },
+        {
+          "slug": "local-llm-browser-assistant",
+          "name": "Private browser assistant",
+          "tag": "AI & Product · Privacy",
+          "title": "An AI assistant in the browser that never sends a prompt to the cloud",
+          "body": "A Chrome side-panel extension on a local model, with opt-in web tools, local retrieval and form-filling playbooks.",
+          "metrics": [
+            { "value": "Zero", "label": "prompts to cloud models" },
+            { "value": "6", "label": "tools the model can call" },
+            { "value": "164", "label": "automated test files" }
+          ]
         }
       ]
     },

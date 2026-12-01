@@ -28,15 +28,19 @@ const { labels, lang } = Astro.props;
 const items = labels.items.flatMap(item => {
   const project = projects.find(p => p.slug === item.slug);
   const image = project ? resolveProjectImage(project.heroImage) : undefined;
-  return project && image ? [{ ...item, image }] : [];
+  return project && image ? [{ ...item, image, featured: project.featured }] : [];
 });
+
+// Featured studies get the large cards; the rest go in a compact grid below them.
+const featured = items.filter(item => item.featured);
+const more = items.filter(item => !item.featured);
 ---
 
 <section id="work" class="shell flex flex-col gap-10 py-20 md:py-28">
   <SectionHeading eyebrow={labels.eyebrow} title={labels.title} />
 
   <div class="flex flex-col gap-4">
-    {items.map(item => (
+    {featured.map(item => (
       <article
         data-reveal
         class="card-link grid overflow-hidden rounded-3xl border border-border bg-surface-secondary md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
@@ -85,4 +89,47 @@ const items = labels.items.flatMap(item => {
       </article>
     ))}
   </div>
+
+  {more.length > 0 && (
+    <ul
+      role="list"
+      data-reveal-stagger="80"
+      class="grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3"
+    >
+      {more.map(item => (
+        <li
+          data-reveal
+          class="card-link relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface-secondary"
+        >
+          <Image
+            src={item.image}
+            alt=""
+            width={480}
+            height={268}
+            loading="lazy"
+            class="card-zoom aspect-[717/400] w-full object-cover"
+          />
+          <div class="flex flex-1 flex-col gap-3 p-6">
+            <span class="font-mono text-[13px] text-text-muted">{item.tag}</span>
+            <h3 class="text-xl leading-snug font-semibold tracking-[-0.02em]">
+              <a
+                href={`/${lang}/projects/${item.slug}/`}
+                class="no-underline transition-colors after:absolute after:inset-0 hover:text-accent"
+              >
+                {item.title}
+              </a>
+            </h3>
+            {item.metrics[0] && (
+              <p class="mt-auto flex items-baseline gap-2 border-t border-border pt-3 text-sm text-text-secondary">
+                <span class="text-lg font-semibold tracking-[-0.02em] text-accent">
+                  {item.metrics[0].value}
+                </span>
+                {item.metrics[0].label}
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
 </section>

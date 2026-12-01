@@ -1,0 +1,110 @@
+{
+  "title": "Corporate Academy LMS: Customization & Security Hardening",
+  "featured": false,
+  "description": "Customized an open-source learning platform for a corporate academy, adding onboarding tools, a completion report for managers and branded certificates, then hardened the codebase after acceptance testing.",
+  "category": "Full-stack & Security",
+  "tags": [
+    "PHP",
+    "Symfony",
+    "Vue",
+    "Docker",
+    "Security"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/custom-lms-platform/heroImage.jpg",
+  "metadata": {
+    "role": "Lead Engineer",
+    "duration": "5 Months",
+    "techStack": [
+      "PHP 8.2",
+      "Symfony 6.4",
+      "API Platform 3",
+      "Doctrine ORM",
+      "Twig",
+      "Vue 3",
+      "Docker Compose",
+      "PHPStan + PHPUnit"
+    ],
+    "target": "Corporate academies and training departments"
+  },
+  "challenge": [
+    "The academy ran an open-source LMS that did not fit its operations: onboarding hundreds of learners meant handling credentials one by one, and managers had no reliable view of who had completed what.",
+    "Some built-in reports were broken and some learning-path content could not be opened or marked complete inside the platform.",
+    "Acceptance testing surfaced security gaps in the upstream code itself, which had to be closed without forking the platform beyond maintenance."
+  ],
+  "solution": {
+    "narrative": [
+      "I set up a reproducible Docker development environment and delivered the customizations in small, reviewed changes: bulk credential and password-reset tools for admins, branded emails and certificates with a streamed bulk export, and learning-path fixes for external content.",
+      "I built a completion-report plugin with a pure calculation core, configurable rules, pagination, export and English and Spanish translations, with access scoped so each academic manager only sees their own learners. After acceptance testing I led a hardening pass covering injection, file-upload, account-takeover and token weaknesses, plus framework security updates."
+    ],
+    "features": [
+      {
+        "title": "Bulk onboarding tools",
+        "description": "Admins send credentials, generate copyable reset links and run both in bulk instead of one learner at a time."
+      },
+      {
+        "title": "Completion report for managers",
+        "description": "A plugin that calculates enrollment and certification completion with configurable rules, scoped per manager, with export."
+      },
+      {
+        "title": "Branded certificates and emails",
+        "description": "Platform-branded credential emails and session certificates, with bulk certificate export streamed to avoid timeouts."
+      },
+      {
+        "title": "Security hardening",
+        "description": "Dozens of fixes after acceptance testing, including an SQL injection, a zip-slip upload path, an OAuth account-takeover path, secure reset tokens with rate limiting and stricter token checks."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The platform runs on Symfony 6.4 with API Platform, Doctrine and a Vue 3 front end. Custom code lives in a plugin and a small set of core security classes to keep upstream merges manageable. Delivery used an AI-assisted pipeline of eight agent roles (intake, specification, build, four reviewers and an approver) backed by PHPStan, PHPUnit and role-based acceptance test plans.",
+    "techPills": [
+      {
+        "label": "PHP 8.2",
+        "color": "#777bb4"
+      },
+      {
+        "label": "Symfony 6.4",
+        "color": "#000000"
+      },
+      {
+        "label": "Doctrine ORM",
+        "color": "#fc6a31"
+      },
+      {
+        "label": "Vue 3",
+        "color": "#42b883"
+      },
+      {
+        "label": "Docker Compose",
+        "color": "#2496ed"
+      },
+      {
+        "label": "PHPStan",
+        "color": "#4f5b93"
+      }
+    ],
+    "codeSnippet": {
+      "language": "php",
+      "code": "/** Pure calculation: no database or framework globals. */\nfinal class CompletionCalculator\n{\n    public const ITEM_DONE_STATUSES = ['completed', 'passed'];\n\n    public static function enrollmentRows(array $data, CompletionRules $rules): array\n    {\n        $progressByView = [];\n        foreach ($data['lp_views'] ?? [] as $v) {\n            $k = self::key($v['user_id'], $v['lp_id'], $v['session_id']);\n            $progressByView[$k] = max($progressByView[$k] ?? 0.0, (float) $v['progress']);\n        }\n\n        $certified = [];\n        foreach ($data['certificates'] ?? [] as $c) {\n            $certified[self::key($c['user_id'], $c['course_id'])] = true;\n        }\n\n        // ...one row per enrollment; a learning path never opened counts as 0\n    }\n}"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "219",
+        "label": "Changes shipped in five months"
+      },
+      {
+        "value": "8",
+        "label": "AI agent roles in the delivery pipeline"
+      },
+      {
+        "value": "3",
+        "label": "Report locales (English and two Spanish variants)"
+      }
+    ],
+    "narrative": "The academy got the operational tools it was missing (bulk onboarding, a trustworthy completion report and branded certificates) on a platform that came out of acceptance testing with its security gaps closed."
+  }
+}

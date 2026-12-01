@@ -1,0 +1,111 @@
+{
+  "title": "WordPress to Astro Migration with a Headless CMS and Lead Pipeline",
+  "featured": false,
+  "description": "Migrated a fitness nonprofit's franchise-network website from WordPress to a fast, accessible Astro site, kept every legacy URL alive, built a headless CMS for staff, and connected lead forms to the franchise CRM with exactly-once delivery.",
+  "category": "Full-stack & Infrastructure",
+  "tags": [
+    "Astro",
+    "TypeScript",
+    "Payload CMS",
+    "NestJS",
+    "Terraform"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/nonprofit-site-migration/heroImage.jpg",
+  "metadata": {
+    "role": "Lead Engineer",
+    "duration": "2 Months (ongoing)",
+    "techStack": [
+      "Astro 7",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Payload 3 + MongoDB",
+      "NestJS",
+      "Terraform (GCP Cloud Run)",
+      "Netlify",
+      "Playwright + axe"
+    ],
+    "target": "Nonprofits and franchise networks with large content sites"
+  },
+  "challenge": [
+    "The organization's WordPress site carried hundreds of blog posts and dozens of local territory pages. It was slow, hard to keep accessible and expensive to change, but it also held years of search rankings that could not be lost.",
+    "Website leads were the business: every form submission had to reach the franchise CRM exactly once, with its attribution and the territory page it came from, even when a delivery failed and was retried.",
+    "Staff needed to edit territory and blog pages themselves, with previews and approvals, without going back to WordPress."
+  ],
+  "solution": {
+    "narrative": [
+      "I rebuilt the site as a static Astro site with React only where interaction is needed, reproduced the old SEO title and description rules, and moved the content into versioned Markdown and data files. Redirects are generated from data and checked on every build for chains, loops, allowed targets and that each one lands on a real page.",
+      "Forms post to a server function that re-validates each lead, queues it durably with retries and delivers it to the franchise CRM, where I built an idempotent intake endpoint keyed on the submission ID. A separate headless CMS on Payload, deployed to Cloud Run with Terraform, gives staff working copies, previews, approvals and an audit log, and publishes verified releases the site builds from."
+    ],
+    "features": [
+      {
+        "title": "URL parity by construction",
+        "description": "Redirect rules for blog posts, legacy pages and short links are generated and verified at build time, so no ranking page turns into a 404."
+      },
+      {
+        "title": "Exactly-once lead delivery",
+        "description": "Server-side validation, a durable retry queue, layered bot protection and an idempotent CRM intake that reports duplicates instead of creating them."
+      },
+      {
+        "title": "One-command quality gate",
+        "description": "Before each pull request a single command runs accessibility (keyboard, forms, motion), image sizing, links, copy, structured data, performance and a pixel comparison with the old site."
+      },
+      {
+        "title": "Headless CMS with approvals",
+        "description": "Territory pages move through working copy, checkpoint, approval and preview, with background jobs and an audit log, on infrastructure defined in Terraform for staging and production."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The site is Astro 7 with static output on Netlify, Tailwind CSS 4 tokens and a handful of on-demand functions for forms. The CMS is a Payload 3 monorepo on MongoDB, packaged as one image that runs as API, public reader or worker, and deployed to Google Cloud Run with nine Terraform modules. A shared contract package keeps the site and the CMS in agreement about the content shape.",
+    "techPills": [
+      {
+        "label": "Astro 7",
+        "color": "#bc52ee"
+      },
+      {
+        "label": "TypeScript Strict",
+        "color": "#3178c6"
+      },
+      {
+        "label": "Payload 3",
+        "color": "#000000"
+      },
+      {
+        "label": "NestJS",
+        "color": "#e0234e"
+      },
+      {
+        "label": "Terraform",
+        "color": "#7b42bc"
+      },
+      {
+        "label": "Playwright + axe",
+        "color": "#2ead33"
+      }
+    ],
+    "codeSnippet": {
+      "language": "typescript",
+      "code": "export function idempotencyKeyFor(source: string, submissionId: string, fields: string[]) {\n  const parts = submissionId\n    ? ['submission', source, submissionId]\n    : ['fields', source, ...fields];\n  return createHash('sha256').update(parts.join('|')).digest('hex');\n}\n\ntry {\n  await routingLog.create({ idempotencyKey, submissionId, status: 'processing' });\n} catch (err) {\n  if (!isDuplicateKeyError(err)) throw err;\n  const row = await routingLog.findOne({ idempotencyKey });\n  if (row.status === 'done') return { ...row.result, duplicate: true };\n  if (!isStale(row)) throw new ConflictException('Still processing. Retry later.');\n}"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "2,012",
+        "label": "Legacy URLs redirected and verified on every build"
+      },
+      {
+        "value": "578",
+        "label": "Blog posts migrated out of WordPress"
+      },
+      {
+        "value": "16",
+        "label": "Automated checks before every pull request"
+      }
+    ],
+    "narrative": "The organization moves off WordPress with its search history intact, every lead accounted for, and staff editing pages through an approval workflow, on a site whose accessibility and performance are checked automatically on every change."
+  }
+}
