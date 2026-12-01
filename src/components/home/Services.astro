@@ -16,14 +16,14 @@ const spans = ['lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3
 
 <section id="services" class="shell flex flex-col gap-10 py-20 md:py-28">
   <SectionHeading eyebrow={labels.eyebrow} title={labels.title} />
-  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+  <div data-reveal-stagger="90" class="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
     {labels.items.map((item, i) => {
       const featured = i === labels.items.length - 1;
       return (
         <article
-          data-reveal
+          data-reveal="scale"
           class:list={[
-            'flex min-h-60 flex-col gap-3.5 rounded-3xl p-7 md:p-9',
+            'card-lift flex min-h-60 flex-col gap-3.5 rounded-3xl p-7 md:p-9',
             spans[i % spans.length],
             featured ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
           ]}

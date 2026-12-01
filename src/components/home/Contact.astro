@@ -20,10 +20,18 @@ const external = isExternalBooking();
 ---
 
 <section id="contact" class="shell pb-14 md:pb-20">
-  <div class="flex flex-col items-start gap-6 rounded-[2rem] bg-accent px-6 py-10 text-on-accent md:px-16 md:py-20 lg:px-20 lg:py-24">
-    <h2 class="max-w-4xl text-balance text-hero">{labels.title}</h2>
-    <p class="max-w-2xl text-lead">{labels.body}</p>
-    <div class="flex flex-wrap items-center gap-x-3.5 gap-y-3">
+  <div
+    data-reveal="scale"
+    data-reveal-stagger="100"
+    class="relative flex flex-col items-start gap-6 overflow-hidden rounded-[2rem] bg-accent px-6 py-10 text-on-accent md:px-16 md:py-20 lg:px-20 lg:py-24"
+  >
+    <h2 data-reveal class="max-w-4xl text-balance text-hero">
+      {labels.title}
+    </h2>
+    <p data-reveal class="max-w-2xl text-lead">
+      {labels.body}
+    </p>
+    <div data-reveal class="flex flex-wrap items-center gap-x-3.5 gap-y-3">
       <a
         href={bookingHref(labels.emailSubject)}
         data-cta="contact"
@@ -44,7 +52,7 @@ const external = isExternalBooking();
         </a>
       )}
     </div>
-    <p lang={noteLang} class="text-base">
+    <p data-reveal="fade" lang={noteLang} class="text-base">
       {labels.languageNote}
     </p>
   </div>

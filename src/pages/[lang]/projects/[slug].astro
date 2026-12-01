@@ -183,11 +183,10 @@ const metadata = [
     <!-- Results -->
     <section id="results" class="shell flex flex-col gap-7 pt-16 md:pt-24">
       <SectionHeading eyebrow={cs.sections.resultsEyebrow} title={cs.sections.results} />
-      <dl class="grid gap-4 md:grid-cols-3">
+      <dl data-reveal-stagger class="grid gap-4 md:grid-cols-3">
         {project.results.metrics.map((metric: { value: string; label: string }, i: number) => (
           <div
-            data-reveal
-            style={`transition-delay: ${i * 70}ms`}
+            data-reveal="scale"
             class:list={[
               'flex min-h-44 flex-col gap-2 rounded-3xl p-7',
               i === 0 ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
@@ -230,7 +229,7 @@ const metadata = [
           ))}
         </div>
       </div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-reveal-stagger class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {project.solution.features.map((feature: { title: string; description: string }) => (
           <article
             data-reveal
