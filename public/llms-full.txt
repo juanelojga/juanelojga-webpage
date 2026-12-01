@@ -141,6 +141,18 @@ Technical articles published in English and Spanish. Each post is available in b
 - English (fluent)
 - Spanish (native)
 
+## WebMCP Tools
+
+Every page registers read-only WebMCP tools (`document.modelContext`) so in-browser AI agents can query the site directly:
+
+- `get_services`: what clients can hire Juan for, plus the booking link
+- `list_case_studies`: client case studies with problem, outcome, metrics and links
+- `get_case_study` (slug): full detail for one case study
+- `get_contact_options`: booking link (free 30-minute call), email, LinkedIn, GitHub, resume PDF
+- `get_resume`: resume headline, summary, core stack, resume page and PDF links
+
+Each tool takes an optional `lang` (`en` or `es`). The same data is served as JSON at https://www.juanelojga.com/en/agent-data.json and https://www.juanelojga.com/es/agent-data.json.
+
 ## Site Information
 
 - Built with: Astro 5, Tailwind CSS 3, TypeScript
