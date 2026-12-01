@@ -24,5 +24,8 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'es'],
+    // English lives under /en/ like Spanish under /es/. Without this, Astro
+    // treats /en/* as an invalid prefixed default locale and answers 404.
+    routing: { prefixDefaultLocale: true },
   },
 });
