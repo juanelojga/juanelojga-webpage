@@ -1,13 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Arrow from '../Arrow.astro';
-import { BOOKING_URL, CONTACT_EMAIL, isExternalBooking } from '../../config/site';
-
-interface ShippedItem {
-  slug: string;
-  name: string;
-  tag: string;
-  metrics: { value: string; label: string }[];
-}
+import portrait from '../../assets/images/juan-almeida-portrait.jpg';
+import { bookingHref, isExternalBooking } from '../../config/site';
 
 interface Props {
   labels: {
@@ -17,28 +12,14 @@ interface Props {
     body: string;
     primaryCta: string;
     secondaryCta: string;
-    fieldLabel: string;
-    fieldPlaceholder: string;
-    shippedTitle: string;
-    shippedCount: string;
-    shippedStatus: string;
+    portraitAlt: string;
   };
-  /** Case studies listed in the "Shipped" panel, newest first. */
-  shipped: ShippedItem[];
-  totalCount: number;
   emailSubject: string;
-  lang: string;
 }
 
-const { labels, shipped, totalCount, emailSubject, lang } = Astro.props;
+const { labels, emailSubject } = Astro.props;
 
-// "What are you building?" goes with the booking: as the first Calendly question
-// (`a1`) when a scheduling link is set, otherwise as the body of an email.
 const external = isExternalBooking();
-const formAction = external ? BOOKING_URL : `mailto:${CONTACT_EMAIL}`;
-const fieldName = external ? 'a1' : 'body';
-
-const sector = (tag: string) => tag.split('·').pop()?.trim() ?? tag;
 ---
 
 <section id="home" class="frame-row">
@@ -101,83 +82,43 @@ const sector = (tag: string) => tag.split('·').pop()?.trim() ?? tag;
           {labels.body}
         </p>
 
-        <form
+        <div
           style="--d: 270ms"
-          action={formAction}
-          method="get"
-          target={external ? '_blank' : undefined}
-          class="hero-in mt-1 flex max-w-[31rem] flex-col gap-2.5"
+          class="hero-in mt-1 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-6"
         >
-          <label for="hero-need" class="eyebrow uppercase">
-            {labels.fieldLabel}
-          </label>
-          <div class="flex flex-col gap-2.5 sm:flex-row sm:gap-0">
-            <input
-              id="hero-need"
-              name={fieldName}
-              type="text"
-              autocomplete="off"
-              placeholder={labels.fieldPlaceholder}
-              class="h-[3.25rem] min-w-0 flex-1 rounded-xl border border-border-strong bg-surface-secondary px-4 text-base text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none sm:rounded-r-none sm:border-r-0"
-            />
-            {!external && <input type="hidden" name="subject" value={emailSubject} />}
-            <button
-              type="submit"
-              data-cta="hero"
-              class="btn btn-accent h-[3.25rem] min-h-0 rounded-xl px-5 text-[0.9375rem] sm:rounded-l-none"
-            >
-              {labels.primaryCta}
-              <Arrow size={16} />
-            </button>
-          </div>
+          <a
+            href={bookingHref(emailSubject)}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            data-cta="hero"
+            class="btn btn-accent h-[3.25rem] min-h-0 px-6 text-[0.9375rem] no-underline"
+          >
+            {labels.primaryCta}
+            <Arrow size={16} />
+          </a>
           <a
             href="#work"
-            class="flex min-h-11 items-center gap-1.5 self-start text-sm text-text-secondary no-underline transition-colors hover:text-accent"
+            class="flex min-h-11 items-center gap-1.5 text-sm text-text-secondary no-underline transition-colors hover:text-accent"
           >
             {labels.secondaryCta}
             <Arrow size={14} />
           </a>
-        </form>
+        </div>
       </div>
 
-      <div class="hero-panel brackets w-full">
+      <div class="hero-panel brackets w-full max-w-[26rem] justify-self-center lg:max-w-none">
         <div class="overflow-hidden rounded-2xl border border-border-strong bg-surface-secondary">
-          <div class="flex items-center justify-between gap-4 border-b border-border px-4 py-3.5 text-sm">
-            <span class="font-medium">{labels.shippedTitle}</span>
-            <a
-              href={`/${lang}/projects/`}
-              class="font-mono text-xs uppercase text-accent no-underline hover:underline"
-            >
-              {labels.shippedCount.replace('{count}', String(totalCount))}
-            </a>
-          </div>
-          <ul>
-            {shipped.map((item, i) => {
-              const metric = item.metrics[0];
-              return (
-                <li
-                  class:list={['border-b border-border last:border-b-0', i > 2 && 'max-sm:hidden']}
-                >
-                  <a
-                    href={`/${lang}/projects/${item.slug}/`}
-                    class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-sm no-underline transition-colors hover:bg-surface-tertiary sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_auto]"
-                  >
-                    <span class="flex min-w-0 flex-col gap-0.5">
-                      <span class="truncate text-text-primary">{item.name}</span>
-                      <span class="text-xs text-text-muted">{sector(item.tag)}</span>
-                    </span>
-                    <span class="hidden text-text-secondary sm:block">
-                      {metric && `${metric.value} ${metric.label}`}
-                    </span>
-                    <span class="flex items-center justify-end gap-1.5 text-xs text-text-secondary">
-                      <span aria-hidden="true" class="size-1.5 rounded-full bg-accent" />
-                      {labels.shippedStatus}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          <Image
+            src={portrait}
+            alt={labels.portraitAlt}
+            width={928}
+            height={1152}
+            widths={[400, 600, 928]}
+            sizes="(min-width: 1024px) 34rem, 26rem"
+            loading="eager"
+            fetchpriority="high"
+            class="block aspect-[4/5] h-auto w-full object-cover object-top"
+          />
         </div>
       </div>
     </div>

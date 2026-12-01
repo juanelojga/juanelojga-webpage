@@ -31,12 +31,6 @@ const latestPosts = blogPosts.slice(0, 3).map(post => ({
 
 const canonicalBase = 'https://www.juanelojga.com';
 
-// Case studies shown in the hero's "Shipped" panel: the first five that have a page.
-const workWithPages = home.work.items.filter((item: { slug: string }) =>
-  projects.some(p => p.slug === item.slug)
-);
-const shipped = workWithPages.slice(0, 5);
-
 // Structured data: ItemList of featured case studies
 const featured = projects.filter(p => p.featured);
 const itemListSchema = {
@@ -103,13 +97,7 @@ const homepageStructuredData = [itemListSchema, serviceSchema, breadcrumbSchema,
 ---
 
 <Layout variant="homepage" structuredData={homepageStructuredData}>
-  <Hero
-    labels={home.hero}
-    shipped={shipped}
-    totalCount={workWithPages.length}
-    emailSubject={home.contact.emailSubject}
-    lang={lang!}
-  />
+  <Hero labels={home.hero} emailSubject={home.contact.emailSubject} />
   <Proof labels={home.proof} />
   <Sectors labels={home.sectors} />
   <Services

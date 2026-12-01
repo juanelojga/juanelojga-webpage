@@ -34,11 +34,7 @@
       "primaryCta": "Book a 30-min call",
       "secondaryCta": "See what I've shipped",
       "portraitAlt": "Portrait of Juan Almeida",
-      "fieldLabel": "What are you building?",
-      "fieldPlaceholder": "A booking app, an ERP, an AI agent",
-      "shippedTitle": "Shipped",
-      "shippedCount": "{count} case studies",
-      "shippedStatus": "Shipped"
+      "portraitAlt": "Portrait of Juan Almeida"
     },
     "proof": {
       "label": "Results from shipped projects",

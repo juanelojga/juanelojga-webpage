@@ -34,11 +34,7 @@
       "primaryCta": "Agenda una llamada de 30 min",
       "secondaryCta": "Mira lo que he entregado",
       "portraitAlt": "Retrato de Juan Almeida",
-      "fieldLabel": "¿Qué estás construyendo?",
-      "fieldPlaceholder": "Una app de reservas, un ERP, un agente de IA",
-      "shippedTitle": "Entregado",
-      "shippedCount": "{count} casos de estudio",
-      "shippedStatus": "Entregado"
+      "portraitAlt": "Retrato de Juan Almeida"
     },
     "proof": {
       "label": "Resultados de proyectos entregados",
