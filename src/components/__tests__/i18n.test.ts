@@ -46,6 +46,7 @@ describe('translations', () => {
       [
         'contact',
         'dock',
+        'faq',
         'hero',
         'hiring',
         'process',

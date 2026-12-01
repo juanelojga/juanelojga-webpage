@@ -6,6 +6,7 @@ interface Props {
     eyebrow: string;
     title: string;
     body: string;
+    location: string;
     resume: string;
     viewResume: string;
     roles: { company: string; role: string; duration: string }[];
@@ -28,6 +29,9 @@ const { labels, lang } = Astro.props;
       <span class="eyebrow">{labels.eyebrow}</span>
       <h2 class="text-balance text-subsection">{labels.title}</h2>
       <p class="max-w-md text-text-secondary">{labels.body}</p>
+      <p class="max-w-md font-mono text-xs uppercase leading-relaxed text-text-muted">
+        {labels.location}
+      </p>
       <div class="flex flex-wrap gap-2.5">
         <a href={resumePageUrl(lang)} data-cta="resume-page" class="btn btn-md btn-light">
           {labels.viewResume}

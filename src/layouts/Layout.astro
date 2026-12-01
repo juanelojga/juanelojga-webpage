@@ -4,7 +4,18 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import WebMcp from '../components/WebMcp.astro';
+import { getImage } from 'astro:assets';
 import { useTranslations } from '../utils/translate';
+import {
+  SITE_ORIGIN,
+  LOCATION,
+  WEBSITE_ID,
+  PERSON_ID,
+  homeUrl,
+  personSchema as buildPerson,
+  type Lang,
+} from '../utils/seo';
+import portrait from '../assets/images/juan-almeida-portrait.jpg';
 import '../css/global.css';
 
 interface ArticleMeta {
@@ -27,13 +38,18 @@ interface Props {
   keywords?: string;
   /** Path of this page in the other locale (for the language switch). */
   alternatePath?: string;
+  /** ISO date the page content last changed (blog posts, case studies). */
+  modifiedDate?: string;
+  /** Keep the page out of search results (404). */
+  noindex?: boolean;
 }
 
 const t = useTranslations(Astro);
 const { lang } = Astro.params || { lang: 'en' };
-const canonicalBase = 'https://www.juanelojga.com';
-const localePath = lang === 'en' ? '' : `/${lang}`;
-const defaultCanonicalUrl = `${canonicalBase}${localePath}/`;
+const pageLang: Lang = lang === 'es' ? 'es' : 'en';
+const canonicalBase = SITE_ORIGIN;
+// The bare origin 301-redirects to /en/, so the default canonical is always the locale home.
+const defaultCanonicalUrl = homeUrl(pageLang);
 
 // Build hreflang alternates dynamically from the current page path.
 // Strips the locale prefix (e.g. /en/resume/ → /resume/) so alternates
@@ -51,117 +67,70 @@ const structuredData = Astro.props.structuredData ?? [];
 const ogType = Astro.props.ogType ?? 'website';
 const articleMeta = Astro.props.articleMeta;
 const pageKeywords = Astro.props.keywords;
+const modifiedDate = Astro.props.modifiedDate;
+const noindex = Astro.props.noindex ?? false;
 
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${canonicalBase}/#person`,
-  name: 'Juan Almeida',
-  givenName: 'Juan',
-  familyName: 'Almeida',
+const portraitImage = await getImage({ src: portrait, width: 800, format: 'jpg' });
+
+const personSchema = buildPerson({
+  lang: pageLang,
   jobTitle: t('seo.jobTitle'),
   description: t('seo.description'),
-  url: defaultCanonicalUrl,
-  image: `${canonicalBase}/og-image.jpg`,
-  sameAs: [
-    'https://www.linkedin.com/in/juan-almeida-03806367',
-    'https://github.com/juanelojga',
-    'https://twitter.com/juanelojga',
-  ],
-  knowsAbout: [
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Full-Stack Development',
-    'TypeScript',
-    'Python',
-    'System Design',
-    'GraphQL',
-    'React',
-    'Vue.js',
-    'Django',
-    'LangChain',
-    'RAG Pipelines',
-    'Node.js',
-    'Next.js',
-    'Astro',
-  ],
-  knowsLanguage: [
-    { '@type': 'Language', name: 'English', alternateName: 'en' },
-    { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
-  ],
-  hasOccupation: [
-    {
-      '@type': 'Occupation',
-      name: 'Software Engineer',
-      description:
-        'Full-stack product engineering, release management and LangGraph agent delivery automation at Palo Alto Collaboration Company.',
-    },
-    {
-      '@type': 'Occupation',
-      name: 'Senior Frontend Developer',
-      description:
-        'Search and discovery engineering at Upwork (2022–2026), serving 800K+ monthly active users.',
-    },
-    {
-      '@type': 'Occupation',
-      name: 'Freelance Engineer & Consultant',
-      description:
-        'Independent engineering and consulting across AI systems, voice orchestration, and full-stack applications.',
-    },
-  ],
-  worksFor: [
-    { '@type': 'Organization', name: 'Palo Alto Collaboration Company' },
-    {
-      '@type': 'Organization',
-      name: 'JuaneloJGAC Tech',
-      description: 'Freelance engineering and consulting',
-    },
-  ],
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Escuela Politécnica Nacional' },
-};
+  imageUrl: portraitImage.src,
+});
 
 const variant = Astro.props.variant ?? 'subpage';
 const isHomepage = variant === 'homepage';
 
-const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
-const ogLocaleAlternate = lang === 'es' ? 'en_US' : 'es_ES';
+// Spanish copy is written for Latin America (es-419), not Spain.
+const ogLocale = pageLang === 'es' ? 'es_419' : 'en_US';
+const ogLocaleAlternate = pageLang === 'es' ? 'en_US' : 'es_419';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': `${canonicalBase}/#website`,
+  '@id': WEBSITE_ID,
   name: 'Juan Almeida',
-  url: canonicalBase,
-  inLanguage: lang,
-  author: { '@id': `${canonicalBase}/#person` },
+  url: defaultCanonicalUrl,
+  inLanguage: ['en', 'es'],
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
 };
 
 const profilePageSchema = isHomepage
   ? {
       '@context': 'https://schema.org',
       '@type': 'ProfilePage',
-      '@id': `${canonicalBase}/${lang}/#profilepage`,
-      mainEntity: { '@id': `${canonicalBase}/#person` },
+      '@id': `${canonicalBase}/${pageLang}/#profilepage`,
+      url: defaultCanonicalUrl,
+      inLanguage: pageLang,
+      mainEntity: { '@id': PERSON_ID },
       dateCreated: '2024-01-01',
-      dateModified: '2026-12-01',
+      dateModified: new Date().toISOString().slice(0, 10),
     }
   : null;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={pageLang}>
   <head>
     <meta charset="UTF-8" />
     <GoogleAnalytics />
     <meta name="description" content={pageDescription} />
     <meta name="author" content="Juan Almeida" />
-    <meta name="date" content="2026-12-01" />
-    <meta name="last-modified" content="2026-12-01" />
+    {modifiedDate && <meta name="last-modified" content={modifiedDate} />}
     <link rel="author" href="/humans.txt" />
     <meta
       name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      content={
+        noindex
+          ? 'noindex, follow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      }
     />
+    <meta name="geo.region" content={LOCATION.regionCode} />
+    <meta name="geo.placename" content={`${LOCATION.city}, ${LOCATION.country}`} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
     <meta name="theme-color" content="#06090b" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:type" content={ogType} />
@@ -192,17 +161,16 @@ const profilePageSchema = isHomepage
     <meta name="twitter:site" content="@juanelojga" />
     <meta name="twitter:creator" content="@juanelojga" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta
-      name="keywords"
-      content={
-        pageKeywords ??
-        'Juan Almeida, Full Stack Engineer, AI Engineer, Software Developer, JavaScript, Python, React, Astro, Django'
-      }
-    />
-    <link rel="canonical" href={pageCanonicalUrl} />
-    <link rel="alternate" href={enAlternate} hreflang="en" />
-    <link rel="alternate" href={esAlternate} hreflang="es" />
-    <link rel="alternate" href={enAlternate} hreflang="x-default" />
+    <meta name="keywords" content={pageKeywords ?? t('seo.keywords')} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={pageCanonicalUrl} />
+        <link rel="alternate" href={enAlternate} hreflang="en" />
+        <link rel="alternate" href={esAlternate} hreflang="es" />
+        <link rel="alternate" href={esAlternate} hreflang="es-419" />
+        <link rel="alternate" href={enAlternate} hreflang="x-default" />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${canonicalBase}${pageOgImage}`} />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />

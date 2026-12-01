@@ -33,7 +33,7 @@
       "body": "Convierto lo que tu negocio necesita en un producto que funciona: definido como lo haría un product manager, construido con IA y el stack correcto, desplegado en infraestructura que aguanta. Una sola persona desde la primera llamada hasta producción.",
       "primaryCta": "Agenda una llamada de 30 min",
       "secondaryCta": "Mira lo que he entregado",
-      "portraitAlt": "Retrato de Juan Almeida",
+      "location": "Desde Quito, Ecuador · Trabajo con equipos de Latinoamérica y EE. UU. en tu zona horaria",
       "portraitAlt": "Retrato de Juan Almeida"
     },
     "proof": {
@@ -276,6 +276,7 @@
       "eyebrow": "/ para reclutadores",
       "title": "¿Contratando para un equipo? Aquí va la versión corta.",
       "body": "Ingeniero de software senior y líder técnico con más de 10 años en full-stack y backend, hoy enfocado en productos con LLM y sistemas agénticos. Abierto a contratos y a posiciones de tiempo completo, en inglés o español.",
+      "location": "Remoto desde Quito, Ecuador (UTC-5) · Horario compatible con EE. UU. y Latinoamérica · Contrato o tiempo completo",
       "resume": "Descargar currículum (PDF)",
       "viewResume": "Ver currículum completo",
       "roles": [
@@ -293,6 +294,36 @@
         { "company": "Jobsity", "role": "Desarrollador Full-Stack", "duration": "4.5 años" }
       ],
       "stackLabel": "Stack principal"
+    },
+    "faq": {
+      "eyebrow": "/ preguntas frecuentes",
+      "title": "Lo que clientes y reclutadores preguntan primero",
+      "items": [
+        {
+          "q": "¿Para qué puedo contratar a Juan Almeida?",
+          "a": "Agentes de IA y automatización (pipelines RAG, integraciones con LLM, agentes de WhatsApp y de voz), productos completos construidos a partir de un requerimiento de negocio, funciones de IA dentro de un sistema que ya tienes, y la infraestructura en AWS, Docker y CI/CD para operarlos. Una sola persona se encarga de definir, construir y desplegar."
+        },
+        {
+          "q": "¿Dónde estás? ¿Trabajas con empresas de Latinoamérica y EE. UU.?",
+          "a": "Estoy en Quito, Ecuador, y trabajo de forma remota con empresas de Ecuador, el resto de Latinoamérica y Estados Unidos. Ecuador está en UTC-5, igual que la hora estándar del este de EE. UU., así que las reuniones caen dentro de tu jornada."
+        },
+        {
+          "q": "¿Trabajas en español o en inglés?",
+          "a": "En los dos. Trabajo en español con equipos de Ecuador y Latinoamérica, y en inglés con equipos de Estados Unidos. Llamadas, documentación y revisiones de código pueden ser en cualquiera de los dos idiomas."
+        },
+        {
+          "q": "¿Cómo funcionan los proyectos y los precios?",
+          "a": "La mayoría de proyectos empieza con una primera fase de alcance fijo, para que conozcas el costo antes de empezar. Después trabajo por hitos a precio fijo o con un retainer mensual, según el proyecto. La llamada de 30 minutos es gratis y termina con una recomendación clara."
+        },
+        {
+          "q": "¿Estás abierto a posiciones de tiempo completo o por contrato?",
+          "a": "Sí. Soy ingeniero de software senior y líder técnico con más de 10 años de experiencia (Upwork, Intuit, Jobsity), enfocado en productos con LLM y sistemas agénticos. Estoy abierto a contratos remotos y posiciones de tiempo completo con empresas de Estados Unidos y Latinoamérica. El currículum está enlazado arriba."
+        },
+        {
+          "q": "¿Qué pasa en la primera llamada?",
+          "a": "Me cuentas el problema con tus palabras. Hago las preguntas que haría un product manager y te digo cómo lo construiría, qué hace falta aproximadamente y si soy la persona correcta. Sin presentaciones de venta."
+        }
+      ]
     },
     "writing": {
       "eyebrow": "/ blog",
@@ -403,9 +434,10 @@
     }
   },
   "seo": {
-    "title": "Juan Almeida | Ingeniero de IA y Constructor de Productos",
-    "description": "Juan Almeida es un ingeniero full-stack y de IA que convierte requerimientos de negocio en productos funcionales: agentes de IA, automatización, aplicaciones full-stack y la infraestructura para operarlos. Español e inglés.",
-    "jobTitle": "Ingeniero Full Stack y de IA"
+    "title": "Juan Almeida | Ingeniero de IA y Desarrollador Full-Stack en Ecuador y Latinoamérica",
+    "description": "Ingeniero de IA y desarrollador full-stack freelance en Quito, Ecuador. Construyo agentes de IA, automatización y productos web para empresas de Latinoamérica y Estados Unidos, en tu zona horaria, en español o inglés. Agenda una llamada de 30 min.",
+    "jobTitle": "Ingeniero Full Stack y de IA",
+    "keywords": "Juan Almeida, ingeniero de IA, consultor de inteligencia artificial, desarrollador de IA freelance, agentes de IA, automatización con IA, RAG, desarrollador full-stack, ingeniero de software senior, Ecuador, Quito, Latinoamérica, Estados Unidos"
   },
   "resume": {
     "seo": {

@@ -33,7 +33,7 @@
       "body": "I turn what your business needs into a working product: scoped like a product manager, built with AI and the right stack, deployed on infrastructure that holds. One person from first call to production.",
       "primaryCta": "Book a 30-min call",
       "secondaryCta": "See what I've shipped",
-      "portraitAlt": "Portrait of Juan Almeida",
+      "location": "Based in Quito, Ecuador · Working with US and LatAm teams in your time zone",
       "portraitAlt": "Portrait of Juan Almeida"
     },
     "proof": {
@@ -260,6 +260,7 @@
       "eyebrow": "/ for recruiters",
       "title": "Hiring for a team? Here is the short version.",
       "body": "Senior software engineer and tech lead with 10+ years across full-stack and backend, now focused on LLM products and agentic systems. Open to contract and full-time roles, in English or Spanish.",
+      "location": "Remote from Quito, Ecuador (UTC-5) · Full overlap with US Eastern and Central time · Contract or full-time",
       "resume": "Download resume (PDF)",
       "viewResume": "View full resume",
       "roles": [
@@ -277,6 +278,36 @@
         { "company": "Jobsity", "role": "Full-Stack Developer", "duration": "4.5 years" }
       ],
       "stackLabel": "Core stack"
+    },
+    "faq": {
+      "eyebrow": "/ faq",
+      "title": "Questions clients and recruiters ask first",
+      "items": [
+        {
+          "q": "What can I hire Juan Almeida for?",
+          "a": "AI agents and automation (RAG pipelines, LLM integrations, WhatsApp and voice agents), full products built from a business requirement, AI features added to an existing system, and the AWS, Docker and CI/CD infrastructure to run them. One person handles scoping, building and deployment."
+        },
+        {
+          "q": "Where are you based, and do you work with companies in the US?",
+          "a": "I am based in Quito, Ecuador, and work remotely with companies in the United States and across Latin America. Ecuador runs on UTC-5, the same as US Eastern standard time, so meetings happen during your working day."
+        },
+        {
+          "q": "Do you work in English or Spanish?",
+          "a": "Both. I work in English with US teams and in Spanish with teams in Ecuador and the rest of Latin America. Calls, documentation and code reviews can be in either language."
+        },
+        {
+          "q": "How do engagements and pricing work?",
+          "a": "Most projects start with a fixed-scope first phase so you know the cost before work begins. After that I work on fixed-price milestones or a monthly retainer, depending on the project. The 30-minute call is free and ends with a clear recommendation."
+        },
+        {
+          "q": "Are you open to full-time or contract roles?",
+          "a": "Yes. I am a senior software engineer and tech lead with 10+ years of experience (Upwork, Intuit, Jobsity), focused on LLM products and agentic systems. I am open to remote contract and full-time roles with US and Latin American companies. The resume is linked above."
+        },
+        {
+          "q": "What happens on the first call?",
+          "a": "You describe the problem in your own words. I ask the questions a product manager would, then tell you how I would build it, roughly what it takes, and whether I am the right person for it. No pitch deck."
+        }
+      ]
     },
     "writing": { "eyebrow": "/ blog", "title": "How I think about building", "all": "All posts" },
     "contact": {
@@ -383,9 +414,10 @@
     }
   },
   "seo": {
-    "title": "Juan Almeida | AI Engineer & Product Builder",
-    "description": "Juan Almeida is a full-stack and AI engineer who turns business requirements into working products: AI agents, automation, full-stack applications and the infrastructure to run them. English and Spanish.",
-    "jobTitle": "Full Stack & AI Engineer"
+    "title": "Juan Almeida | AI Engineer & Full-Stack Developer for Hire (US & LatAm)",
+    "description": "Freelance AI engineer and full-stack developer based in Quito, Ecuador. I build AI agents, automation and web products for companies in the US and Latin America, in your time zone, in English or Spanish. Book a 30-min call.",
+    "jobTitle": "Full Stack & AI Engineer",
+    "keywords": "Juan Almeida, AI engineer, AI consultant, freelance AI developer, AI agents, LLM integration, RAG, workflow automation, full-stack developer, senior software engineer, nearshore developer, Latin America, Ecuador, Quito, United States"
   },
   "resume": {
     "seo": {

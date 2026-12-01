@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 const PAGES = [
-  { path: '/en/', name: 'home-en', resumeLabel: 'Download resume' },
-  { path: '/es/', name: 'home-es', resumeLabel: 'Descargar currículum' },
+  { path: '/en/', name: 'home-en', lang: 'en', resumeLabel: 'Download resume' },
+  { path: '/es/', name: 'home-es', lang: 'es', resumeLabel: 'Descargar currículum' },
 ];
 
-for (const { path, name, resumeLabel } of PAGES) {
+for (const { path, name, lang, resumeLabel } of PAGES) {
   test(`${name} renders without errors`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', err => errors.push(err.message));
@@ -20,8 +20,11 @@ for (const { path, name, resumeLabel } of PAGES) {
     await expect(body).toBeVisible();
 
     const resumeLink = page.getByRole('link', { name: resumeLabel }).first();
-    await expect(resumeLink).toHaveAttribute('href', '/documents/resume.pdf');
-    await expect(resumeLink).toHaveAttribute('target', '_blank');
+    await expect(resumeLink).toHaveAttribute('href', `/documents/juan-almeida-resume-${lang}.pdf`);
+    await expect(resumeLink).toHaveAttribute('download', '');
+
+    // FAQ answers ship in the HTML so crawlers and AI assistants can read them
+    await expect(page.locator('#faq details')).toHaveCount(6);
 
     // One primary action, repeated: every section CTA leads to booking or the contact section
     await expect(page.locator('h1')).toHaveCount(1);

@@ -10,8 +10,17 @@ import Recruiters from '../../components/home/Recruiters.astro';
 import Writing from '../../components/home/Writing.astro';
 import Contact from '../../components/home/Contact.astro';
 import CallDock from '../../components/home/CallDock.astro';
+import Faq from '../../components/home/Faq.astro';
 import { getBlogPostsByLang, getPostSlug } from '../../utils/blog';
 import { projects } from '../../utils/projects';
+import {
+  SITE_ORIGIN,
+  PERSON_ID,
+  WEBSITE_ID,
+  businessSchema,
+  faqSchema,
+  type Lang,
+} from '../../utils/seo';
 
 export async function getStaticPaths() {
   return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
@@ -29,7 +38,8 @@ const latestPosts = blogPosts.slice(0, 3).map(post => ({
   readingTime: post.data.readingTime,
 }));
 
-const canonicalBase = 'https://www.juanelojga.com';
+const canonicalBase = SITE_ORIGIN;
+const pageLang: Lang = lang === 'es' ? 'es' : 'en';
 
 // Structured data: ItemList of featured case studies
 const featured = projects.filter(p => p.featured);
@@ -47,24 +57,15 @@ const itemListSchema = {
   })),
 };
 
-// Structured data: the services offered, for search and AI answers
-const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${canonicalBase}/#service`,
-  name: 'Juan Almeida — AI engineering and product development',
-  url: `${canonicalBase}/${lang}/`,
-  provider: { '@id': `${canonicalBase}/#person` },
-  availableLanguage: ['en', 'es'],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: home.services.title,
-    itemListElement: home.services.items.map((item: { title: string; body: string }) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: item.title, description: item.body },
-    })),
-  },
-};
+// Structured data: the business clients hire, its services and markets
+const serviceSchema = businessSchema({
+  lang: pageLang,
+  description: t.seo.description,
+  catalogName: home.services.title,
+  services: home.services.items,
+});
+
+const faqPageSchema = faqSchema(home.faq.items, pageLang);
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -86,14 +87,22 @@ const speakableSchema = {
   name: t.seo.title,
   speakable: {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['#hero-narrative', '#services'],
+    cssSelector: ['#hero-narrative', '#services', '#faq'],
   },
-  isPartOf: { '@id': `${canonicalBase}/#website` },
-  about: { '@id': `${canonicalBase}/#person` },
+  url: `${canonicalBase}/${lang}/`,
+  description: t.seo.description,
+  isPartOf: { '@id': WEBSITE_ID },
+  about: { '@id': PERSON_ID },
   inLanguage: lang,
 };
 
-const homepageStructuredData = [itemListSchema, serviceSchema, breadcrumbSchema, speakableSchema];
+const homepageStructuredData = [
+  itemListSchema,
+  serviceSchema,
+  faqPageSchema,
+  breadcrumbSchema,
+  speakableSchema,
+];
 ---
 
 <Layout variant="homepage" structuredData={homepageStructuredData}>
@@ -116,6 +125,7 @@ const homepageStructuredData = [itemListSchema, serviceSchema, breadcrumbSchema,
     lang={lang!}
     posts={latestPosts}
   />
+  <Faq labels={home.faq} />
   <Contact labels={home.contact} noteLang={lang === 'en' ? 'es' : 'en'} />
   <CallDock
     labels={home.dock}

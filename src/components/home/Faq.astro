@@ -1,0 +1,80 @@
+---
+/**
+ * Homepage FAQ. Native <details> keeps every answer in the HTML, so search engines and
+ * AI crawlers read it even when collapsed. The same items feed the FAQPage JSON-LD.
+ */
+interface Props {
+  labels: {
+    eyebrow: string;
+    title: string;
+    items: { q: string; a: string }[];
+  };
+}
+
+const { labels } = Astro.props;
+---
+
+<section id="faq" class="frame-row" aria-labelledby="faq-title">
+  <div class="frame grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+    <div
+      data-reveal
+      class="flex flex-col gap-3 border-b border-border px-4 pb-7 pt-12 md:px-8 lg:border-b-0 lg:border-r lg:pb-12"
+    >
+      <span class="eyebrow">{labels.eyebrow}</span>
+      <h2 id="faq-title" class="text-balance text-subsection">
+        {labels.title}
+      </h2>
+    </div>
+
+    <div data-reveal-stagger="60" class="flex flex-col">
+      {labels.items.map((item, i) => (
+        <details
+          data-reveal
+          class="faq-item group border-b border-border last:border-b-0"
+          open={i === 0}
+        >
+          <summary class="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 px-4 py-5 text-[1.0625rem] font-semibold tracking-[-0.015em] transition-colors hover:text-accent md:px-8">
+            <h3 class="text-pretty">{item.q}</h3>
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              class="faq-icon mt-1 shrink-0 text-accent transition-transform duration-300"
+            >
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </summary>
+          <p class="max-w-2xl text-pretty px-4 pb-6 text-[0.9375rem] leading-relaxed text-text-secondary md:px-8">
+            {item.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-item summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-icon {
+      transition: none;
+    }
+  }
+</style>
