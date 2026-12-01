@@ -41,6 +41,9 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Chrome origin trial for WebMCP (src/components/WebMcp.astro). Public token, bound to
+    # https://www.juanelojga.com; expires 2027-03-30. Renew it, or remove once WebMCP ships.
+    Origin-Trial = "AzMkC5qU8fd88PUFfyFPnnFK+px7HtfubWBmsXVifvtkZTYbnLMs6ELktZwYysN4vjuR00sMxQbsBjiTFmqLpg4AAAB5eyJvcmlnaW4iOiJodHRwczovL3d3dy5qdWFuZWxvamdhLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZSwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ=="
 
 # Keystatic admin and API (served by Netlify Functions): never index or cache
 [[headers]]
