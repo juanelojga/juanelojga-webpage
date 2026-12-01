@@ -22,21 +22,19 @@ const { labels } = Astro.props;
     </div>
 
     <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        labels.steps.map((step, i) => (
-          <li
-            data-reveal
-            style={`transition-delay: ${i * 70}ms`}
-            class="flex flex-col gap-3 rounded-[20px] border border-border bg-surface-secondary p-6"
-          >
-            <span class="font-mono text-[13px] text-accent">
-              {String(i + 1).padStart(2, '0')} · {step.role}
-            </span>
-            <h3 class="text-2xl font-semibold tracking-[-0.03em]">{step.title}</h3>
-            <p class="text-base text-text-secondary">{step.body}</p>
-          </li>
-        ))
-      }
+      {labels.steps.map((step, i) => (
+        <li
+          data-reveal
+          style={`transition-delay: ${i * 70}ms`}
+          class="flex flex-col gap-3 rounded-[20px] border border-border bg-surface-secondary p-6"
+        >
+          <span class="font-mono text-[13px] text-accent">
+            {String(i + 1).padStart(2, '0')} · {step.role}
+          </span>
+          <h3 class="text-2xl font-semibold tracking-[-0.03em]">{step.title}</h3>
+          <p class="text-base text-text-secondary">{step.body}</p>
+        </li>
+      ))}
     </ol>
   </div>
 </section>

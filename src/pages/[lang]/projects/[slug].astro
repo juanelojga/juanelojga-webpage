@@ -138,9 +138,7 @@ const metadata = [
           { label: name },
         ]}
       />
-      <span
-        class="self-start rounded-full border border-[#3a3470] bg-[#12102a] px-3 py-1.5 font-mono text-[13px] text-accent"
-      >
+      <span class="self-start rounded-full border border-[#3a3470] bg-[#12102a] px-3 py-1.5 font-mono text-[13px] text-accent">
         {tag}
       </span>
       <h1 class="max-w-5xl text-balance text-page">{headline}</h1>
@@ -156,7 +154,9 @@ const metadata = [
           {cs.hero.primaryCta}
           <Arrow />
         </a>
-        <a href="#results" class="btn btn-ghost">{cs.hero.skipToResults}</a>
+        <a href="#results" class="btn btn-ghost">
+          {cs.hero.skipToResults}
+        </a>
       </div>
     </header>
 
@@ -170,17 +170,13 @@ const metadata = [
         loading="eager"
         class="aspect-[4/3] w-full rounded-[28px] border border-border object-cover sm:aspect-[21/9]"
       />
-      <dl
-        class="grid gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {
-          metadata.map(item => (
-            <div class="flex flex-col gap-1 bg-surface-secondary px-6 py-[1.375rem]">
-              <dt class="font-mono text-xs text-text-muted">{item.label}</dt>
-              <dd class="font-medium">{item.value}</dd>
-            </div>
-          ))
-        }
+      <dl class="grid gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        {metadata.map(item => (
+          <div class="flex flex-col gap-1 bg-surface-secondary px-6 py-[1.375rem]">
+            <dt class="font-mono text-xs text-text-muted">{item.label}</dt>
+            <dd class="font-medium">{item.value}</dd>
+          </div>
+        ))}
       </dl>
     </div>
 
@@ -188,45 +184,39 @@ const metadata = [
     <section id="results" class="shell flex flex-col gap-7 pt-16 md:pt-24">
       <SectionHeading eyebrow={cs.sections.resultsEyebrow} title={cs.sections.results} />
       <dl class="grid gap-4 md:grid-cols-3">
-        {
-          project.results.metrics.map((metric: { value: string; label: string }, i: number) => (
-            <div
-              data-reveal
-              style={`transition-delay: ${i * 70}ms`}
-              class:list={[
-                'flex min-h-44 flex-col gap-2 rounded-3xl p-7',
-                i === 0 ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
-              ]}
-            >
-              <dt class:list={['order-2 mt-auto text-base', i !== 0 && 'text-text-secondary']}>
-                {metric.label}
-              </dt>
-              <dd class="order-1 text-[clamp(2.75rem,4.5vw,4rem)] font-semibold leading-none tracking-[-0.045em]">
-                {metric.value}
-              </dd>
-            </div>
-          ))
-        }
+        {project.results.metrics.map((metric: { value: string; label: string }, i: number) => (
+          <div
+            data-reveal
+            style={`transition-delay: ${i * 70}ms`}
+            class:list={[
+              'flex min-h-44 flex-col gap-2 rounded-3xl p-7',
+              i === 0 ? 'bg-accent text-on-accent' : 'border border-border bg-surface-secondary',
+            ]}
+          >
+            <dt class:list={['order-2 mt-auto text-base', i !== 0 && 'text-text-secondary']}>
+              {metric.label}
+            </dt>
+            <dd class="order-1 text-[clamp(2.75rem,4.5vw,4rem)] font-semibold leading-none tracking-[-0.045em]">
+              {metric.value}
+            </dd>
+          </div>
+        ))}
       </dl>
       <p class="max-w-3xl text-lg leading-relaxed text-text-body">{project.results.narrative}</p>
     </section>
 
     <!-- Challenge -->
-    <section
-      class="shell grid gap-x-[4.5rem] gap-y-7 pt-20 md:pt-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]"
-    >
+    <section class="shell grid gap-x-[4.5rem] gap-y-7 pt-20 md:pt-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
       <SectionHeading eyebrow={cs.sections.challengeEyebrow} title={cs.sections.challenge} />
       <ol class="flex flex-col border-b border-border">
-        {
-          project.challenge.map((paragraph: string, i: number) => (
-            <li class="flex gap-5 border-t border-border py-[1.375rem]">
-              <span aria-hidden="true" class="pt-1 font-mono text-[13px] text-text-muted">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <p class="text-text-body">{paragraph}</p>
-            </li>
-          ))
-        }
+        {project.challenge.map((paragraph: string, i: number) => (
+          <li class="flex gap-5 border-t border-border py-[1.375rem]">
+            <span aria-hidden="true" class="pt-1 font-mono text-[13px] text-text-muted">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p class="text-text-body">{paragraph}</p>
+          </li>
+        ))}
       </ol>
     </section>
 
@@ -235,30 +225,28 @@ const metadata = [
       <div class="grid gap-x-12 gap-y-5 lg:grid-cols-2 lg:items-end">
         <SectionHeading eyebrow={cs.sections.solutionEyebrow} title={cs.sections.solution} />
         <div class="flex flex-col gap-4 text-text-secondary">
-          {project.solution.narrative.map((paragraph: string) => <p>{paragraph}</p>)}
+          {project.solution.narrative.map((paragraph: string) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
       </div>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          project.solution.features.map((feature: { title: string; description: string }) => (
-            <article
-              data-reveal
-              class="flex flex-col gap-2.5 rounded-[22px] border border-border bg-surface-secondary p-6 md:p-[1.625rem]"
-            >
-              <h3 class="text-[1.3125rem] font-semibold leading-tight tracking-[-0.03em]">
-                {feature.title}
-              </h3>
-              <p class="text-[15px] text-text-secondary">{feature.description}</p>
-            </article>
-          ))
-        }
+        {project.solution.features.map((feature: { title: string; description: string }) => (
+          <article
+            data-reveal
+            class="flex flex-col gap-2.5 rounded-[22px] border border-border bg-surface-secondary p-6 md:p-[1.625rem]"
+          >
+            <h3 class="text-[1.3125rem] font-semibold leading-tight tracking-[-0.03em]">
+              {feature.title}
+            </h3>
+            <p class="text-[15px] text-text-secondary">{feature.description}</p>
+          </article>
+        ))}
       </div>
     </section>
 
     <!-- Implementation -->
-    <section
-      class="shell grid gap-x-14 gap-y-7 py-20 md:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start"
-    >
+    <section class="shell grid gap-x-14 gap-y-7 py-20 md:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
       <div class="flex flex-col gap-[1.125rem]">
         <SectionHeading
           size="subsection"
@@ -267,11 +255,9 @@ const metadata = [
         />
         <p class="text-text-secondary">{project.implementation.description}</p>
         <ul class="flex flex-wrap gap-2">
-          {
-            project.implementation.techPills.map((pill: { label: string }) => (
-              <li class="chip">{pill.label}</li>
-            ))
-          }
+          {project.implementation.techPills.map((pill: { label: string }) => (
+            <li class="chip">{pill.label}</li>
+          ))}
         </ul>
       </div>
       <CodeBlock
@@ -283,9 +269,7 @@ const metadata = [
 
   <!-- CTA -->
   <section id="cta" class="shell pb-8 md:pb-12">
-    <div
-      class="flex flex-col items-start gap-[1.375rem] rounded-[2rem] bg-accent px-6 py-10 text-on-accent md:px-16 md:py-20"
-    >
+    <div class="flex flex-col items-start gap-[1.375rem] rounded-[2rem] bg-accent px-6 py-10 text-on-accent md:px-16 md:py-20">
       <h2 class="max-w-4xl text-balance text-page">{cs.cta.headline}</h2>
       <p class="max-w-2xl text-lead">{cs.cta.body}</p>
       <a
@@ -302,34 +286,32 @@ const metadata = [
   </section>
 
   <!-- Next case study -->
-  {
-    next && (
-      <section aria-label={cs.next.label} class="shell pb-14 md:pb-20">
-        <a
-          href={`/${lang}/projects/${next.slug}/`}
-          class="card grid overflow-hidden rounded-[28px] no-underline md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
-        >
-          <span class="flex flex-col gap-3 p-6 md:p-10">
-            <span class="font-mono text-[13px] text-text-muted">
-              {cs.next.label} · {next.tag}
-            </span>
-            <span class="text-card">{next.title}</span>
-            <span class="mt-auto flex min-h-11 items-center gap-2 font-semibold text-accent">
-              {cs.next.cta}
-              {next.name}
-              <Arrow size={16} />
-            </span>
+  {next && (
+    <section aria-label={cs.next.label} class="shell pb-14 md:pb-20">
+      <a
+        href={`/${lang}/projects/${next.slug}/`}
+        class="card grid overflow-hidden rounded-[28px] no-underline md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+      >
+        <span class="flex flex-col gap-3 p-6 md:p-10">
+          <span class="font-mono text-[13px] text-text-muted">
+            {cs.next.label} · {next.tag}
           </span>
-          <Image
-            src={next.image}
-            alt=""
-            width={640}
-            height={360}
-            loading="lazy"
-            class="h-52 w-full object-cover md:h-full md:max-h-72"
-          />
-        </a>
-      </section>
-    )
-  }
+          <span class="text-card">{next.title}</span>
+          <span class="mt-auto flex min-h-11 items-center gap-2 font-semibold text-accent">
+            {cs.next.cta}
+            {next.name}
+            <Arrow size={16} />
+          </span>
+        </span>
+        <Image
+          src={next.image}
+          alt=""
+          width={640}
+          height={360}
+          loading="lazy"
+          class="h-52 w-full object-cover md:h-full md:max-h-72"
+        />
+      </a>
+    </section>
+  )}
 </Layout>

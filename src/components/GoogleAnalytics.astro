@@ -9,17 +9,14 @@ gtag('config', '${GA_MEASUREMENT_ID}');
 `;
 ---
 
-{
-  !isE2E && (
-    <>
-      <script
-        is:inline
-        async
-        type="text/partytown"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      />
-
-      <script is:inline type="text/partytown" set:html={gaSetupScript} />
-    </>
-  )
-}
+{!isE2E && (
+  <>
+    <script
+      is:inline
+      async
+      type="text/partytown"
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+    />
+    <script is:inline type="text/partytown" set:html={gaSetupScript} />
+  </>
+)}

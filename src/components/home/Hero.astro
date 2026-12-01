@@ -25,13 +25,9 @@ const { labels, bookHref, bookExternal } = Astro.props;
 
 <section id="home" class="relative overflow-hidden">
   <div aria-hidden="true" class="hero-grid grid-lines absolute inset-0"></div>
-  <div
-    class="shell relative flex flex-col gap-12 py-14 md:py-20 lg:flex-row lg:items-center lg:gap-16 lg:py-24"
-  >
+  <div class="shell relative flex flex-col gap-12 py-14 md:py-20 lg:flex-row lg:items-center lg:gap-16 lg:py-24">
     <div class="flex min-w-0 flex-col gap-7 lg:flex-[1.35]">
-      <span
-        class="flex items-center gap-2.5 self-start rounded-full border border-border-strong bg-surface-secondary px-3.5 py-2 font-mono text-[13px] text-text-soft"
-      >
+      <span class="flex items-center gap-2.5 self-start rounded-full border border-border-strong bg-surface-secondary px-3.5 py-2 font-mono text-[13px] text-text-soft">
         <span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
         {labels.badge}
       </span>
@@ -54,17 +50,17 @@ const { labels, bookHref, bookExternal } = Astro.props;
           {labels.primaryCta}
           <Arrow />
         </a>
-        <a href="#work" class="btn btn-ghost">{labels.secondaryCta}</a>
+        <a href="#work" class="btn btn-ghost">
+          {labels.secondaryCta}
+        </a>
       </div>
 
       <ul class="flex flex-wrap gap-2 pt-1">
-        {
-          labels.roles.map(role => (
-            <li class="rounded-lg border border-border px-2.5 py-1.5 font-mono text-[13px] text-text-secondary">
-              {role}
-            </li>
-          ))
-        }
+        {labels.roles.map(role => (
+          <li class="rounded-lg border border-border px-2.5 py-1.5 font-mono text-[13px] text-text-secondary">
+            {role}
+          </li>
+        ))}
       </ul>
     </div>
 
@@ -79,9 +75,7 @@ const { labels, bookHref, bookExternal } = Astro.props;
         fetchpriority="high"
         class="relative aspect-[4/5] w-full rounded-[28px] border border-border-strong object-cover object-[60%_20%]"
       />
-      <div
-        class="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-[rgba(6,9,11,0.86)] px-4 py-3 backdrop-blur"
-      >
+      <div class="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-[rgba(6,9,11,0.86)] px-4 py-3 backdrop-blur">
         <span class="flex flex-col">
           <span class="font-semibold leading-snug">Juan Almeida</span>
           <span class="font-mono text-xs text-text-secondary">{labels.portraitRole}</span>
