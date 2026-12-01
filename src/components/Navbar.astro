@@ -46,24 +46,24 @@ const bookExternal = isExternalBooking();
         aria-label={t('navbar.home')}
         class="flex min-h-11 items-center whitespace-nowrap text-xl font-semibold tracking-[-0.04em] text-text-primary no-underline sm:text-[22px]"
       >
-        <span aria-hidden="true">juan almeida<span class="text-accent">.</span></span>
+        <span aria-hidden="true">
+          juan almeida<span class="text-accent">.</span>
+        </span>
       </a>
 
       <nav aria-label={t('navbar.primary')} class="hidden items-center gap-7 lg:flex">
-        {
-          links.map(link => (
-            <a
-              href={link.href}
-              aria-current={link.current ? 'page' : undefined}
-              class:list={[
-                'flex min-h-11 items-center text-[15px] font-medium no-underline transition-colors hover:text-accent',
-                link.current ? 'text-accent' : 'text-text-soft',
-              ]}
-            >
-              {link.label}
-            </a>
-          ))
-        }
+        {links.map(link => (
+          <a
+            href={link.href}
+            aria-current={link.current ? 'page' : undefined}
+            class:list={[
+              'flex min-h-11 items-center text-[15px] font-medium no-underline transition-colors hover:text-accent',
+              link.current ? 'text-accent' : 'text-text-soft',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -82,8 +82,10 @@ const bookExternal = isExternalBooking();
               lang === 'en'
                 ? 'bg-text-primary text-surface-primary'
                 : 'text-text-soft hover:text-accent',
-            ]}>EN</a
+            ]}
           >
+            EN
+          </a>
           <a
             href={esHref}
             hreflang="es"
@@ -94,8 +96,10 @@ const bookExternal = isExternalBooking();
               lang === 'es'
                 ? 'bg-text-primary text-surface-primary'
                 : 'text-text-soft hover:text-accent',
-            ]}>ES</a
+            ]}
           >
+            ES
+          </a>
         </div>
 
         <a
@@ -104,10 +108,10 @@ const bookExternal = isExternalBooking();
           target={bookExternal ? '_blank' : undefined}
           rel={bookExternal ? 'noopener noreferrer' : undefined}
           class="btn btn-sm btn-accent whitespace-nowrap max-sm:px-4"
-          ><span class="sm:hidden">{t('navbar.bookCallShort')}</span><span class="hidden sm:inline"
-            >{t('navbar.bookCall')}</span
-          ></a
         >
+          <span class="sm:hidden">{t('navbar.bookCallShort')}</span>
+          <span class="hidden sm:inline">{t('navbar.bookCall')}</span>
+        </a>
 
         <button
           id="menu-toggle"
@@ -138,23 +142,19 @@ const bookExternal = isExternalBooking();
 
     <div id="mobile-menu" class="hidden border-t border-border px-3 pb-3 pt-2 lg:hidden">
       <nav aria-label={t('navbar.primary')} class="flex animate-menu-slide-down flex-col">
-        {
-          links.map(link => (
-            <a
-              href={link.href}
-              aria-current={link.current ? 'page' : undefined}
-              class:list={[
-                'flex min-h-12 items-center rounded-xl px-3 text-base font-medium no-underline',
-                link.current ? 'text-accent' : 'text-text-primary',
-              ]}
-            >
-              {link.label}
-            </a>
-          ))
-        }
-        <div
-          class="mt-2 flex items-center justify-between border-t border-border px-3 pt-3 sm:hidden"
-        >
+        {links.map(link => (
+          <a
+            href={link.href}
+            aria-current={link.current ? 'page' : undefined}
+            class:list={[
+              'flex min-h-12 items-center rounded-xl px-3 text-base font-medium no-underline',
+              link.current ? 'text-accent' : 'text-text-primary',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+        <div class="mt-2 flex items-center justify-between border-t border-border px-3 pt-3 sm:hidden">
           <span class="font-mono text-[13px] text-text-muted">{t('navbar.language')}</span>
           <div
             role="group"
@@ -169,8 +169,10 @@ const bookExternal = isExternalBooking();
               class:list={[
                 'flex min-h-10 min-w-12 items-center justify-center rounded-full no-underline',
                 lang === 'en' ? 'bg-text-primary text-surface-primary' : 'text-text-soft',
-              ]}>EN</a
+              ]}
             >
+              EN
+            </a>
             <a
               href={esHref}
               hreflang="es"
@@ -179,8 +181,10 @@ const bookExternal = isExternalBooking();
               class:list={[
                 'flex min-h-10 min-w-12 items-center justify-center rounded-full no-underline',
                 lang === 'es' ? 'bg-text-primary text-surface-primary' : 'text-text-soft',
-              ]}>ES</a
+              ]}
             >
+              ES
+            </a>
           </div>
         </div>
       </nav>

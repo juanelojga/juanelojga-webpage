@@ -4,3 +4,4 @@ node_modules
 test-results
 .screenshots
 pnpm-lock.yaml
+.claude/skills
