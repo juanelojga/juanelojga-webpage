@@ -1,0 +1,110 @@
+{
+  "title": "Multi-Agent Customer Service Demo with Policy Gates",
+  "featured": false,
+  "description": "Built a public, bilingual demo in which a coordinator agent splits a customer's problem across specialist agents that call real tools behind identity, policy and confirmation gates, and streams every step live.",
+  "category": "AI & Product",
+  "tags": [
+    "Python",
+    "Django",
+    "LangGraph",
+    "Next.js",
+    "SSE"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/multi-agent-service-demo/heroImage.jpg",
+  "metadata": {
+    "role": "Product Designer & Sole Engineer",
+    "duration": "1 Month",
+    "techStack": [
+      "Python",
+      "Django 5.2",
+      "Django REST Framework",
+      "LangGraph",
+      "Pydantic 2",
+      "PostgreSQL",
+      "Next.js 16",
+      "Server-Sent Events"
+    ],
+    "target": "Companies evaluating AI agents for customer service"
+  },
+  "challenge": [
+    "Prospects had seen plenty of chatbots. What they doubted was whether an agent could safely take actions in their own systems: issue a refund, order a replacement, book a technician.",
+    "A convincing demo had to show multi-step work on a messy real-world request, policy enforcement and error recovery, without making the visitor sign up, type a lot or wait.",
+    "It also had to run in public, in Spanish and English, without exposing real data or running up unbounded model costs."
+  ],
+  "solution": {
+    "narrative": [
+      "I designed and built a demo around a fictional company with synthetic customers and systems. A coordinator agent breaks the visitor's request into separate concerns and fans them out in parallel to billing, device, logistics, policy and handoff specialists, each limited to its own allowlist of tools.",
+      "Deterministic gates sit in front of every action: identity verification, policy evaluation and explicit confirmation before any of the four mutating tools runs. Every step is streamed to an \"agent live\" trace over Server-Sent Events, so visitors watch the gates work on the agent instead of having to get past them."
+    ],
+    "features": [
+      {
+        "title": "Coordinator and specialists",
+        "description": "A LangGraph graph of 18 nodes plans concerns, fans out to specialists in parallel and evaluates coverage before answering."
+      },
+      {
+        "title": "Gated tool registry",
+        "description": "Sixteen tools, each with a verification requirement and per-specialist allowlists; refunds, replacements, visits and handoffs require confirmation."
+      },
+      {
+        "title": "Live agent trace",
+        "description": "An event bus streams each decision, tool call and gate result to the browser over Server-Sent Events."
+      },
+      {
+        "title": "Cost and abuse controls",
+        "description": "A model gateway with fallback and a cost and latency budget, output redaction, rate limits and lead capture make it safe to run publicly."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "A Django REST API hosts the LangGraph graph with PostgreSQL checkpointing and Pydantic contracts shared with the Next.js web app through a contracts package. Models are reached through a routing gateway with fallback and benchmarking commands. Both apps run under CI with backend and web test suites.",
+    "techPills": [
+      {
+        "label": "Django 5.2",
+        "color": "#092e20"
+      },
+      {
+        "label": "LangGraph",
+        "color": "#1c3c3c"
+      },
+      {
+        "label": "Pydantic 2",
+        "color": "#e92063"
+      },
+      {
+        "label": "PostgreSQL",
+        "color": "#336791"
+      },
+      {
+        "label": "Next.js 16",
+        "color": "#000000"
+      },
+      {
+        "label": "Server-Sent Events",
+        "color": "#5a4fcf"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "def mutating(definition, runner, *, action_type, permitted,\n             requires_confirmation: bool = True) -> RegisteredTool:\n    return RegisteredTool(\n        definition=definition,\n        runner=runner,\n        mutating=True,\n        action_type=action_type,\n        auth=ToolAuthRequirement(\n            \"verified\", permitted, requires_confirmation=requires_confirmation\n        ),\n    )\n\nSPECIALIST_ALLOWLISTS = {\n    \"coordinator\": (FIND_CUSTOMER, ACCESS_SCOPE),\n    \"billing\": (SUBSCRIPTION_STATUS, LIST_CHARGES, REFUND_ELIGIBILITY,\n                EVALUATE_POLICY, ISSUE_REFUND),\n    \"device\": (GET_DEVICE, GET_TELEMETRY, RUN_DIAGNOSTIC, SEARCH_KB, SCHEDULE_VISIT),\n    \"logistics\": (ORDER_LOOKUP, TRACK_SHIPMENT, CREATE_REPLACEMENT),\n    \"handoff\": (CREATE_HANDOFF,),\n}"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "16",
+        "label": "Tools behind identity and policy gates"
+      },
+      {
+        "value": "5",
+        "label": "Specialist agents coordinated in parallel"
+      },
+      {
+        "value": "128",
+        "label": "Automated test files"
+      }
+    ],
+    "narrative": "In one month the demo went from blueprint to a deployed, bilingual experience. Prospects see an agent resolve a multi-part request end to end, and see exactly where policy stops it, which is the conversation that matters before an agent touches their own systems."
+  }
+}

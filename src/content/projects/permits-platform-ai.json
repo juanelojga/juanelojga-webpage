@@ -1,0 +1,110 @@
+{
+  "title": "Business Permits Platform with a Conversational AI Agent and Agent-Driven Delivery",
+  "featured": false,
+  "description": "Shipped features across a Django and Next.js platform that tells small businesses which permits they need through a conversational AI agent, and built the agent-driven delivery loop and black-box QA suite the team used to ship it.",
+  "category": "AI & Full-stack",
+  "tags": [
+    "Django",
+    "Next.js",
+    "LangGraph",
+    "Playwright",
+    "Stripe"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/permits-platform-ai/heroImage.jpg",
+  "metadata": {
+    "role": "Full-stack Product Engineer; author of the delivery orchestrator and e2e suite",
+    "duration": "3.5 Months (ongoing)",
+    "techStack": [
+      "Python",
+      "Django + DRF",
+      "LangGraph",
+      "PostgreSQL + pgvector",
+      "Celery + Redis",
+      "Next.js",
+      "Playwright",
+      "Terraform (AWS)"
+    ],
+    "target": "Small businesses navigating government permits and licensing"
+  },
+  "challenge": [
+    "Small business owners could not tell which permits and licences their activity needed: government portals are opaque, and the rules depend on the exact address and activity.",
+    "The product combined an AI agent, a rules engine, an expert marketplace and subscription billing with local e-invoicing. The team was shipping a lot, quickly, and regressions in any of those areas reached paying users.",
+    "Planning, reviewing and testing every ticket by hand had become the bottleneck, not writing the code."
+  ],
+  "solution": {
+    "narrative": [
+      "Inside the product I worked across the stack: subscription billing with monthly e-invoices, tax-retry handling and renewal and payment-failure emails; the expert marketplace and quotation flow, including eligibility, counter-offers and provider-portal parity; and the conversational agent, a LangGraph tool-calling loop that works out where the user is in the conversation and guides them from scope to results.",
+      "Around the product I built two systems of my own. A delivery orchestrator walks the project board on a timer: it moves tickets into planning, has panels of AI reviewers judge plans and review pull requests with a quorum, and merges approved work through a ledger. A black-box Playwright suite, plus an LLM-driven bot that plays user stories each cycle, checks only what the browser shows."
+    ],
+    "features": [
+      {
+        "title": "Conversational permits agent",
+        "description": "A LangGraph agent with zoning, activity-matching and procedure tools that tracks conversation phase and moves users from their address and activity to the permits they need."
+      },
+      {
+        "title": "Billing and e-invoicing",
+        "description": "Subscriptions with monthly electronic invoices, tax retry handling and lifecycle emails for renewals and failed payments."
+      },
+      {
+        "title": "Agent-driven delivery loop",
+        "description": "An orchestrator whose gates are pure, testable functions: AI panels judge plans and review pull requests by quorum before anything merges."
+      },
+      {
+        "title": "Black-box regression suite",
+        "description": "Hundreds of Playwright specs organised by delivery cycle and ticket, plus an LLM bot that exercises user stories end to end."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "The platform is a Django REST API with PostgreSQL and pgvector, Celery workers on Redis, a Next.js frontend and AWS infrastructure in Terraform. The orchestrator is a separate Python service built on LangGraph and MCP with its own evaluation cases; the e2e suite is a separate TypeScript repository so a failing spec always points at a defect in the product, never at the tests.",
+    "techPills": [
+      {
+        "label": "Django + DRF",
+        "color": "#092e20"
+      },
+      {
+        "label": "LangGraph",
+        "color": "#1c3c3c"
+      },
+      {
+        "label": "PostgreSQL + pgvector",
+        "color": "#336791"
+      },
+      {
+        "label": "Celery + Redis",
+        "color": "#DC382D"
+      },
+      {
+        "label": "Next.js",
+        "color": "#000000"
+      },
+      {
+        "label": "Playwright",
+        "color": "#2ead33"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "def compute_phase(flow_state):\n    if not flow_state:\n        return \"no_scope\"\n    scope = flow_state.get(\"scope\") or {}\n    queue = flow_state.get(\"activity_queue\") or []\n    if not scope.get(\"state_code\") or not scope.get(\"borough\"):\n        return \"no_scope\"\n    if not queue:\n        return \"no_activities\"\n    by = lambda status: [e for e in queue if e.get(\"status\") == status]\n    if by(\"in_progress\"):\n        return \"gathering_data\"\n    pending, done = by(\"pending\"), by(\"completed\")\n    if done and pending:\n        return \"presenting_results\"\n    if pending:\n        return \"match_pending\"\n    if done:\n        return \"pivot_opportunity\"\n    return \"scope_reset_pending\" if by(\"dropped\") else \"match_pending\""
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "378",
+        "label": "Changes shipped to the product in 3.5 months"
+      },
+      {
+        "value": "365",
+        "label": "Black-box Playwright specs in the QA suite"
+      },
+      {
+        "value": "81",
+        "label": "Evaluation cases for the delivery orchestrator"
+      }
+    ],
+    "narrative": "Product work shipped alongside the systems that check it: every cycle's tickets are planned, reviewed and regression-tested with AI in the loop, and the black-box suite catches defects in what users actually see before they reach paying customers."
+  }
+}

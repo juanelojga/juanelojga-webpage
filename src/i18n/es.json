@@ -148,6 +148,114 @@
             { "value": "60%", "label": "menos peso en las respuestas de la API" },
             { "value": "100%", "label": "tipado seguro en todo el stack" }
           ]
+        },
+        {
+          "slug": "permits-platform-ai",
+          "name": "Plataforma de permisos",
+          "tag": "IA y Full-stack · GovTech",
+          "title": "Pequeños negocios encuentran los permisos que necesitan conversando con un agente",
+          "body": "Trabajo de producto en facturación, un marketplace de expertos y el agente de IA, además del ciclo de revisión con agentes y la suite de QA de caja negra con la que el equipo entrega.",
+          "metrics": [
+            { "value": "378", "label": "cambios entregados" },
+            { "value": "365", "label": "pruebas e2e de caja negra" },
+            { "value": "81", "label": "casos de evaluación del orquestador" }
+          ]
+        },
+        {
+          "slug": "whatsapp-support-agent",
+          "name": "Agente de soporte en WhatsApp",
+          "tag": "IA y Backend · Telecomunicaciones",
+          "title": "Preguntas por WhatsApp respondidas desde la documentación, con tickets solo ante un sí claro",
+          "body": "Un agente en LangGraph que entiende notas de voz y capturas, responde desde la documentación de la empresa y crea exactamente un ticket completo por solicitud.",
+          "metrics": [
+            { "value": "9", "label": "nodos del grafo del agente" },
+            { "value": "3", "label": "tipos de mensaje que entiende" },
+            { "value": "81", "label": "archivos de pruebas automatizadas" }
+          ]
+        },
+        {
+          "slug": "multi-agent-service-demo",
+          "name": "Demo multiagente de servicio",
+          "tag": "IA y Producto · Atención al cliente",
+          "title": "Una demo pública donde los agentes ejecutan acciones reales y las políticas los frenan a la vista",
+          "body": "Un coordinador reparte una solicitud compleja entre cinco agentes especialistas cuyas herramientas pasan por controles de identidad, políticas y confirmación.",
+          "metrics": [
+            { "value": "16", "label": "herramientas con controles" },
+            { "value": "5", "label": "agentes especialistas" },
+            { "value": "128", "label": "archivos de pruebas automatizadas" }
+          ]
+        },
+        {
+          "slug": "pbx-deployment-wizard",
+          "name": "Asistente de despliegue PBX",
+          "tag": "Full-stack e IA · Telecomunicaciones",
+          "title": "El alta de clientes PBX pasó de hojas de cálculo a un asistente que exporta archivos listos para importar",
+          "body": "Los clientes configuran extensiones, equipos y enrutamiento de llamadas; el sistema genera los archivos de aprovisionamiento y un asistente de IA propone cambios revisables.",
+          "metrics": [
+            { "value": "4", "label": "formatos de exportación" },
+            { "value": "387", "label": "archivos de pruebas automatizadas" },
+            { "value": "2", "label": "idiomas" }
+          ]
+        },
+        {
+          "slug": "nonprofit-site-migration",
+          "name": "Migración de sitio sin fines de lucro",
+          "tag": "Full-stack · Sin fines de lucro",
+          "title": "Un sitio grande de WordPress migrado a Astro sin perder una URL posicionada ni un lead",
+          "body": "Sitio estático en Astro con redirecciones verificadas, un CMS headless con aprobaciones y entrega de leads exactamente una vez al CRM de franquicias.",
+          "metrics": [
+            { "value": "2,012", "label": "redirecciones verificadas" },
+            { "value": "578", "label": "artículos migrados" },
+            { "value": "16", "label": "controles por pull request" }
+          ]
+        },
+        {
+          "slug": "executive-command-center",
+          "name": "Centro de mando ejecutivo",
+          "tag": "Backend e IA · Productividad",
+          "title": "Notificaciones migradas sin un cambio de golpe, y el producto abierto a clientes de IA",
+          "body": "Enrutamiento de notificaciones con flags para resúmenes, informes y push, más autorregistro OAuth y herramientas MCP auditadas para asistentes externos.",
+          "metrics": [
+            { "value": "3", "label": "niveles de despliegue" },
+            { "value": "10", "label": "flujos de notificación" },
+            { "value": "RFC 7591", "label": "registro de clientes de IA" }
+          ]
+        },
+        {
+          "slug": "medical-supply-operations",
+          "name": "Operaciones de insumos médicos",
+          "tag": "Backend · Salud",
+          "title": "Recepción de documentos que falla de forma visible en lugar de frenar pedidos en silencio",
+          "body": "Heartbeats y un recolector de trabajos atascados para el pipeline de IA, además de creación de pedidos, control de acceso por roles y códigos de diagnóstico aprobados.",
+          "metrics": [
+            { "value": "6", "label": "etapas del pipeline" },
+            { "value": "4 min", "label": "para detectar un trabajo atascado" },
+            { "value": "3", "label": "apps en el monorepo" }
+          ]
+        },
+        {
+          "slug": "custom-lms-platform",
+          "name": "LMS para academia corporativa",
+          "tag": "Full-stack y Seguridad · Educación",
+          "title": "Un LMS de código abierto adaptado a una academia corporativa y reforzado tras las pruebas de aceptación",
+          "body": "Herramientas de alta masiva, un reporte de avance por gestor, certificados con marca y una revisión de seguridad sobre el código base.",
+          "metrics": [
+            { "value": "219", "label": "cambios entregados" },
+            { "value": "8", "label": "roles de agentes de IA en la entrega" },
+            { "value": "3", "label": "idiomas del reporte" }
+          ]
+        },
+        {
+          "slug": "local-llm-browser-assistant",
+          "name": "Asistente privado de navegador",
+          "tag": "IA y Producto · Privacidad",
+          "title": "Un asistente de IA en el navegador que nunca envía un prompt a la nube",
+          "body": "Una extensión de Chrome en el panel lateral con un modelo local, herramientas web opcionales, búsqueda local y playbooks para llenar formularios.",
+          "metrics": [
+            { "value": "Cero", "label": "prompts a modelos en la nube" },
+            { "value": "6", "label": "herramientas que el modelo puede usar" },
+            { "value": "164", "label": "archivos de pruebas automatizadas" }
+          ]
         }
       ]
     },

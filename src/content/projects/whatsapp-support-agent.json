@@ -1,0 +1,109 @@
+{
+  "title": "WhatsApp Support & Sales Agent for a Cloud Telecom Provider",
+  "featured": false,
+  "description": "Built a WhatsApp agent that answers level-1 support and sales questions from the company documentation, understands voice notes and screenshots, and opens a complete helpdesk ticket only after the customer confirms it.",
+  "category": "AI & Backend",
+  "tags": [
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "pgvector",
+    "Next.js"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/whatsapp-support-agent/heroImage.jpg",
+  "metadata": {
+    "role": "Sole Engineer (design, build and deployment)",
+    "duration": "2 Months",
+    "techStack": [
+      "Python 3.12",
+      "FastAPI",
+      "LangGraph",
+      "PostgreSQL + pgvector",
+      "Redis (ARQ)",
+      "Gemini",
+      "Next.js 16"
+    ],
+    "target": "IT and telecom service providers with support over WhatsApp"
+  },
+  "challenge": [
+    "Every support and sales question that arrived on WhatsApp needed a person to answer it, even when the answer was already in the product documentation.",
+    "Customers write the way they talk: several short messages in a row, voice notes, and screenshots of error screens. A bot that answered each fragment separately, or ignored audio and images, would make things worse.",
+    "Tickets had to reach the helpdesk complete and exactly once. A retried webhook or an ambiguous \"yes, but…\" could not be allowed to create duplicate or wrong tickets."
+  ],
+  "solution": {
+    "narrative": [
+      "I built an event-driven pipeline: the WhatsApp webhook validates, deduplicates and stores each message (including media), acknowledges immediately, and hands the work to a Redis-backed worker. The worker buffers a customer's burst of messages, takes a per-conversation lock and runs a single agent turn over the whole burst.",
+      "The agent is a LangGraph graph checkpointed in PostgreSQL, one thread per phone number. It retrieves from a pgvector knowledge base on every turn, transcribes voice notes and describes screenshots, collects the data a ticket needs, and only creates the ticket after an explicit confirmation. Sales interest is captured as a lead, and an operator dashboard lets people take over any conversation."
+    ],
+    "features": [
+      {
+        "title": "Answers grounded in the documentation",
+        "description": "Retrieval runs on every turn against PDF and Word documents ingested into pgvector, so replies come from the company's own material rather than the model's memory."
+      },
+      {
+        "title": "Voice notes and screenshots understood",
+        "description": "Audio is transcribed and images are described before the agent reasons, so customers can explain a problem however they prefer."
+      },
+      {
+        "title": "Confirmed, exactly-once ticketing",
+        "description": "The whole reply must be a clear yes before a ticket is created, and each confirmed request is claimed by hash so retries never duplicate it. Loops, errors or a request for a human fall back to an escalation ticket."
+      },
+      {
+        "title": "Operator dashboard and human handover",
+        "description": "A Next.js dashboard with role-based access shows conversations and reports, and lets an operator reply live in place of the agent."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "FastAPI receives webhooks and serves the dashboard API; an ARQ worker on Redis debounces bursts and runs the agent; LangGraph orchestrates nine nodes (retrieve, respond, summarize, confirm, ticket status, create ticket, register lead, escalate) with state persisted in PostgreSQL, which also hosts the pgvector knowledge base. Database changes ship through Alembic migrations.",
+    "techPills": [
+      {
+        "label": "Python 3.12",
+        "color": "#3776ab"
+      },
+      {
+        "label": "FastAPI",
+        "color": "#009688"
+      },
+      {
+        "label": "LangGraph",
+        "color": "#1c3c3c"
+      },
+      {
+        "label": "PostgreSQL + pgvector",
+        "color": "#336791"
+      },
+      {
+        "label": "Redis / ARQ",
+        "color": "#DC382D"
+      },
+      {
+        "label": "Next.js 16",
+        "color": "#000000"
+      }
+    ],
+    "codeSnippet": {
+      "language": "python",
+      "code": "BUFFER_PREFIX = \"conv:buf:\"\nBUFFER_TTL_SECONDS = 86_400\n\nasync def buffer_message(redis: Redis, phone: str, message_id: int) -> int:\n    \"\"\"Add an inbound message to the customer's pending turn.\n    A sorted set scored by message id: adding is idempotent, so a\n    retried job cannot duplicate text, and the score keeps order.\"\"\"\n    key = f\"{BUFFER_PREFIX}{phone}\"\n    await redis.zadd(key, {str(message_id): message_id})\n    await redis.expire(key, BUFFER_TTL_SECONDS)\n    return int(await redis.zcard(key))\n\ndef classify_confirmation(text: str) -> Literal[\"yes\", \"no\", \"unclear\"]:\n    \"\"\"The whole reply must *be* a yes or a no: a prefix match would\n    treat 'yes but the email is different' as confirmation.\"\"\"\n    normalized = normalize_text(text)\n    if AFFIRMATIVE.match(normalized):\n        return \"yes\"\n    if NEGATIVE.match(normalized):\n        return \"no\"\n    return \"unclear\""
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "9",
+        "label": "Nodes in the agent graph"
+      },
+      {
+        "value": "3",
+        "label": "Message types understood: text, voice and images"
+      },
+      {
+        "value": "81",
+        "label": "Automated test files (unit, UI and end-to-end)"
+      }
+    ],
+    "narrative": "The agent went from foundations to hardening in about two months. Customers can now get answers, send a voice note or a screenshot, and leave with a ticket number, while the team only steps in for the conversations that need a person."
+  }
+}

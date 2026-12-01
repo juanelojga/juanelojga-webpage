@@ -1,0 +1,109 @@
+{
+  "title": "Private AI Assistant in the Browser Side Panel",
+  "featured": false,
+  "description": "Built a Chrome extension that runs an AI assistant on a local model: chat, page summaries, web tools and form playbooks, with no cloud model provider and no telemetry.",
+  "category": "AI & Product",
+  "tags": [
+    "TypeScript",
+    "Svelte",
+    "Chrome Extension",
+    "Ollama",
+    "RAG"
+  ],
+  "image": "",
+  "links": {},
+  "heroImage": "/src/assets/images/local-llm-browser-assistant/heroImage.jpg",
+  "metadata": {
+    "role": "Product Owner & Sole Engineer",
+    "duration": "5 Months",
+    "techStack": [
+      "TypeScript",
+      "Svelte 5",
+      "Vite",
+      "Chrome Manifest V3",
+      "Ollama",
+      "Tailwind CSS 4",
+      "Vitest"
+    ],
+    "target": "Professionals who want AI help without sending their data to a cloud model"
+  },
+  "challenge": [
+    "Most browser AI assistants send every page and prompt to a remote model provider, which rules them out for anyone handling client or personal data.",
+    "Local models are private but limited: on their own they know nothing current and cannot read the page you are on or act on it.",
+    "Small local models also tend to invent tool calls or answers, so the assistant needed guardrails that keep it honest about what it can do."
+  ],
+  "solution": {
+    "narrative": [
+      "I built a Manifest V3 extension with a Svelte side panel, a background service worker that streams inference from a local Ollama model and dispatches tools, and a content script that reads and fills the active tab. Nothing is sent to a remote model provider and there is no telemetry.",
+      "The model calls tools by emitting a JSON line: Wikipedia lookups, URL fetching, a news feed and, only once the user adds a key, live web search. A tool the user has not enabled is never advertised to the model, so it cannot claim to have searched. A local retrieval index over the user's own profile and reusable playbooks for filling forms complete the workflow."
+    ],
+    "features": [
+      {
+        "title": "Streaming local chat",
+        "description": "Markdown-rendered, interruptible conversations against any model the user runs in Ollama, configured from inside the panel."
+      },
+      {
+        "title": "Opt-in internet tools",
+        "description": "Six tools the model can call mid-conversation, with keyless defaults and live web search enabled only when the user chooses."
+      },
+      {
+        "title": "News with on-demand summaries",
+        "description": "Headlines across several topics load without using the model; any one can be fetched and summarised locally on request."
+      },
+      {
+        "title": "Profile retrieval and form playbooks",
+        "description": "Local embeddings over the user's profile feed playbooks that capture a page and fill its form fields, for example job applications."
+      }
+    ]
+  },
+  "implementation": {
+    "description": "Svelte 5 and Tailwind CSS 4 power the side panel; Vite with the CRX plugin builds the extension. The service worker owns inference, the tool registry and storage, and talks to content scripts through the extension messaging API. An offline evaluation harness replays golden conversations against the prompts, with personal data scrubbed.",
+    "techPills": [
+      {
+        "label": "TypeScript",
+        "color": "#3178c6"
+      },
+      {
+        "label": "Svelte 5",
+        "color": "#ff3e00"
+      },
+      {
+        "label": "Manifest V3",
+        "color": "#4285f4"
+      },
+      {
+        "label": "Ollama",
+        "color": "#000000"
+      },
+      {
+        "label": "Tailwind CSS 4",
+        "color": "#06b6d4"
+      },
+      {
+        "label": "Vitest",
+        "color": "#6e9f18"
+      }
+    ],
+    "codeSnippet": {
+      "language": "typescript",
+      "code": "export async function dispatchTool(name: string, args: Record<string, string>): Promise<string> {\n  switch (name) {\n    case 'web_search':\n      return webSearch(args); // only advertised once the user adds a key\n    case 'wikipedia':\n      return wikipediaSummary(args['title'] ?? '');\n    case 'fetch_url':\n      return fetchUrl(args['url'] ?? '');\n    case 'news_feed':\n      return newsFeed(args['topic'] ?? '');\n    case 'profile_search':\n      return profileSearch(args['query'] ?? '');\n    // No arguments: the stored week is small enough to return whole,\n    // and a query would only invite the model to invent one.\n    case 'meeting_availability':\n      return meetingAvailability();\n    default:\n      return `Error: unknown tool \"${name}\"`;\n  }\n}"
+    }
+  },
+  "results": {
+    "metrics": [
+      {
+        "value": "Zero",
+        "label": "Prompts sent to a cloud model provider"
+      },
+      {
+        "value": "6",
+        "label": "Tools the model can call"
+      },
+      {
+        "value": "164",
+        "label": "Automated test files"
+      }
+    ],
+    "narrative": "The extension delivers the everyday value of a browser AI assistant (answers, summaries, research and form filling) while every prompt stays on the user's own machine. It is a working proof that useful agentic features do not have to trade away privacy."
+  }
+}

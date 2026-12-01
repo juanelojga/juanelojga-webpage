@@ -61,11 +61,20 @@ describe('translations', () => {
     }
   });
 
-  it('every featured project has a homepage card in both locales', () => {
-    const featured = projects.filter(p => p.featured).map(p => p.slug);
+  it('every project has exactly one homepage card in both locales', () => {
+    // Featured projects render as large cards, the rest in the compact grid.
+    const slugs = projects.map(p => p.slug);
     for (const json of [enJson, esJson]) {
       const cards = json.home.work.items.map(item => item.slug);
-      expect(cards.sort()).toEqual([...featured].sort());
+      expect([...cards].sort()).toEqual([...slugs].sort());
+    }
+  });
+
+  it('lists featured case studies before the rest', () => {
+    const featured = new Set(projects.filter(p => p.featured).map(p => p.slug));
+    for (const json of [enJson, esJson]) {
+      const flags = json.home.work.items.map(item => featured.has(item.slug));
+      expect(flags).toEqual([...flags].sort((a, b) => Number(b) - Number(a)));
     }
   });
 
