@@ -5,6 +5,8 @@ import Proof from '../../components/home/Proof.astro';
 import Sectors from '../../components/home/Sectors.astro';
 import Services from '../../components/home/Services.astro';
 import Process from '../../components/home/Process.astro';
+import Fit from '../../components/home/Fit.astro';
+import Security from '../../components/home/Security.astro';
 import CaseStudies from '../../components/home/CaseStudies.astro';
 import Recruiters from '../../components/home/Recruiters.astro';
 import Writing from '../../components/home/Writing.astro';
@@ -116,6 +118,8 @@ const homepageStructuredData = [
     lang={lang!}
   />
   <Process labels={home.process} />
+  <Fit labels={home.fit} />
+  <Security labels={home.security} />
   <CaseStudies labels={home.work} lang={lang!} />
   <Recruiters labels={home.hiring} lang={lang!} />
   <Writing
@@ -126,7 +130,12 @@ const homepageStructuredData = [
     posts={latestPosts}
   />
   <Faq labels={home.faq} />
-  <Contact labels={home.contact} noteLang={lang === 'en' ? 'es' : 'en'} />
+  <Contact
+    labels={home.contact}
+    noteLang={lang === 'en' ? 'es' : 'en'}
+    lang={lang!}
+    work={home.work.items}
+  />
   <CallDock
     labels={home.dock}
     portraitAlt={home.hero.portraitAlt}

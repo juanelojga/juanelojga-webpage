@@ -1,3 +1,5 @@
+import enJson from '../i18n/en.json';
+
 /**
  * Site-wide contact settings.
  *
@@ -7,7 +9,7 @@
  */
 export const BOOKING_URL = 'https://calendly.com/juanelojga/one-on-one-meeting';
 
-export const CONTACT_EMAIL = 'juanelojga@gmail.com';
+export const CONTACT_EMAIL = 'juan@juanelojga.com';
 
 /** Resume PDFs, generated from /[lang]/resume/ by `pnpm generate:resume`. */
 export function resumePdfUrl(lang: string): string {
@@ -59,4 +61,26 @@ export function ctaHref(lang: string): string {
 
 export function isExternalBooking(): boolean {
   return BOOKING_URL.startsWith('http');
+}
+
+/** Sector from a case-study tag: "AI & Backend · E-commerce" -> "E-commerce". */
+export function caseStudySector(tag: string): string {
+  return tag.split('·').pop()!.trim();
+}
+
+/**
+ * One-page case-study PDFs, generated from /[lang]/projects/<slug>/one-pager/ by
+ * `pnpm generate:case-studies`. Named by the English sector, never by the project, so the
+ * file name does not reveal the client: /documents/case-study-logistics-es.pdf.
+ */
+export function caseStudyPdfUrl(slug: string, lang: string): string {
+  const tag = enJson.home.work.items.find(item => item.slug === slug)?.tag;
+  if (!tag) throw new Error(`No case-study tag for ${slug}`);
+  const key = caseStudySector(tag)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `/documents/case-study-${key}-${lang === 'es' ? 'es' : 'en'}.pdf`;
 }

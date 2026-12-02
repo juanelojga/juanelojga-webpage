@@ -1,6 +1,14 @@
 ---
 import Arrow from '../Arrow.astro';
-import { bookingHref, isExternalBooking, mailtoHref, BOOKING_URL } from '../../config/site';
+import {
+  bookingHref,
+  caseStudyPdfUrl,
+  caseStudySector,
+  isExternalBooking,
+  mailtoHref,
+  BOOKING_URL,
+} from '../../config/site';
+import { projects } from '../../utils/projects';
 
 interface Props {
   labels: {
@@ -10,12 +18,30 @@ interface Props {
     emailCta: string;
     languageNote: string;
     emailSubject: string;
+    form: {
+      title: string;
+      body: string;
+      name: string;
+      email: string;
+      company: string;
+      message: string;
+      messagePlaceholder: string;
+      submit: string;
+      privacy: string;
+      pdfLabel: string;
+    };
   };
   /** Language of the note that invites the other-language speaker. */
   noteLang: string;
+  lang: string;
+  /** Case-study framing (home.work.items), for the one-pager PDF links. */
+  work: { slug: string; tag: string }[];
 }
 
-const { labels, noteLang } = Astro.props;
+const { labels, noteLang, lang, work } = Astro.props;
+const form = labels.form;
+// One-page PDFs exist for the featured case studies (`pnpm generate:case-studies`).
+const pdfs = work.filter(item => projects.find(p => p.slug === item.slug)?.featured);
 const external = isExternalBooking();
 
 // Faint lines converging on the panel from both sides.
@@ -75,7 +101,123 @@ const rays = [-120, 0, 120, 280, 440, 560, 680];
         <p data-reveal="fade" lang={noteLang} class="font-mono text-xs text-text-secondary">
           {labels.languageNote}
         </p>
+
+        <div data-reveal class="mt-6 w-full border-t border-border pt-9 text-left">
+          <h3 id="contact-form-title" class="text-xl font-semibold tracking-[-0.02em]">
+            {form.title}
+          </h3>
+          <p class="mt-1.5 text-[0.9375rem] text-text-secondary">{form.body}</p>
+
+          <!-- Netlify Forms: detected at deploy from this prerendered HTML. data-astro-reload
+               keeps ClientRouter from intercepting the POST. -->
+          <form
+            name="contact"
+            method="POST"
+            action={`/${lang}/thanks/`}
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            data-astro-reload
+            aria-labelledby="contact-form-title"
+            class="mt-6 grid gap-4 sm:grid-cols-2"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="lang" value={lang} />
+            <p class="hidden" aria-hidden="true">
+              <label>
+                Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" />
+              </label>
+            </p>
+            <label class="field">
+              <span>{form.name}</span>
+              <input name="name" type="text" required autocomplete="name" maxlength="120" />
+            </label>
+            <label class="field">
+              <span>{form.email}</span>
+              <input name="email" type="email" required autocomplete="email" maxlength="200" />
+            </label>
+            <label class="field sm:col-span-2">
+              <span>{form.company}</span>
+              <input name="company" type="text" autocomplete="organization" maxlength="160" />
+            </label>
+            <label class="field sm:col-span-2">
+              <span>{form.message}</span>
+              <textarea
+                name="message"
+                required
+                rows="5"
+                maxlength="5000"
+                placeholder={form.messagePlaceholder}
+              ></textarea>
+            </label>
+            <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+              <p class="text-xs text-text-muted">{form.privacy}</p>
+              <button type="submit" data-cta="contact-form" class="btn btn-md btn-ghost">
+                {form.submit}
+                <Arrow size={16} />
+              </button>
+            </div>
+          </form>
+
+          {pdfs.length > 0 && (
+            <div class="mt-8 flex flex-col gap-3 border-t border-border pt-6">
+              <p class="text-sm text-text-secondary">{form.pdfLabel}</p>
+              <ul class="flex flex-wrap gap-2">
+                {pdfs.map(item => (
+                  <li>
+                    <a
+                      href={caseStudyPdfUrl(item.slug, lang)}
+                      download
+                      data-cta="contact-pdf"
+                      class="chip inline-flex min-h-11 items-center gap-2 hover:border-accent hover:text-accent"
+                    >
+                      {caseStudySector(item.tag)} · PDF
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+
+  .field input,
+  .field textarea {
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0.875rem;
+    background: var(--color-surface-secondary);
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    color: var(--color-text-primary);
+    transition: border-color 0.2s ease;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-color: var(--color-accent);
+  }
+</style>

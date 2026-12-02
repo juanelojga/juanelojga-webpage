@@ -120,6 +120,66 @@
         }
       ]
     },
+    "fit": {
+      "eyebrow": "/ para quién es",
+      "title": "Cuándo encajamos, y cuándo no",
+      "body": "La llamada es gratis, pero tu tiempo no. Así puedes saberlo antes de agendar.",
+      "goodLabel": "Encajamos",
+      "good": [
+        "Tienes un problema de negocio real y quieres una sola persona responsable desde el alcance hasta producción.",
+        "Quieres IA funcionando dentro de un proceso real (soporte, operaciones, ventas), no una demo.",
+        "Eres una startup o una empresa pequeña o mediana sin equipo de IA propio, o un equipo que necesita a alguien senior para un proyecto definido.",
+        "Trabajas en inglés o español, en Estados Unidos o Latinoamérica."
+      ],
+      "badLabel": "No encajamos",
+      "bad": [
+        "Buscas la tarifa por hora más baja o un equipo grande de más de 10 ingenieros.",
+        "El trabajo es solo diseño visual, branding o marketing.",
+        "Quieres una demo de chatbot sin un usuario ni un problema claro detrás.",
+        "No hay nadie de tu lado que pueda tomar decisiones y dar feedback cada semana."
+      ],
+      "modelsLabel": "Cómo se organizan los proyectos",
+      "models": [
+        {
+          "name": "Piloto",
+          "body": "Una primera fase pequeña de alcance fijo, con un precio fijo acordado antes de empezar. Recibes software funcionando y un plan claro para lo que sigue.",
+          "note": "Donde empieza casi todo"
+        },
+        {
+          "name": "Hitos",
+          "body": "El proyecto completo dividido en fases de precio fijo, cada una entregada, desplegada y revisada antes de empezar la siguiente.",
+          "note": "Para productos definidos"
+        },
+        {
+          "name": "Retainer",
+          "body": "Un acuerdo mensual para seguir construyendo, mejorar y dar soporte cuando el producto ya está en producción.",
+          "note": "Para trabajo continuo"
+        }
+      ]
+    },
+    "security": {
+      "eyebrow": "/ seguridad y datos",
+      "title": "Hecho para equipos que manejan datos sensibles",
+      "body": "He entregado proyectos para equipos de salud y GovTech, así que el manejo de datos se acuerda antes de dar cualquier acceso, no después.",
+      "items": [
+        {
+          "title": "NDA si lo necesitas",
+          "body": "Firmo tu NDA antes de ver tus datos, tu código o tus planes."
+        },
+        {
+          "title": "Tu infraestructura, tu propiedad",
+          "body": "El trabajo corre en tus cuentas de nube y tus repositorios. El código y los datos son tuyos, y mi acceso se elimina en la entrega."
+        },
+        {
+          "title": "Mínimo privilegio, sin copias",
+          "body": "Credenciales limitadas, secretos en un vault o en la configuración del entorno, y nada de datos de producción o personales en mis equipos. Desarrollo con datos anonimizados."
+        },
+        {
+          "title": "IA que respeta tus datos",
+          "body": "Entregas con criterios HIPAA, y proveedores de LLM configurados sin entrenamiento ni retención de datos, o modelos propios, cuando los datos lo requieren."
+        }
+      ]
+    },
     "work": {
       "eyebrow": "/ casos de estudio",
       "title": "Problemas que me trajeron los clientes, y lo que se entregó",
@@ -313,7 +373,11 @@
         },
         {
           "q": "¿Cómo funcionan los proyectos y los precios?",
-          "a": "La mayoría de proyectos empieza con una primera fase de alcance fijo, para que conozcas el costo antes de empezar. Después trabajo por hitos a precio fijo o con un retainer mensual, según el proyecto. La llamada de 30 minutos es gratis y termina con una recomendación clara."
+          "a": "La mayoría de proyectos empieza con un piloto: una primera fase pequeña de alcance fijo, con un precio fijo acordado antes de empezar. Después trabajo por hitos a precio fijo o con un retainer mensual, según el proyecto. La llamada de 30 minutos es gratis y termina con una recomendación clara y un estimado por escrito."
+        },
+        {
+          "q": "¿Cómo manejas datos sensibles, por ejemplo en salud o gobierno?",
+          "a": "Firmo un NDA si lo necesitas antes de ver nada. El trabajo corre en tus propias cuentas de nube y repositorios, el código y los datos son tuyos, y mi acceso se elimina en la entrega. Uso credenciales limitadas, mantengo los secretos fuera del código, nunca copio datos de producción o personales a mis equipos y desarrollo con datos anonimizados. Para funciones de IA configuro los proveedores de LLM sin entrenamiento ni retención de datos, o uso modelos propios, y he entregado trabajo con criterios HIPAA."
         },
         {
           "q": "¿Estás abierto a posiciones de tiempo completo o por contrato?",
@@ -336,9 +400,30 @@
       "primaryCta": "Agenda una llamada de 30 min",
       "emailCta": "Prefiero escribirte",
       "languageNote": "Prefer English? The call can be in English.",
-      "emailSubject": "Consulta de proyecto"
+      "emailSubject": "Consulta de proyecto",
+      "form": {
+        "title": "¿Aún no quieres una llamada? Escríbeme.",
+        "body": "Cuéntame sobre el proyecto y te respondo en un día hábil.",
+        "name": "Nombre",
+        "email": "Correo de trabajo",
+        "company": "Empresa (opcional)",
+        "message": "¿Qué necesitas construir?",
+        "messagePlaceholder": "El problema, para quién es y si hay una fecha límite.",
+        "submit": "Enviar mensaje",
+        "privacy": "Solo uso tus datos para responderte.",
+        "pdfLabel": "O llévate un caso de estudio en una página:"
+      }
     },
-    "dock": { "label": "Contactar a Juan", "email": "Escríbeme", "book": "Agenda una llamada" }
+    "dock": { "label": "Contactar a Juan", "email": "Escríbeme", "book": "Agenda una llamada" },
+    "thanks": {
+      "seoTitle": "Mensaje enviado | Juan Almeida",
+      "eyebrow": "/ mensaje enviado",
+      "title": "Gracias. Tu mensaje va en camino.",
+      "body": "Leo cada mensaje personalmente y respondo en un día hábil. Si es urgente, agenda una llamada y hablamos esta semana.",
+      "bookCall": "Agenda una llamada de 30 min",
+      "back": "Volver al inicio",
+      "pdfLabel": "Mientras tanto, casos de estudio en una página (PDF):"
+    }
   },
   "caseStudy": {
     "breadcrumb": { "home": "Inicio", "projects": "Casos de estudio" },
@@ -369,7 +454,16 @@
       "getInTouch": "Agenda una llamada de 30 min",
       "backToPortfolio": "Volver al inicio"
     },
-    "next": { "label": "Siguiente caso de estudio", "cta": "Leer" }
+    "next": { "label": "Siguiente caso de estudio", "cta": "Leer" },
+    "onePager": {
+      "download": "Resumen en 1 página (PDF)",
+      "downloadFull": "Descarga el resumen en una página (PDF)",
+      "challenge": "El problema",
+      "built": "Qué se entregó",
+      "results": "Resultados",
+      "contact": "¿Tienes un proyecto parecido? Agenda una llamada de 30 minutos",
+      "readOnline": "Más casos de estudio"
+    }
   },
   "projects": {
     "eyebrow": "/ casos de estudio",

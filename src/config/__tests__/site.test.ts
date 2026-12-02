@@ -40,4 +40,20 @@ describe('site contact config', () => {
     expect(SOCIAL.github).toMatch(/^https:\/\/github\.com\//);
     expect(CORE_STACK.length).toBeGreaterThan(0);
   });
+
+  it('points case-study one-pagers at per-language PDFs', async () => {
+    const { caseStudyPdfUrl, CONTACT_EMAIL } = await import('../site');
+    expect(caseStudyPdfUrl('narbox-logistics-system', 'en')).toBe(
+      '/documents/case-study-logistics-en.pdf'
+    );
+    expect(caseStudyPdfUrl('narbox-logistics-system', 'es')).toBe(
+      '/documents/case-study-logistics-es.pdf'
+    );
+    // Names come from the sector, so two featured studies must not share one.
+    const { projects } = await import('../../utils/projects');
+    const urls = projects.filter(p => p.featured).map(p => caseStudyPdfUrl(p.slug, 'en'));
+    expect(new Set(urls).size).toBe(urls.length);
+    for (const url of urls) expect(url).not.toMatch(/narbox|aiecommerce|pbxai/);
+    expect(CONTACT_EMAIL).toBe('juan@juanelojga.com');
+  });
 });

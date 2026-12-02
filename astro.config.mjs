@@ -46,7 +46,11 @@ export default defineConfig({
   }),
   integrations: [
     sitemap({
-      filter: page => !page.includes('/keystatic') && !page.endsWith('.json'),
+      filter: page =>
+        !page.includes('/keystatic') &&
+        !page.endsWith('.json') &&
+        !page.endsWith('/thanks/') &&
+        !page.endsWith('/one-pager/'),
       // Lists each URL's other-language version as an xhtml:link alternate.
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
       serialize(item) {
