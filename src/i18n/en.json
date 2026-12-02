@@ -104,6 +104,66 @@
         }
       ]
     },
+    "fit": {
+      "eyebrow": "/ who it is for",
+      "title": "A good fit, and when it is not",
+      "body": "A short call is free, but your time is not. Here is how to tell before you book.",
+      "goodLabel": "Good fit",
+      "good": [
+        "You have a real business problem and want one accountable person from scope to production.",
+        "You want AI working inside a real workflow (support, operations, sales), not a demo.",
+        "You are a startup or small-to-mid company without an in-house AI team, or a team that needs a senior builder for a defined project.",
+        "You work in English or Spanish, in the US or Latin America."
+      ],
+      "badLabel": "Not a fit",
+      "bad": [
+        "You need the lowest hourly rate or a large team of 10+ engineers.",
+        "The work is only visual design, branding or marketing.",
+        "You want a chatbot demo with no clear user or problem behind it.",
+        "There is no one on your side who can make decisions and give feedback each week."
+      ],
+      "modelsLabel": "How engagements are shaped",
+      "models": [
+        {
+          "name": "Pilot",
+          "body": "A small, fixed-scope first phase with a fixed price agreed before work starts. You get working software and a clear plan for what comes next.",
+          "note": "Where most projects start"
+        },
+        {
+          "name": "Milestones",
+          "body": "The full build split into fixed-price phases, each one delivered, deployed and reviewed before the next begins.",
+          "note": "For defined products"
+        },
+        {
+          "name": "Retainer",
+          "body": "A monthly arrangement for ongoing building, improvements and support once the product is live.",
+          "note": "For continuous work"
+        }
+      ]
+    },
+    "security": {
+      "eyebrow": "/ security & data",
+      "title": "Built for teams that handle sensitive data",
+      "body": "I have shipped for healthcare and GovTech teams, so data handling is agreed before any access is granted, not after.",
+      "items": [
+        {
+          "title": "NDA on request",
+          "body": "I sign your NDA before seeing your data, code or plans."
+        },
+        {
+          "title": "Your infrastructure, your ownership",
+          "body": "Work runs in your cloud accounts and repositories. You own the code and the data, and my access is removed at handover."
+        },
+        {
+          "title": "Least privilege, no copies",
+          "body": "Scoped credentials, secrets kept in a vault or environment config, and no production or personal data on my machines. I use anonymized data for development."
+        },
+        {
+          "title": "AI that respects your data",
+          "body": "HIPAA-aware delivery, and LLM providers set to no-training and zero-retention, or self-hosted models, when the data calls for it."
+        }
+      ]
+    },
     "work": {
       "eyebrow": "/ case studies",
       "title": "Problems clients brought me, and what shipped",
@@ -297,7 +357,11 @@
         },
         {
           "q": "How do engagements and pricing work?",
-          "a": "Most projects start with a fixed-scope first phase so you know the cost before work begins. After that I work on fixed-price milestones or a monthly retainer, depending on the project. The 30-minute call is free and ends with a clear recommendation."
+          "a": "Most projects start with a pilot: a small, fixed-scope first phase with a fixed price agreed before work begins. After that I work on fixed-price milestones or a monthly retainer, depending on the project. The 30-minute call is free and ends with a clear recommendation and a written estimate."
+        },
+        {
+          "q": "How do you handle sensitive data, for example in healthcare or government?",
+          "a": "I sign an NDA on request before seeing anything. Work runs in your own cloud accounts and repositories, you own the code and data, and my access is removed at handover. I use scoped credentials, keep secrets out of code, never copy production or personal data to my machines, and develop with anonymized data. For AI features I configure LLM providers with no-training and zero-retention settings, or use self-hosted models, and I have delivered HIPAA-aware work."
         },
         {
           "q": "Are you open to full-time or contract roles?",
@@ -316,9 +380,30 @@
       "primaryCta": "Book a 30-min call",
       "emailCta": "Email me instead",
       "languageNote": "¿Prefieres español? La llamada puede ser en español.",
-      "emailSubject": "Project inquiry"
+      "emailSubject": "Project inquiry",
+      "form": {
+        "title": "Not ready for a call? Send a message.",
+        "body": "Tell me about the project and I will reply within one business day.",
+        "name": "Name",
+        "email": "Work email",
+        "company": "Company (optional)",
+        "message": "What do you need built?",
+        "messagePlaceholder": "The problem, who it is for, and any deadline.",
+        "submit": "Send message",
+        "privacy": "I only use your details to reply to you.",
+        "pdfLabel": "Or take a one-page case study with you:"
+      }
     },
-    "dock": { "label": "Contact Juan", "email": "Email me", "book": "Book a call" }
+    "dock": { "label": "Contact Juan", "email": "Email me", "book": "Book a call" },
+    "thanks": {
+      "seoTitle": "Message sent | Juan Almeida",
+      "eyebrow": "/ message sent",
+      "title": "Thanks. Your message is on its way.",
+      "body": "I read every message myself and reply within one business day. If it is urgent, book a call and we can talk this week.",
+      "bookCall": "Book a 30-min call",
+      "back": "Back to home",
+      "pdfLabel": "While you wait, one-page case studies (PDF):"
+    }
   },
   "caseStudy": {
     "breadcrumb": { "home": "Home", "projects": "Case studies" },
@@ -349,7 +434,16 @@
       "getInTouch": "Book a 30-min call",
       "backToPortfolio": "Back to home"
     },
-    "next": { "label": "Next case study", "cta": "Read" }
+    "next": { "label": "Next case study", "cta": "Read" },
+    "onePager": {
+      "download": "One-pager (PDF)",
+      "downloadFull": "Download the one-page summary (PDF)",
+      "challenge": "The problem",
+      "built": "What shipped",
+      "results": "Results",
+      "contact": "Have a similar project? Book a 30-minute call",
+      "readOnline": "More case studies"
+    }
   },
   "projects": {
     "eyebrow": "/ case studies",

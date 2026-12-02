@@ -7,7 +7,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import Arrow from '../../../components/Arrow.astro';
 import CodeBlock from '../../../components/CodeBlock.astro';
-import { ctaHref, isExternalBooking } from '../../../config/site';
+import { caseStudyPdfUrl, ctaHref, isExternalBooking } from '../../../config/site';
 import { projects, resolveProjectImage as resolveImage } from '../../../utils/projects';
 
 interface WorkItem {
@@ -145,6 +145,29 @@ const metadata = [
         <a href="#results" class="btn btn-ghost">
           {cs.hero.skipToResults}
         </a>
+        {project.featured && (
+          <a
+            href={caseStudyPdfUrl(project.slug, lang!)}
+            download
+            data-cta="case-study-pdf"
+            class="btn btn-ghost"
+          >
+            {cs.onePager.download}
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />
+            </svg>
+          </a>
+        )}
       </div>
     </PageHeader>
 

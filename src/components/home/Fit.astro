@@ -1,0 +1,115 @@
+---
+/**
+ * Who the work is for: a good-fit / not-a-fit split so leads can qualify themselves before
+ * booking, then the three engagement shapes (no prices on purpose; they are set per project).
+ */
+import FrameHeading from '../FrameHeading.astro';
+
+interface Props {
+  labels: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    goodLabel: string;
+    good: string[];
+    badLabel: string;
+    bad: string[];
+    modelsLabel: string;
+    models: { name: string; body: string; note: string }[];
+  };
+}
+
+const { labels } = Astro.props;
+const lists = [
+  { id: 'fit-good', label: labels.goodLabel, items: labels.good, good: true },
+  { id: 'fit-bad', label: labels.badLabel, items: labels.bad, good: false },
+];
+---
+
+<section id="fit" class="frame-row" aria-labelledby="fit-title">
+  <div class="frame">
+    <FrameHeading eyebrow={labels.eyebrow} title={labels.title} id="fit-title">
+      <p class="max-w-sm text-text-secondary">{labels.body}</p>
+    </FrameHeading>
+
+    <div data-reveal-stagger="100" class="grid gap-px bg-border md:grid-cols-2">
+      {lists.map(list => (
+        <div data-reveal class="flex flex-col gap-5 bg-surface-primary px-4 py-9 md:px-8 md:py-10">
+          <h3
+            id={list.id}
+            class:list={[
+              'flex items-center gap-2.5 font-mono text-[13px] uppercase',
+              list.good ? 'text-accent' : 'text-text-secondary',
+            ]}
+          >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              {list.good ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}
+            </svg>
+            {list.label}
+          </h3>
+          <ul aria-labelledby={list.id} class="flex flex-col gap-3.5">
+            {list.items.map(item => (
+              <li class="fit-item relative pl-6 text-[0.9375rem] leading-relaxed text-text-body">
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    'absolute left-0 top-[0.7em] h-px w-3',
+                    list.good ? 'bg-accent' : 'bg-border-bright',
+                  ]}
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="border-t border-border px-4 pb-10 pt-9 md:px-8 md:pb-12">
+      <h3 data-reveal class="eyebrow mb-5">
+        {labels.modelsLabel}
+      </h3>
+      <ol data-reveal-stagger="100" class="grid gap-3 md:grid-cols-3">
+        {labels.models.map((model, i) => (
+          <li
+            data-reveal
+            class:list={[
+              'flex flex-col gap-2.5 rounded-3xl border p-6 md:p-7',
+              i === 0
+                ? 'border-accent bg-accent text-on-accent'
+                : 'border-border bg-surface-secondary',
+            ]}
+          >
+            <span
+              class:list={[
+                'font-mono text-xs uppercase',
+                i === 0 ? 'text-on-accent' : 'text-text-muted',
+              ]}
+            >
+              {String(i + 1).padStart(2, '0')} · {model.note}
+            </span>
+            <span class="text-2xl font-semibold tracking-[-0.03em]">{model.name}</span>
+            <p
+              class:list={[
+                'text-[0.9375rem] leading-relaxed',
+                i === 0 ? 'text-on-accent' : 'text-text-secondary',
+              ]}
+            >
+              {model.body}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

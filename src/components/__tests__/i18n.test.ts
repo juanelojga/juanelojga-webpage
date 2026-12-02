@@ -47,12 +47,15 @@ describe('translations', () => {
         'contact',
         'dock',
         'faq',
+        'fit',
         'hero',
         'hiring',
         'process',
         'proof',
         'sectors',
+        'security',
         'services',
+        'thanks',
         'work',
         'writing',
       ].sort()
@@ -61,6 +64,8 @@ describe('translations', () => {
     expect(json.home.process.steps).toHaveLength(4);
     expect(json.home.proof.items).toHaveLength(4);
     expect(json.home.sectors.items).toHaveLength(6);
+    expect(json.home.fit.models).toHaveLength(3);
+    expect(json.home.security.items).toHaveLength(4);
   });
 
   it.each([

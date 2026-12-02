@@ -1,0 +1,51 @@
+---
+/** Security and data handling, for clients in regulated sectors (healthcare, GovTech). */
+interface Props {
+  labels: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    items: { title: string; body: string }[];
+  };
+}
+
+const { labels } = Astro.props;
+---
+
+<section id="security" class="frame-row bg-surface-band" aria-labelledby="security-title">
+  <div class="frame grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+    <div
+      data-reveal
+      class="flex flex-col gap-3 border-b border-border px-4 pb-7 pt-12 md:px-8 lg:border-b-0 lg:border-r lg:pb-12"
+    >
+      <span class="eyebrow">{labels.eyebrow}</span>
+      <h2 id="security-title" class="text-balance text-subsection">
+        {labels.title}
+      </h2>
+      <p class="text-[0.9375rem] leading-relaxed text-text-secondary">{labels.body}</p>
+    </div>
+    <ul data-reveal-stagger="80" class="grid gap-px bg-border sm:grid-cols-2">
+      {labels.items.map(item => (
+        <li data-reveal class="flex flex-col gap-2 bg-surface-band px-4 py-7 md:px-8 md:py-9">
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="mb-2 text-accent"
+          >
+            <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6z" />
+            <path d="M8.75 12l2.25 2.25L15.5 9.75" />
+          </svg>
+          <h3 class="text-lg font-semibold tracking-[-0.02em]">{item.title}</h3>
+          <p class="text-[0.9375rem] leading-relaxed text-text-secondary">{item.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

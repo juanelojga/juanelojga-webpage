@@ -1,0 +1,62 @@
+---
+/** Where the homepage contact form lands after Netlify Forms accepts a submission. */
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Arrow from '../../components/Arrow.astro';
+import { caseStudyPdfUrl, caseStudySector, ctaHref, isExternalBooking } from '../../config/site';
+import { projects } from '../../utils/projects';
+
+export async function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params;
+const otherLang = lang === 'en' ? 'es' : 'en';
+const t = await import(`../../i18n/${lang}.json`).then(m => m.default);
+const labels = t.home.thanks;
+const work: { slug: string; tag: string }[] = t.home.work.items;
+const pdfs = work.filter(item => projects.find(p => p.slug === item.slug)?.featured);
+const external = isExternalBooking();
+---
+
+<Layout
+  title={labels.seoTitle}
+  description={labels.body}
+  alternatePath={`/${otherLang}/thanks/`}
+  noindex
+>
+  <PageHeader eyebrow={labels.eyebrow} title={labels.title} lead={labels.body}>
+    <div class="flex flex-wrap gap-3 pt-1">
+      <a
+        href={ctaHref(lang!)}
+        data-cta="thanks-book"
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        class="btn btn-accent"
+      >
+        {labels.bookCall}
+        <Arrow />
+      </a>
+      <a href={`/${lang}/`} class="btn btn-ghost">
+        {labels.back}
+      </a>
+    </div>
+    <div class="flex flex-col gap-3 pt-6">
+      <p class="text-sm text-text-secondary">{labels.pdfLabel}</p>
+      <ul class="flex flex-wrap gap-2">
+        {pdfs.map(item => (
+          <li>
+            <a
+              href={caseStudyPdfUrl(item.slug, lang!)}
+              download
+              data-cta="thanks-pdf"
+              class="chip inline-flex min-h-11 items-center hover:border-accent hover:text-accent"
+            >
+              {caseStudySector(item.tag)} · PDF
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </PageHeader>
+</Layout>

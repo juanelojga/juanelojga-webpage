@@ -21,7 +21,8 @@
     "e2e:headed": "playwright test --headed",
     "e2e:debug": "playwright test --debug",
     "generate:blog": "tsx scripts/generate-blog-post.ts",
-    "generate:resume": "tsx scripts/generate-resume-pdf.ts"
+    "generate:resume": "tsx scripts/generate-resume-pdf.ts",
+    "generate:case-studies": "tsx scripts/generate-case-study-pdf.ts"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

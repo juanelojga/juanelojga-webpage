@@ -1,0 +1,322 @@
+---
+/**
+ * One-page, print-first summary of a featured case study. `pnpm generate:case-studies`
+ * prints it to public/documents/case-study-<slug>-<lang>.pdf; the page itself is noindex
+ * and kept out of the sitemap. Standalone (no site chrome) so it fits on one A4 sheet.
+ */
+import { Image } from 'astro:assets';
+import '../../../../css/global.css';
+import { BOOKING_URL, CONTACT_EMAIL } from '../../../../config/site';
+import { projects, resolveProjectImage } from '../../../../utils/projects';
+import { SITE_ORIGIN } from '../../../../utils/seo';
+
+interface WorkItem {
+  slug: string;
+  name: string;
+  tag: string;
+  title: string;
+  body: string;
+  metrics: { value: string; label: string }[];
+}
+
+export async function getStaticPaths() {
+  return ['en', 'es'].flatMap(lang =>
+    projects
+      .filter(p => p.featured)
+      .map(project => ({ params: { lang, slug: project.slug }, props: { project } }))
+  );
+}
+
+const { lang, slug } = Astro.params;
+const { project } = Astro.props;
+const t = await import(`../../../../i18n/${lang}.json`).then(m => m.default);
+const cs = t.caseStudy;
+const op = cs.onePager;
+const framing = (t.home.work.items as WorkItem[]).find(item => item.slug === slug);
+
+const headline = framing?.title ?? project.title;
+const summary = framing?.body ?? project.description;
+const tag = framing?.tag ?? project.category;
+const metrics = framing?.metrics ?? project.results.metrics;
+const image = resolveProjectImage(project.heroImage);
+// The PDF never names the client: link to the case-study index, and replace the project's
+// name in the (English) body copy with a neutral phrase.
+const moreUrl = `${SITE_ORIGIN}/${lang}/projects/`;
+const names = [framing?.name, project.title.split(' - ')[0]].filter((n): n is string => !!n);
+const scrub = (text: string) =>
+  names.reduce((out, name) => out.replaceAll(name, 'the client'), text);
+const bookUrl = BOOKING_URL || `${SITE_ORIGIN}/${lang}/#contact`;
+const plain = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>{`${headline} · ${op.download} | Juan Almeida`}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body class="font-display">
+    <article class="sheet">
+      <header class="top">
+        <span class="mono accent">{tag}</span>
+        <span class="mono">Juan Almeida · {plain(SITE_ORIGIN)}</span>
+      </header>
+
+      <h1>{headline}</h1>
+      <p class="lead">{summary}</p>
+
+      <Image src={image} alt="" width={1200} height={420} loading="eager" class="hero" />
+
+      <dl class="metrics">
+        {metrics.map(metric => (
+          <div>
+            <dt>{metric.label}</dt>
+            <dd>{metric.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="cols">
+        <section>
+          <h2>{op.challenge}</h2>
+          {project.challenge.slice(0, 2).map(p => (
+            <p>{p}</p>
+          ))}
+        </section>
+        <section>
+          <h2>{op.built}</h2>
+          <ul>
+            {project.solution.features.slice(0, 4).map(f => (
+              <li>
+                <strong>{scrub(f.title)}.</strong> {scrub(f.description)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section class="results">
+        <h2>{op.results}</h2>
+        <p>{scrub(project.results.narrative)}</p>
+      </section>
+
+      <dl class="meta">
+        <div>
+          <dt>{cs.metadata.role}</dt>
+          <dd>{project.metadata.role}</dd>
+        </div>
+        <div>
+          <dt>{cs.metadata.duration}</dt>
+          <dd>{project.metadata.duration}</dd>
+        </div>
+        <div class="wide">
+          <dt>{cs.metadata.techStack}</dt>
+          <dd>{project.metadata.techStack.join(', ')}</dd>
+        </div>
+      </dl>
+
+      <footer class="cta">
+        <p class="cta-title">{op.contact}</p>
+        <p class="mono">
+          <a href={bookUrl}>{plain(bookUrl)}</a> ·{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </p>
+        <p class="mono muted">
+          {op.readOnline}: <a href={moreUrl}>{plain(moreUrl)}</a>
+        </p>
+      </footer>
+    </article>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    color-scheme: light;
+    background: #e9edf0;
+    color: #1b2128;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sheet {
+    box-sizing: border-box;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 2rem auto;
+    padding: 13mm 14mm;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 4.2mm;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  @media print {
+    html,
+    body {
+      background: #ffffff;
+    }
+
+    .sheet {
+      margin: 0;
+      height: 297mm;
+      overflow: hidden;
+    }
+  }
+
+  .sheet .mono {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4a5560;
+  }
+
+  .sheet .accent,
+  .sheet h2,
+  .sheet .metrics dd {
+    color: #4637c2;
+  }
+
+  .sheet .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 3mm;
+    border-bottom: 1px solid #d5dbe0;
+  }
+
+  .sheet h1 {
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .sheet .lead {
+    font-size: 11.5px;
+    color: #3a444e;
+    max-width: 92%;
+  }
+
+  .sheet .hero {
+    width: 100%;
+    height: 52mm;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #d5dbe0;
+  }
+
+  .sheet .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3mm;
+  }
+
+  .sheet .metrics > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.5mm;
+    padding: 2.5mm 3.5mm;
+    border: 1px solid #d5dbe0;
+    border-radius: 8px;
+  }
+
+  .sheet .metrics dd {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .sheet .metrics dt {
+    color: #4a5560;
+  }
+
+  .sheet h2 {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+  }
+
+  .sheet .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7mm;
+  }
+
+  .sheet .cols p + p {
+    margin-top: 1.5mm;
+  }
+
+  .sheet .cols ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+  }
+
+  .sheet strong {
+    font-weight: 600;
+  }
+
+  .sheet .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 4mm;
+    padding-top: 3mm;
+    border-top: 1px solid #d5dbe0;
+  }
+
+  .sheet .meta dt {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    text-transform: uppercase;
+    color: #4a5560;
+  }
+
+  .sheet .cta {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+    padding: 4mm 5mm;
+    border-radius: 8px;
+    background: #9b8cff;
+    color: #0c0822;
+  }
+
+  .sheet .cta .mono,
+  .sheet .cta a {
+    color: #0c0822;
+  }
+
+  .sheet .cta .muted {
+    opacity: 0.8;
+  }
+
+  .sheet .cta-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+</style>
